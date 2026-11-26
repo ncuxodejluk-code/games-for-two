@@ -13,9 +13,9 @@
 <title>Как Split Fiction: 29 игр с разделённым экраном на ПК</title>
 <style>
 :root{
-  --bg:#07070b; --card:#101017; --card2:#0c0c12;
+  --bg:#07070b; --bg2:#0c0c12; --card:#101017; --card2:#0c0c12;
   --line:rgba(255,255,255,.08); --txt:#e9e9f2; --dim:#9a9aae;
-  --pink:#ff2e74;
+  --pink:#ff2e74; --violet:#a855f7; --cyan:#38bdf8;
   --grad:linear-gradient(90deg,#ff2e74,#a855f7 55%,#38bdf8);
 }
 *{box-sizing:border-box}
@@ -94,23 +94,44 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .desc{margin:0 0 14px;color:#d6d6e2;font-size:16.5px;max-width:76ch}
 .tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 18px}
 .tags li{font-size:12px;color:#bdbdcd;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.03)}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:640px){.gallery{grid-template-columns:1fr}}
-.shot{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in;line-height:0}
-.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .4s ease,filter .4s ease}
-.shot:hover img{transform:scale(1.035);filter:brightness(1.08)}
+/* --- карусель скриншотов --- */
+.shots{position:relative;margin-top:2px}
+.shots-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  border-radius:14px;overscroll-behavior-x:contain}
+.shots-track::-webkit-scrollbar{display:none}
+.shots .shot{flex:0 0 100%;scroll-snap-align:start;padding:0;border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;background:#000;cursor:zoom-in;line-height:0}
+.shots .shot img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .4s ease,filter .4s ease}
+.shots .shot:hover img{transform:scale(1.02);filter:brightness(1.06)}
+.shots-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);background:rgba(10,10,16,.7);color:#fff;font-size:22px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;backdrop-filter:blur(6px);
+  padding:0 0 3px;transition:border-color .2s ease,background .2s ease,opacity .2s ease}
+.shots-btn:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.18)}
+.shots-btn.prev{left:10px}
+.shots-btn.next{right:10px}
+.shots-btn[disabled]{opacity:.25;cursor:default;background:rgba(10,10,16,.5)}
+.shots-count{position:absolute;top:12px;right:12px;font-size:11px;letter-spacing:.1em;padding:5px 9px;border-radius:999px;
+  background:rgba(7,7,11,.66);border:1px solid rgba(255,255,255,.14);color:#dcdce8;backdrop-filter:blur(6px);z-index:3}
+.shots-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.shots-dots button{width:26px;height:4px;border-radius:999px;border:0;background:rgba(255,255,255,.16);cursor:pointer;
+  padding:0;transition:background .2s ease,transform .2s ease}
+.shots-dots button:hover{background:rgba(255,255,255,.32)}
+.shots-dots button.on{background:linear-gradient(90deg,#38bdf8,#a855f7);transform:scaleY(1.4)}
+.lb .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.2);background:rgba(12,12,20,.72);color:#fff;font-size:26px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 0 4px;z-index:2}
+.lb .lb-btn:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.2)}
+.lb .lb-btn.prev{left:2vw}
+.lb .lb-btn.next{right:2vw}
+.lb .lb-count{position:absolute;bottom:2.2vh;left:50%;transform:translateX(-50%);font-size:12.5px;letter-spacing:.12em;
+  color:#cfcfdd;background:rgba(7,7,11,.7);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px}
+@media(max-width:640px){.shots-btn{width:34px;height:34px;font-size:19px}.shots-dots button{width:20px}}
 .foot{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:13.5px;color:var(--dim)}
 .foot .facts{margin-left:auto}
 .accent{color:#ffb4cd}
 .steam{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:#dcdce8;transition:all .2s}
 .steam:hover{border-color:rgba(56,189,248,.5);color:#fff;background:rgba(56,189,248,.1)}
-.copylink{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;color:#dcdce8;background:none;
-  border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap;transition:all .2s}
-.copylink svg{width:14px;height:14px;flex:0 0 auto;opacity:.85}
-.copylink:hover{border-color:rgba(56,189,248,.5);color:#fff;background:rgba(56,189,248,.1)}
-.copylink.done{border-color:rgba(52,211,153,.55);color:#4ade80;background:rgba(52,211,153,.08)}
-.copylink.done svg{opacity:1}
-@media(max-width:600px){.foot{flex-wrap:wrap}}
 
 /* ------- bonus ------- */
 .bonus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -142,13 +163,7 @@ th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--di
 tbody tr:hover{background:rgba(255,255,255,.03)}
 .t-name a{text-decoration:none;font-weight:600}
 .t-name a:hover{color:#ffb4cd}
-.tbl-wrap{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:18px;padding:4px 10px;background:rgba(255,255,255,.02);
-  scrollbar-width:thin;scrollbar-color:#3c3c4e rgba(255,255,255,.05)}
-.tbl-wrap::-webkit-scrollbar{width:10px;height:10px}
-.tbl-wrap::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:999px}
-.tbl-wrap::-webkit-scrollbar-thumb{background:#3c3c4e;border-radius:999px}
-.tbl-wrap::-webkit-scrollbar-thumb:hover{background:#55556d}
-.tbl-wrap::-webkit-scrollbar-corner{background:transparent}
+.tbl-wrap{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:18px;padding:4px 10px;background:rgba(255,255,255,.02)}
 
 footer{margin:80px 0 60px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 footer a{color:#ffb4cd;text-decoration:none}
@@ -157,7 +172,7 @@ footer a{color:#ffb4cd;text-decoration:none}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(4,4,7,.92);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out;backdrop-filter:blur(8px)}
 .lb.on{display:flex}
 .lb img{max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.7)}
-.totop{position:fixed;right:max(16px,calc(50% - 542px));bottom:24px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+.totop{position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   border:1px solid rgba(255,255,255,.16);background:rgba(16,16,23,.84);color:#fff;cursor:pointer;z-index:60;
   backdrop-filter:blur(10px);opacity:0;transform:translateY(12px);pointer-events:none;
   transition:opacity .25s ease,transform .25s ease,border-color .25s ease,background .25s ease;
@@ -170,6 +185,7 @@ footer a{color:#ffb4cd;text-decoration:none}
 .micro{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:0 0 auto;border:1px solid var(--line);background:#0a0a10}
 .head{align-items:center}
 .sub .num{padding-top:0;margin-right:8px}
+.foot-links{display:inline-flex;align-items:center;gap:10px}
 .totoc{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:700;
   color:#0b0b12;border:0;border-radius:999px;padding:8px 15px;white-space:nowrap;
   background:linear-gradient(90deg,#ff2e74,#a855f7);transition:filter .2s ease,transform .2s ease;
@@ -280,9 +296,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">01</span>Hazelight Studios · 2025 · Кооп-приключение</div>
           </div>
         </div>
-        <p class="desc">Мио и Зои — две писательницы, запертые внутри симуляции, которая смешивает их миры: научную фантастику и фэнтези. Каждая глава меняет жанр и механику, а экран почти всегда разделён — иногда на две половины, иногда причудливо.</p>
+        <p class="desc">Мио и Зои — две писательницы, запертые внутри симуляции, которая смешивает их миры: научную фантастику и фэнтези. Почти каждая глава меняет жанр и механику, а экран разделён постоянно: один видит то, чего не видит второй, и без голоса не пройти. Игра проходится только вдвоём, а друг может присоединиться бесплатно по Friend's Pass.</p>
         <ul class="tags"><li>split-screen</li><li>Friend&#x27;s Pass</li><li>сюжет</li><li>2025</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/splitfiction_1.jpg" aria-label="Скриншот 1"><img src="img/splitfiction_1.jpg" alt="Split Fiction — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/splitfiction_2.jpg" aria-label="Скриншот 2"><img src="img/splitfiction_2.jpg" alt="Split Fiction — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/splitfiction_1.jpg" aria-label="Скриншот 1"><img src="img/splitfiction_1.jpg" alt="Split Fiction — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/splitfiction_2.jpg" aria-label="Скриншот 2"><img src="img/splitfiction_2.jpg" alt="Split Fiction — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/splitfiction_3.jpg" aria-label="Скриншот 3"><img src="img/splitfiction_3.jpg" alt="Split Fiction — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/splitfiction_4.jpg" aria-label="Скриншот 4"><img src="img/splitfiction_4.jpg" alt="Split Fiction — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/splitfiction_5.jpg" aria-label="Скриншот 5"><img src="img/splitfiction_5.jpg" alt="Split Fiction — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">≈13 часов</span></span>
@@ -304,9 +326,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">02</span>Hazelight Studios · 2018 · Побег из тюрьмы</div>
           </div>
         </div>
-        <p class="desc">Двое заключённых, Винсент и Лео, бегут из тюрьмы и дальше — через всю страну. Экран поделён постоянно, а герои часто видят разные сцены: один отвлекает охрану, другой лезет через вентиляцию.</p>
+        <p class="desc">Двое заключённых, Винсент и Лео, бегут из тюрьмы и дальше — через всю страну. Экран поделён постоянно, а герои часто видят разные сцены: один отвлекает охрану, другой лезет через вентиляцию, и часть сюжета открывается только одному. Короткое, крепко сбитое приключение на вечер-два, целиком рассчитанное на двоих.</p>
         <ul class="tags"><li>split-screen</li><li>Friend&#x27;s Pass</li><li>сюжет</li><li>короткая</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/awayout_1.jpg" aria-label="Скриншот 1"><img src="img/awayout_1.jpg" alt="A Way Out — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/awayout_2.jpg" aria-label="Скриншот 2"><img src="img/awayout_2.jpg" alt="A Way Out — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/awayout_1.jpg" aria-label="Скриншот 1"><img src="img/awayout_1.jpg" alt="A Way Out — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/awayout_2.jpg" aria-label="Скриншот 2"><img src="img/awayout_2.jpg" alt="A Way Out — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/awayout_3.jpg" aria-label="Скриншот 3"><img src="img/awayout_3.jpg" alt="A Way Out — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/awayout_4.jpg" aria-label="Скриншот 4"><img src="img/awayout_4.jpg" alt="A Way Out — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/awayout_5.jpg" aria-label="Скриншот 5"><img src="img/awayout_5.jpg" alt="A Way Out — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">≈6 часов</span></span>
@@ -328,9 +356,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">03</span>Valve · 2011 · Головоломки</div>
           </div>
         </div>
-        <p class="desc">Отдельная кооп-кампания про Atlas и P-Body: порталы, лазеры, кубы и необходимость действовать синхронно. Разделённый экран на ПК поддержан официально — в Steam у игры есть категория «Shared/Split Screen Co-op».</p>
+        <p class="desc">Отдельная кооп-кампания про Atlas и P-Body: порталы, лазеры, кубы и необходимость действовать синхронно. Задач ровно столько, чтобы не надоесть, а шутки и голоса роботов сделаны в лучших традициях серии. Разделённый экран на ПК поддержан официально — в Steam у игры есть категория «Shared/Split Screen Co-op».</p>
         <ul class="tags"><li>split-screen</li><li>головоломки</li><li>классика</li><li>кооп-кампания</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/portal2_1.jpg" aria-label="Скриншот 1"><img src="img/portal2_1.jpg" alt="Portal 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/portal2_2.jpg" aria-label="Скриншот 2"><img src="img/portal2_2.jpg" alt="Portal 2 — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/portal2_1.jpg" aria-label="Скриншот 1"><img src="img/portal2_1.jpg" alt="Portal 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/portal2_2.jpg" aria-label="Скриншот 2"><img src="img/portal2_2.jpg" alt="Portal 2 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/portal2_3.jpg" aria-label="Скриншот 3"><img src="img/portal2_3.jpg" alt="Portal 2 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/portal2_4.jpg" aria-label="Скриншот 4"><img src="img/portal2_4.jpg" alt="Portal 2 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/portal2_5.jpg" aria-label="Скриншот 5"><img src="img/portal2_5.jpg" alt="Portal 2 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">≈6 часов (кооп)</span></span>
@@ -352,9 +386,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">04</span>Larian Studios · 2023 · RPG по D&amp;D</div>
           </div>
         </div>
-        <p class="desc">Вдвоём можно пройти всю кампанию: разойтись по разным концам карты, устроить дуэль в лагере или разыграть диалог с NPC. Локальный кооп — на два геймпада, с разделением экрана, когда герои далеко друг от друга.</p>
+        <p class="desc">Вдвоём можно пройти всю кампанию: разойтись по разным концам карты, устроить дуэль в лагере или разыграть диалог с NPC. Локальный кооп — на два геймпада, с разделением экрана, когда герои далеко друг от друга. Игра огромная, но кооп в ней не прикручен сбоку, а встроен в диалоги, броски и решения. Кампания длинная, но темп задаёте вы сами: можно пройти за месяц, можно за полгода.</p>
         <ul class="tags"><li>split-screen</li><li>RPG</li><li>кооп-кампания</li><li>долгая</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/bg3_1.jpg" aria-label="Скриншот 1"><img src="img/bg3_1.jpg" alt="Baldur&#x27;s Gate 3 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/bg3_2.jpg" aria-label="Скриншот 2"><img src="img/bg3_2.jpg" alt="Baldur&#x27;s Gate 3 — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/bg3_1.jpg" aria-label="Скриншот 1"><img src="img/bg3_1.jpg" alt="Baldur&#x27;s Gate 3 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/bg3_2.jpg" aria-label="Скриншот 2"><img src="img/bg3_2.jpg" alt="Baldur&#x27;s Gate 3 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/bg3_3.jpg" aria-label="Скриншот 3"><img src="img/bg3_3.jpg" alt="Baldur&#x27;s Gate 3 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/bg3_4.jpg" aria-label="Скриншот 4"><img src="img/bg3_4.jpg" alt="Baldur&#x27;s Gate 3 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/bg3_5.jpg" aria-label="Скриншот 5"><img src="img/bg3_5.jpg" alt="Baldur&#x27;s Gate 3 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">60+ часов</span></span>
@@ -376,9 +416,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">05</span>Larian Studios · 2017 · RPG</div>
           </div>
         </div>
-        <p class="desc">Та же школа, что и BG3: полноценная кампания на двоих, где партия может разойтись по разным локациям — и экран делится. Плюс отдельные сцены, где игроки играют друг против друга.</p>
+        <p class="desc">Та же школа, что и BG3: полноценная кампания на двоих, где партия может разойтись по разным локациям — и экран делится. Плюс отдельные сцены, где игроки играют друг против друга. Пошаговые бои, куча школ магии и очень много текста — вариант на десятки вечеров. Забег на двоих здесь не быстрый, зато каждый бой можно решить по-разному.</p>
         <ul class="tags"><li>split-screen</li><li>RPG</li><li>тактика</li><li>долгая</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/dos2_1.jpg" aria-label="Скриншот 1"><img src="img/dos2_1.jpg" alt="Divinity: Original Sin 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/dos2_2.jpg" aria-label="Скриншот 2"><img src="img/dos2_2.jpg" alt="Divinity: Original Sin 2 — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/dos2_1.jpg" aria-label="Скриншот 1"><img src="img/dos2_1.jpg" alt="Divinity: Original Sin 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/dos2_2.jpg" aria-label="Скриншот 2"><img src="img/dos2_2.jpg" alt="Divinity: Original Sin 2 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/dos2_3.jpg" aria-label="Скриншот 3"><img src="img/dos2_3.jpg" alt="Divinity: Original Sin 2 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/dos2_4.jpg" aria-label="Скриншот 4"><img src="img/dos2_4.jpg" alt="Divinity: Original Sin 2 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/dos2_5.jpg" aria-label="Скриншот 5"><img src="img/dos2_5.jpg" alt="Divinity: Original Sin 2 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">60+ часов</span></span>
@@ -400,9 +446,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">06</span>Larian Studios · 2015 · RPG</div>
           </div>
         </div>
-        <p class="desc">Первая часть с кооп-диалогами и голосованием за решения: двое игроков спорят с NPC и друг с другом. Сплит на двоих здесь уже есть, просто менее отполирован, чем в сиквеле.</p>
+        <p class="desc">Первая часть с кооп-диалогами и голосованием за решения: двое игроков спорят с NPC и друг с другом. Сплит на двоих здесь уже есть, просто менее отполирован, чем в сиквеле. Хороший выбор для тех, кому важен сюжет и тактика, а графика вторична. Бои пошаговые, поэтому спорить о тактике можно сколько угодно — игра ждёт.</p>
         <ul class="tags"><li>split-screen</li><li>RPG</li><li>кооп-диалоги</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/dosee_1.jpg" aria-label="Скриншот 1"><img src="img/dosee_1.jpg" alt="Divinity: Original Sin — Enhanced Edition — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/dosee_2.jpg" aria-label="Скриншот 2"><img src="img/dosee_2.jpg" alt="Divinity: Original Sin — Enhanced Edition — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/dosee_1.jpg" aria-label="Скриншот 1"><img src="img/dosee_1.jpg" alt="Divinity: Original Sin — Enhanced Edition — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/dosee_2.jpg" aria-label="Скриншот 2"><img src="img/dosee_2.jpg" alt="Divinity: Original Sin — Enhanced Edition — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/dosee_3.jpg" aria-label="Скриншот 3"><img src="img/dosee_3.jpg" alt="Divinity: Original Sin — Enhanced Edition — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/dosee_4.jpg" aria-label="Скриншот 4"><img src="img/dosee_4.jpg" alt="Divinity: Original Sin — Enhanced Edition — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/dosee_5.jpg" aria-label="Скриншот 5"><img src="img/dosee_5.jpg" alt="Divinity: Original Sin — Enhanced Edition — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">50+ часов</span></span>
@@ -424,9 +476,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">07</span>Nine Dots Studio · 2019 · Survival-RPG</div>
           </div>
         </div>
-        <p class="desc">Хардкорное приключение без быстрых путешествий: два игрока делят один мир, костёр, рюкзак и последствия. Сплит на двоих, и умереть можно от первого же волка.</p>
+        <p class="desc">Хардкорное приключение без быстрых путешествий: два игрока делят один мир, костёр, рюкзак и последствия. Сплит на двоих, и умереть можно от первого же волка. Игра не прощает ошибок, зато вдвоём проще делить ношу — в буквальном смысле, там есть общий рюкзак. Готовиться к выходу придётся всерьёз: еда, палатка, вода и запасной план.</p>
         <ul class="tags"><li>split-screen</li><li>выживание</li><li>хардкор</li><li>исследование</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/outward_1.jpg" aria-label="Скриншот 1"><img src="img/outward_1.jpg" alt="Outward — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/outward_2.jpg" aria-label="Скриншот 2"><img src="img/outward_2.jpg" alt="Outward — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/outward_1.jpg" aria-label="Скриншот 1"><img src="img/outward_1.jpg" alt="Outward — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/outward_2.jpg" aria-label="Скриншот 2"><img src="img/outward_2.jpg" alt="Outward — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/outward_3.jpg" aria-label="Скриншот 3"><img src="img/outward_3.jpg" alt="Outward — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/outward_4.jpg" aria-label="Скриншот 4"><img src="img/outward_4.jpg" alt="Outward — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/outward_5.jpg" aria-label="Скриншот 5"><img src="img/outward_5.jpg" alt="Outward — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">30+ часов</span></span>
@@ -448,9 +506,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">08</span>The Coalition · 2019 · Экшен-шутер</div>
           </div>
         </div>
-        <p class="desc">Кампания проходится вдвоём на одном экране, плюс режим Horde на двоих. Крупный бюджет, совместные добивания и спасения — и лучший экшен в серии.</p>
+        <p class="desc">Кампания проходится вдвоём на одном экране, плюс режим Horde на двоих. Крупный бюджет, совместные добивания и спасения — и лучший экшен в серии. Сплит на ПК честный, без урезания, а кооп-кампания длится около двенадцати часов. Вдвоём проще делить роли: один давит в лоб, второй обходит с фланга. Отличная картинка и никакой лишней беготни.</p>
         <ul class="tags"><li>split-screen</li><li>шутер</li><li>Horde</li><li>кооп-кампания</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/gears5_1.jpg" aria-label="Скриншот 1"><img src="img/gears5_1.jpg" alt="Gears 5 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/gears5_2.jpg" aria-label="Скриншот 2"><img src="img/gears5_2.jpg" alt="Gears 5 — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/gears5_1.jpg" aria-label="Скриншот 1"><img src="img/gears5_1.jpg" alt="Gears 5 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/gears5_2.jpg" aria-label="Скриншот 2"><img src="img/gears5_2.jpg" alt="Gears 5 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/gears5_3.jpg" aria-label="Скриншот 3"><img src="img/gears5_3.jpg" alt="Gears 5 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/gears5_4.jpg" aria-label="Скриншот 4"><img src="img/gears5_4.jpg" alt="Gears 5 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/gears5_5.jpg" aria-label="Скриншот 5"><img src="img/gears5_5.jpg" alt="Gears 5 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 локально / до 3 по сети · <span class="accent">≈12 часов</span></span>
@@ -483,9 +547,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">09</span>Croteam · 2011 · Шутер</div>
           </div>
         </div>
-        <p class="desc">Мясной шутер в духе 90-х: орды врагов, огромные арены и разделённый экран до четырёх игроков на одном ПК. Идеально, если хочется просто палить вдвоём без сюжетных пауз.</p>
+        <p class="desc">Мясной шутер в духе 90-х: орды врагов, огромные арены и разделённый экран до четырёх игроков на одном ПК. Идеально, если хочется просто палить вдвоём без сюжетных пауз. Сложность честная: врагов много, патронов мало, отступать некуда. Уровни длинные, поэтому за один вечер можно пройти пару эпизодов и остановиться.</p>
         <ul class="tags"><li>split-screen</li><li>до 4 игроков</li><li>кооп-кампания</li><li>арена</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/ss3_1.jpg" aria-label="Скриншот 1"><img src="img/ss3_1.jpg" alt="Serious Sam 3: BFE — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/ss3_2.jpg" aria-label="Скриншот 2"><img src="img/ss3_2.jpg" alt="Serious Sam 3: BFE — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/ss3_1.jpg" aria-label="Скриншот 1"><img src="img/ss3_1.jpg" alt="Serious Sam 3: BFE — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/ss3_2.jpg" aria-label="Скриншот 2"><img src="img/ss3_2.jpg" alt="Serious Sam 3: BFE — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/ss3_3.jpg" aria-label="Скриншот 3"><img src="img/ss3_3.jpg" alt="Serious Sam 3: BFE — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/ss3_4.jpg" aria-label="Скриншот 4"><img src="img/ss3_4.jpg" alt="Serious Sam 3: BFE — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/ss3_5.jpg" aria-label="Скриншот 5"><img src="img/ss3_5.jpg" alt="Serious Sam 3: BFE — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">до 4 игроков · <span class="accent">≈10 часов</span></span>
@@ -507,9 +577,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">10</span>Croteam · 2017 · Шутер</div>
           </div>
         </div>
-        <p class="desc">Сборка HD-ремастеров первых частей с общим лобби и сплит-экраном до четырёх человек. Тот же принцип, но с классическими уровнями и поддержкой мастерской.</p>
+        <p class="desc">Сборка HD-ремастеров первых частей с общим лобби и сплит-экраном до четырёх человек. Тот же принцип, но с классическими уровнями и поддержкой мастерской. Если в третьей части мало контента — здесь его в разы больше и он разнообразнее. Начинать лучше с классики: потом механики третьей части покажутся знакомыми.</p>
         <ul class="tags"><li>split-screen</li><li>до 4 игроков</li><li>ремастер</li><li>кооп</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/ssfusion_1.jpg" aria-label="Скриншот 1"><img src="img/ssfusion_1.jpg" alt="Serious Sam Fusion 2017 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/ssfusion_2.jpg" aria-label="Скриншот 2"><img src="img/ssfusion_2.jpg" alt="Serious Sam Fusion 2017 — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/ssfusion_1.jpg" aria-label="Скриншот 1"><img src="img/ssfusion_1.jpg" alt="Serious Sam Fusion 2017 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/ssfusion_2.jpg" aria-label="Скриншот 2"><img src="img/ssfusion_2.jpg" alt="Serious Sam Fusion 2017 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/ssfusion_3.jpg" aria-label="Скриншот 3"><img src="img/ssfusion_3.jpg" alt="Serious Sam Fusion 2017 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/ssfusion_4.jpg" aria-label="Скриншот 4"><img src="img/ssfusion_4.jpg" alt="Serious Sam Fusion 2017 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/ssfusion_5.jpg" aria-label="Скриншот 5"><img src="img/ssfusion_5.jpg" alt="Serious Sam Fusion 2017 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">до 4 игроков · <span class="accent">сессионно</span></span>
@@ -531,9 +607,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">11</span>Capcom · 2013 · Хоррор-экшен</div>
           </div>
         </div>
-        <p class="desc">Четыре кампании, каждую можно пройти вдвоём на разделённом экране. Кооп встроен в сюжет: напарник прикрывает спину, лечит и тащит на себе.</p>
+        <p class="desc">Четыре кампании, каждую можно пройти вдвоём на разделённом экране. Кооп встроен в сюжет: напарник прикрывает спину, лечит и тащит на себе. Игра неровная, но количество контента огромное — на пару месяцев вечеров хватит. Сюжет местами нелепый, но кооп-сцены сделаны с душой: спасение, подхват, совместные добивания.</p>
         <ul class="tags"><li>split-screen</li><li>хоррор</li><li>кооп-кампания</li><li>много контента</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/re6_1.jpg" aria-label="Скриншот 1"><img src="img/re6_1.jpg" alt="Resident Evil 6 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/re6_2.jpg" aria-label="Скриншот 2"><img src="img/re6_2.jpg" alt="Resident Evil 6 — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/re6_1.jpg" aria-label="Скриншот 1"><img src="img/re6_1.jpg" alt="Resident Evil 6 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/re6_2.jpg" aria-label="Скриншот 2"><img src="img/re6_2.jpg" alt="Resident Evil 6 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/re6_3.jpg" aria-label="Скриншот 3"><img src="img/re6_3.jpg" alt="Resident Evil 6 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/re6_4.jpg" aria-label="Скриншот 4"><img src="img/re6_4.jpg" alt="Resident Evil 6 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/re6_5.jpg" aria-label="Скриншот 5"><img src="img/re6_5.jpg" alt="Resident Evil 6 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">≈20 часов</span></span>
@@ -555,9 +637,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">12</span>Capcom · 2015 · Хоррор</div>
           </div>
         </div>
-        <p class="desc">Эпизодическая история с асимметричным коопом: один играет бойцом, второй — поддержкой с фонарём и ломом. Сплит на двоих и заметно более плотная атмосфера, чем в RE6.</p>
+        <p class="desc">Эпизодическая история с асимметричным коопом: один играет бойцом, второй — поддержкой с фонарём и ломом. Сплит на двоих и заметно более плотная атмосфера, чем в RE6. Второй игрок не «второй стрелок», а отдельная роль — и это работает. Кампания разбита на эпизоды, поэтому можно играть по одному за вечер.</p>
         <ul class="tags"><li>split-screen</li><li>хоррор</li><li>асимметрия</li><li>эпизоды</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/rer2_1.jpg" aria-label="Скриншот 1"><img src="img/rer2_1.jpg" alt="Resident Evil Revelations 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/rer2_2.jpg" aria-label="Скриншот 2"><img src="img/rer2_2.jpg" alt="Resident Evil Revelations 2 — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/rer2_1.jpg" aria-label="Скриншот 1"><img src="img/rer2_1.jpg" alt="Resident Evil Revelations 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/rer2_2.jpg" aria-label="Скриншот 2"><img src="img/rer2_2.jpg" alt="Resident Evil Revelations 2 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/rer2_3.jpg" aria-label="Скриншот 3"><img src="img/rer2_3.jpg" alt="Resident Evil Revelations 2 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/rer2_4.jpg" aria-label="Скриншот 4"><img src="img/rer2_4.jpg" alt="Resident Evil Revelations 2 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/rer2_5.jpg" aria-label="Скриншот 5"><img src="img/rer2_5.jpg" alt="Resident Evil Revelations 2 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">≈10 часов</span></span>
@@ -579,9 +667,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">13</span>Treyarch · 2015 · Шутер</div>
           </div>
         </div>
-        <p class="desc">Сплит на двоих в кампании, зомби-режиме и мультиплеере. Главный повод — зомби-карты: волны, перки и прокачка оружия на двоих.</p>
+        <p class="desc">Сплит на двоих в кампании, зомби-режиме и мультиплеере. Главный повод — зомби-карты: волны, перки и прокачка оружия на двоих. Кампания проходится быстро, зато зомби-режим затягивает на годы. Карты большие, пасхалки спрятаны глубоко, а вдвоём проходить их интереснее. Размер карт и потайные комнаты — отдельная причина вернуться.</p>
         <ul class="tags"><li>split-screen</li><li>зомби</li><li>шутер</li><li>сессии</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/bo3_1.jpg" aria-label="Скриншот 1"><img src="img/bo3_1.jpg" alt="Call of Duty: Black Ops III — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/bo3_2.jpg" aria-label="Скриншот 2"><img src="img/bo3_2.jpg" alt="Call of Duty: Black Ops III — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/bo3_1.jpg" aria-label="Скриншот 1"><img src="img/bo3_1.jpg" alt="Call of Duty: Black Ops III — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/bo3_2.jpg" aria-label="Скриншот 2"><img src="img/bo3_2.jpg" alt="Call of Duty: Black Ops III — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/bo3_3.jpg" aria-label="Скриншот 3"><img src="img/bo3_3.jpg" alt="Call of Duty: Black Ops III — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/bo3_4.jpg" aria-label="Скриншот 4"><img src="img/bo3_4.jpg" alt="Call of Duty: Black Ops III — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/bo3_5.jpg" aria-label="Скриншот 5"><img src="img/bo3_5.jpg" alt="Call of Duty: Black Ops III — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">сессионно</span></span>
@@ -603,9 +697,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">14</span>Sledgehammer Games · 2017 · Шутер</div>
           </div>
         </div>
-        <p class="desc">Кампания здесь одиночная, а вот зомби-режим Nazi Zombies играется вдвоём на одном экране. Мрачный хоррор-аттракцион с прокачкой и пасхалками.</p>
+        <p class="desc">Кампания здесь одиночная, а вот зомби-режим Nazi Zombies играется вдвоём на одном экране. Мрачный хоррор-аттракцион с прокачкой и пасхалками. Сплит стабильный, а вдвоём проще делить роли: кто держит проход, кто ищет апгрейды. Атмосфера мрачная, зато экшен плотный и понятный — без долгих объяснений. Карты тесные, поэтому вдвоём всегда есть чем заняться.</p>
         <ul class="tags"><li>split-screen</li><li>зомби</li><li>хоррор-аттракцион</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/ww2_1.jpg" aria-label="Скриншот 1"><img src="img/ww2_1.jpg" alt="Call of Duty: WWII — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/ww2_2.jpg" aria-label="Скриншот 2"><img src="img/ww2_2.jpg" alt="Call of Duty: WWII — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/ww2_1.jpg" aria-label="Скриншот 1"><img src="img/ww2_1.jpg" alt="Call of Duty: WWII — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/ww2_2.jpg" aria-label="Скриншот 2"><img src="img/ww2_2.jpg" alt="Call of Duty: WWII — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/ww2_3.jpg" aria-label="Скриншот 3"><img src="img/ww2_3.jpg" alt="Call of Duty: WWII — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/ww2_4.jpg" aria-label="Скриншот 4"><img src="img/ww2_4.jpg" alt="Call of Duty: WWII — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/ww2_5.jpg" aria-label="Скриншот 5"><img src="img/ww2_5.jpg" alt="Call of Duty: WWII — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">сессионно</span></span>
@@ -627,9 +727,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">15</span>Samurai Punk · 2014 · Аркадный FPS</div>
           </div>
         </div>
-        <p class="desc">Шутер, где противники невидимы — и подглядывать в их половину экрана не запрещено, а обязательно. Четыре сплит-экрана, абсурдное оружие, отличная вечеринка.</p>
+        <p class="desc">Шутер, где противники невидимы — и подглядывать в их половину экрана не запрещено, а обязательно. Четыре сплит-экрана, абсурдное оружие, отличная вечеринка. Правила объясняются за минуту, а смеха хватает на весь вечер. Оружие здесь странное: от духового ружья до миномёта на колёсах. Подглядывать здесь не жульничество, а тактика.</p>
         <ul class="tags"><li>split-screen</li><li>до 4 игроков</li><li>PvP</li><li>вечеринка</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/screencheat_1.jpg" aria-label="Скриншот 1"><img src="img/screencheat_1.jpg" alt="Screencheat — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/screencheat_2.jpg" aria-label="Скриншот 2"><img src="img/screencheat_2.jpg" alt="Screencheat — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/screencheat_1.jpg" aria-label="Скриншот 1"><img src="img/screencheat_1.jpg" alt="Screencheat — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/screencheat_2.jpg" aria-label="Скриншот 2"><img src="img/screencheat_2.jpg" alt="Screencheat — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/screencheat_3.jpg" aria-label="Скриншот 3"><img src="img/screencheat_3.jpg" alt="Screencheat — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/screencheat_4.jpg" aria-label="Скриншот 4"><img src="img/screencheat_4.jpg" alt="Screencheat — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/screencheat_5.jpg" aria-label="Скриншот 5"><img src="img/screencheat_5.jpg" alt="Screencheat — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">до 4 игроков · <span class="accent">сессионно</span></span>
@@ -662,9 +768,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">16</span>TT Games · 2022 · Платформер</div>
           </div>
         </div>
-        <p class="desc">Все девять эпизодов саги с динамическим сплитом: экран расходится, когда герои разбегаются, и снова сливается. Просто, ярко и отлично заходит вдвоём.</p>
+        <p class="desc">Все девять эпизодов саги с динамическим сплитом: экран расходится, когда герои разбегаются, и снова сливается. Просто, ярко и отлично заходит вдвоём. Огромное количество персонажей и секретов, а кооп можно включить в любой момент. Кампания проходится неспешно, а переигрывать уровни ради секретов приятнее вдвоём.</p>
         <ul class="tags"><li>split-screen</li><li>динамический сплит</li><li>семейная</li><li>LEGO</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/legosw_1.jpg" aria-label="Скриншот 1"><img src="img/legosw_1.jpg" alt="LEGO Star Wars: The Skywalker Saga — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/legosw_2.jpg" aria-label="Скриншот 2"><img src="img/legosw_2.jpg" alt="LEGO Star Wars: The Skywalker Saga — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/legosw_1.jpg" aria-label="Скриншот 1"><img src="img/legosw_1.jpg" alt="LEGO Star Wars: The Skywalker Saga — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/legosw_2.jpg" aria-label="Скриншот 2"><img src="img/legosw_2.jpg" alt="LEGO Star Wars: The Skywalker Saga — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/legosw_3.jpg" aria-label="Скриншот 3"><img src="img/legosw_3.jpg" alt="LEGO Star Wars: The Skywalker Saga — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/legosw_4.jpg" aria-label="Скриншот 4"><img src="img/legosw_4.jpg" alt="LEGO Star Wars: The Skywalker Saga — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/legosw_5.jpg" aria-label="Скриншот 5"><img src="img/legosw_5.jpg" alt="LEGO Star Wars: The Skywalker Saga — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">≈15 часов</span></span>
@@ -686,9 +798,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">17</span>TT Games · 2013 · Платформер</div>
           </div>
         </div>
-        <p class="desc">Классика LEGO-коопа: десятки героев, разрушаемые декорации и горизонтальный сплит. Второй игрок может подключиться и отключиться в любой момент.</p>
+        <p class="desc">Классика LEGO-коопа: десятки героев, разрушаемые декорации и горизонтальный сплит. Второй игрок может подключиться и отключиться в любой момент. Простая, добрая и подходящая для игры с ребёнком или с человеком, который давно не играл. Сюжет лёгкий, а совместные суперудары выглядят очень эффектно. Кооп здесь режим по умолчанию, а не бонус.</p>
         <ul class="tags"><li>split-screen</li><li>семейная</li><li>LEGO</li><li>drop-in</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/legomarvel_1.jpg" aria-label="Скриншот 1"><img src="img/legomarvel_1.jpg" alt="LEGO Marvel Super Heroes — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/legomarvel_2.jpg" aria-label="Скриншот 2"><img src="img/legomarvel_2.jpg" alt="LEGO Marvel Super Heroes — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/legomarvel_1.jpg" aria-label="Скриншот 1"><img src="img/legomarvel_1.jpg" alt="LEGO Marvel Super Heroes — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/legomarvel_2.jpg" aria-label="Скриншот 2"><img src="img/legomarvel_2.jpg" alt="LEGO Marvel Super Heroes — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/legomarvel_3.jpg" aria-label="Скриншот 3"><img src="img/legomarvel_3.jpg" alt="LEGO Marvel Super Heroes — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/legomarvel_4.jpg" aria-label="Скриншот 4"><img src="img/legomarvel_4.jpg" alt="LEGO Marvel Super Heroes — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/legomarvel_5.jpg" aria-label="Скриншот 5"><img src="img/legomarvel_5.jpg" alt="LEGO Marvel Super Heroes — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">≈10 часов</span></span>
@@ -710,9 +828,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">18</span>ConcernedApe · 2016 · Фермерский симулятор</div>
           </div>
         </div>
-        <p class="desc">С обновления 1.5 в игре есть кооп на одном экране с разделением до четырёх игроков: общая ферма, свои домики, совместные шахты и рыбалка. Медленный, уютный и бесконечный.</p>
+        <p class="desc">С обновления 1.5 в игре есть кооп на одном экране с разделением до четырёх игроков: общая ферма, свои домики, совместные шахты и рыбалка. Медленный, уютный и бесконечный. Вдвоём проще делить обязанности: один копает, второй торгует. Сезоны идут своим чередом, поэтому игра хорошо вписывается в «полчаса перед сном».</p>
         <ul class="tags"><li>split-screen</li><li>до 4 игроков</li><li>уютное</li><li>песочница</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/stardew_1.jpg" aria-label="Скриншот 1"><img src="img/stardew_1.jpg" alt="Stardew Valley — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/stardew_2.jpg" aria-label="Скриншот 2"><img src="img/stardew_2.jpg" alt="Stardew Valley — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/stardew_1.jpg" aria-label="Скриншот 1"><img src="img/stardew_1.jpg" alt="Stardew Valley — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/stardew_2.jpg" aria-label="Скриншот 2"><img src="img/stardew_2.jpg" alt="Stardew Valley — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/stardew_3.jpg" aria-label="Скриншот 3"><img src="img/stardew_3.jpg" alt="Stardew Valley — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/stardew_4.jpg" aria-label="Скриншот 4"><img src="img/stardew_4.jpg" alt="Stardew Valley — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/stardew_5.jpg" aria-label="Скриншот 5"><img src="img/stardew_5.jpg" alt="Stardew Valley — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">до 4 игроков · <span class="accent">бесконечно</span></span>
@@ -734,9 +858,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">19</span>DoubleDutch Games · 2016 · Гонки-платформер</div>
           </div>
         </div>
-        <p class="desc">Четыре сплит-экрана и гонка по крышам с крюком-кошкой: кто отстал — вылетает за край. Простые правила, злые эмоции, идеально на 15 минут.</p>
+        <p class="desc">Четыре сплит-экрана и гонка по крышам с крюком-кошкой: кто отстал — вылетает за край. Простые правила, злые эмоции, идеально на 15 минут. Чем дольше играешь, тем важнее карта и знание ловушек — и тем азартнее. Крюк и подкат осваиваются за минуту, но мастерство приходит с картой. Трассы короткие, поэтому за вечер их набираются десятки.</p>
         <ul class="tags"><li>split-screen</li><li>до 4 игроков</li><li>PvP</li><li>аркада</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/speedrunners_1.jpg" aria-label="Скриншот 1"><img src="img/speedrunners_1.jpg" alt="SpeedRunners — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/speedrunners_2.jpg" aria-label="Скриншот 2"><img src="img/speedrunners_2.jpg" alt="SpeedRunners — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/speedrunners_1.jpg" aria-label="Скриншот 1"><img src="img/speedrunners_1.jpg" alt="SpeedRunners — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/speedrunners_2.jpg" aria-label="Скриншот 2"><img src="img/speedrunners_2.jpg" alt="SpeedRunners — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/speedrunners_3.jpg" aria-label="Скриншот 3"><img src="img/speedrunners_3.jpg" alt="SpeedRunners — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/speedrunners_4.jpg" aria-label="Скриншот 4"><img src="img/speedrunners_4.jpg" alt="SpeedRunners — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/speedrunners_5.jpg" aria-label="Скриншот 5"><img src="img/speedrunners_5.jpg" alt="SpeedRunners — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">до 4 игроков · <span class="accent">сессионно</span></span>
@@ -758,9 +888,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">20</span>Trendy Entertainment · 2011 · Tower defense + ARPG</div>
           </div>
         </div>
-        <p class="desc">Смесь башенной защиты и экшена: четыре героя, четыре сплит-экрана, волны монстров и прокачка лута. Кооп здесь одновременно локальный и сетевой.</p>
+        <p class="desc">Смесь башенной защиты и экшена: четыре героя, четыре сплит-экрана, волны монстров и прокачка лута. Кооп здесь одновременно локальный и сетевой. Вдвоём проще собирать башни и делить добычу — а после уровня есть что обсудить. Уровни длинные, зато между волнами можно спокойно сходить за чаем. Лут и башни делятся по-честному — обид не избежать.</p>
         <ul class="tags"><li>split-screen</li><li>до 4 игроков</li><li>tower defense</li><li>лут</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/dd_1.jpg" aria-label="Скриншот 1"><img src="img/dd_1.jpg" alt="Dungeon Defenders — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/dd_2.jpg" aria-label="Скриншот 2"><img src="img/dd_2.jpg" alt="Dungeon Defenders — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/dd_1.jpg" aria-label="Скриншот 1"><img src="img/dd_1.jpg" alt="Dungeon Defenders — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/dd_2.jpg" aria-label="Скриншот 2"><img src="img/dd_2.jpg" alt="Dungeon Defenders — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/dd_3.jpg" aria-label="Скриншот 3"><img src="img/dd_3.jpg" alt="Dungeon Defenders — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/dd_4.jpg" aria-label="Скриншот 4"><img src="img/dd_4.jpg" alt="Dungeon Defenders — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/dd_5.jpg" aria-label="Скриншот 5"><img src="img/dd_5.jpg" alt="Dungeon Defenders — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">до 4 игроков · <span class="accent">20+ часов</span></span>
@@ -793,9 +929,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">21</span>Psyonix · 2015 · Спорт</div>
           </div>
         </div>
-        <p class="desc">Футбол машинами: сплит на двоих-четверых, матчи по пять минут, космическая физика. Бесплатная, с локальным коопом против ботов и друг против друга.</p>
+        <p class="desc">Футбол машинами: сплит на двоих-четверых, матчи по пять минут, космическая физика. Бесплатная, с локальным коопом против ботов и друг против друга. Порог входа нулевой, а потолок мастерства высокий — можно играть годами. Матчи короткие, поэтому «ещё один» звучит особенно часто. Косметика и сезоны бесплатны, платить за игру не надо.</p>
         <ul class="tags"><li>split-screen</li><li>до 4 игроков</li><li>спорт</li><li>бесплатно</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/rocketleague_1.jpg" aria-label="Скриншот 1"><img src="img/rocketleague_1.jpg" alt="Rocket League — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/rocketleague_2.jpg" aria-label="Скриншот 2"><img src="img/rocketleague_2.jpg" alt="Rocket League — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/rocketleague_1.jpg" aria-label="Скриншот 1"><img src="img/rocketleague_1.jpg" alt="Rocket League — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/rocketleague_2.jpg" aria-label="Скриншот 2"><img src="img/rocketleague_2.jpg" alt="Rocket League — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/rocketleague_3.jpg" aria-label="Скриншот 3"><img src="img/rocketleague_3.jpg" alt="Rocket League — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/rocketleague_4.jpg" aria-label="Скриншот 4"><img src="img/rocketleague_4.jpg" alt="Rocket League — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/rocketleague_5.jpg" aria-label="Скриншот 5"><img src="img/rocketleague_5.jpg" alt="Rocket League — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">до 4 игроков · <span class="accent">сессионно</span></span>
@@ -817,9 +959,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">22</span>Codemasters · 2020 · Гонки</div>
           </div>
         </div>
-        <p class="desc">Ралли-кросс, ледяные трассы и стадионы — и всё это со сплит-экраном до четырёх игроков, включая карьеру. Самый дружелюбный вариант «погонять вдвоём» на ПК.</p>
+        <p class="desc">Ралли-кросс, ледяные трассы и стадионы — и всё это со сплит-экраном до четырёх игроков, включая карьеру. Самый дружелюбный вариант «погонять вдвоём» на ПК. Аркадная физика, помощники и яркая картинка вместо симуляторной строгости. Карьера проходится и вдвоём: прогресс общий, а машины можно делить. Грязь и дождь меняют трассу прямо на ходу.</p>
         <ul class="tags"><li>split-screen</li><li>до 4 игроков</li><li>гонки</li><li>карьера</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/dirt5_1.jpg" aria-label="Скриншот 1"><img src="img/dirt5_1.jpg" alt="DiRT 5 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/dirt5_2.jpg" aria-label="Скриншот 2"><img src="img/dirt5_2.jpg" alt="DiRT 5 — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/dirt5_1.jpg" aria-label="Скриншот 1"><img src="img/dirt5_1.jpg" alt="DiRT 5 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/dirt5_2.jpg" aria-label="Скриншот 2"><img src="img/dirt5_2.jpg" alt="DiRT 5 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/dirt5_3.jpg" aria-label="Скриншот 3"><img src="img/dirt5_3.jpg" alt="DiRT 5 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/dirt5_4.jpg" aria-label="Скриншот 4"><img src="img/dirt5_4.jpg" alt="DiRT 5 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/dirt5_5.jpg" aria-label="Скриншот 5"><img src="img/dirt5_5.jpg" alt="DiRT 5 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">до 4 игроков · <span class="accent">≈10 часов</span></span>
@@ -841,9 +989,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">23</span>Sumo Digital · 2019 · Гонки</div>
           </div>
         </div>
-        <p class="desc">Командные гонки: трое в команде делят кольца и бусты, а сплит держит до четырёх игроков. Ярко, быстро и с настоящими кооп-механиками, а не просто «каждый сам за себя».</p>
+        <p class="desc">Командные гонки: трое в команде делят кольца и бусты, а сплит держит до четырёх игроков. Ярко, быстро и с настоящими кооп-механиками, а не просто «каждый сам за себя». Хороший вариант для тех, кто хочет гонки, но скучает по командной игре. Командные бусты и спасения напарника — главное, что здесь есть.</p>
         <ul class="tags"><li>split-screen</li><li>до 4 игроков</li><li>гонки</li><li>аркада</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/tsr_1.jpg" aria-label="Скриншот 1"><img src="img/tsr_1.jpg" alt="Team Sonic Racing — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/tsr_2.jpg" aria-label="Скриншот 2"><img src="img/tsr_2.jpg" alt="Team Sonic Racing — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/tsr_1.jpg" aria-label="Скриншот 1"><img src="img/tsr_1.jpg" alt="Team Sonic Racing — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/tsr_2.jpg" aria-label="Скриншот 2"><img src="img/tsr_2.jpg" alt="Team Sonic Racing — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/tsr_3.jpg" aria-label="Скриншот 3"><img src="img/tsr_3.jpg" alt="Team Sonic Racing — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/tsr_4.jpg" aria-label="Скриншот 4"><img src="img/tsr_4.jpg" alt="Team Sonic Racing — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/tsr_5.jpg" aria-label="Скриншот 5"><img src="img/tsr_5.jpg" alt="Team Sonic Racing — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">до 4 игроков · <span class="accent">≈5 часов</span></span>
@@ -865,9 +1019,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">24</span>Sumo Digital · 2012 · Гонки</div>
           </div>
         </div>
-        <p class="desc">Трансформирующиеся болиды: машина, катер, самолёт — в зависимости от участка трассы. Сплит до четырёх, куча Sega-персонажей и режим «все против всех».</p>
+        <p class="desc">Трансформирующиеся болиды: машина, катер, самолёт — в зависимости от участка трассы. Сплит до четырёх, куча Sega-персонажей и режим «все против всех». Одна из самых уважаемых аркадных гонок вообще, и до сих пор играется отлично. Трассы меняются на ходу, поэтому скучать не приходится ни на одном круге.</p>
         <ul class="tags"><li>split-screen</li><li>до 4 игроков</li><li>гонки</li><li>классика</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/sasrt_1.jpg" aria-label="Скриншот 1"><img src="img/sasrt_1.jpg" alt="Sonic &amp; All-Stars Racing Transformed — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/sasrt_2.jpg" aria-label="Скриншот 2"><img src="img/sasrt_2.jpg" alt="Sonic &amp; All-Stars Racing Transformed — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/sasrt_1.jpg" aria-label="Скриншот 1"><img src="img/sasrt_1.jpg" alt="Sonic &amp; All-Stars Racing Transformed — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/sasrt_2.jpg" aria-label="Скриншот 2"><img src="img/sasrt_2.jpg" alt="Sonic &amp; All-Stars Racing Transformed — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/sasrt_3.jpg" aria-label="Скриншот 3"><img src="img/sasrt_3.jpg" alt="Sonic &amp; All-Stars Racing Transformed — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/sasrt_4.jpg" aria-label="Скриншот 4"><img src="img/sasrt_4.jpg" alt="Sonic &amp; All-Stars Racing Transformed — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/sasrt_5.jpg" aria-label="Скриншот 5"><img src="img/sasrt_5.jpg" alt="Sonic &amp; All-Stars Racing Transformed — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">до 4 игроков · <span class="accent">≈8 часов</span></span>
@@ -889,9 +1049,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">25</span>Lucky Mountain Games / Sumo · 2020 · Гонки</div>
           </div>
         </div>
-        <p class="desc">Аркадные гонки в стиле начала 90-х: низкополигональные машины, дрифт и четыре сплит-экрана. Лёгкая, быстрая, без симуляторной духоты.</p>
+        <p class="desc">Аркадные гонки в стиле начала 90-х: низкополигональные машины, дрифт и четыре сплит-экрана. Лёгкая, быстрая, без симуляторной духоты. Есть кооп-режим и «все против всех» — на вечер хватит с запасом. Машины ведут себя предсказуемо, поэтому борьба идёт на трассе, а не с управлением. Музыка и стиль начала 90-х здесь не фон, а часть игры.</p>
         <ul class="tags"><li>split-screen</li><li>до 4 игроков</li><li>ретро</li><li>дрифт</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/hotshot_1.jpg" aria-label="Скриншот 1"><img src="img/hotshot_1.jpg" alt="Hotshot Racing — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/hotshot_2.jpg" aria-label="Скриншот 2"><img src="img/hotshot_2.jpg" alt="Hotshot Racing — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/hotshot_1.jpg" aria-label="Скриншот 1"><img src="img/hotshot_1.jpg" alt="Hotshot Racing — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/hotshot_2.jpg" aria-label="Скриншот 2"><img src="img/hotshot_2.jpg" alt="Hotshot Racing — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/hotshot_3.jpg" aria-label="Скриншот 3"><img src="img/hotshot_3.jpg" alt="Hotshot Racing — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/hotshot_4.jpg" aria-label="Скриншот 4"><img src="img/hotshot_4.jpg" alt="Hotshot Racing — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/hotshot_5.jpg" aria-label="Скриншот 5"><img src="img/hotshot_5.jpg" alt="Hotshot Racing — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">до 4 игроков · <span class="accent">≈5 часов</span></span>
@@ -913,9 +1079,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">26</span>Nadeo · 2016 · Гонки</div>
           </div>
         </div>
-        <p class="desc">Аркадный time-attack на безумных трассах с петлями и трамплинами. Сплит на четверых превращает заезды в челлендж «кто меньше раз улетит с трассы».</p>
+        <p class="desc">Аркадный time-attack на безумных трассах с петлями и трамплинами. Сплит на четверых превращает заезды в челлендж «кто меньше раз улетит с трассы». Трассы короткие, поэтому «ещё раз» звучит чаще, чем «хватит». Ошибки здесь нормальны: трассы проектировали так, чтобы на них падать. Начинать лучше с простых трасс и постепенно лезть в безумие.</p>
         <ul class="tags"><li>split-screen</li><li>до 4 игроков</li><li>аркада</li><li>трассы</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/tmturbo_1.jpg" aria-label="Скриншот 1"><img src="img/tmturbo_1.jpg" alt="Trackmania Turbo — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/tmturbo_2.jpg" aria-label="Скриншот 2"><img src="img/tmturbo_2.jpg" alt="Trackmania Turbo — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/tmturbo_1.jpg" aria-label="Скриншот 1"><img src="img/tmturbo_1.jpg" alt="Trackmania Turbo — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/tmturbo_2.jpg" aria-label="Скриншот 2"><img src="img/tmturbo_2.jpg" alt="Trackmania Turbo — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/tmturbo_3.jpg" aria-label="Скриншот 3"><img src="img/tmturbo_3.jpg" alt="Trackmania Turbo — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/tmturbo_4.jpg" aria-label="Скриншот 4"><img src="img/tmturbo_4.jpg" alt="Trackmania Turbo — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/tmturbo_5.jpg" aria-label="Скриншот 5"><img src="img/tmturbo_5.jpg" alt="Trackmania Turbo — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">до 4 игроков · <span class="accent">сессионно</span></span>
@@ -937,9 +1109,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">27</span>Milestone · 2022 · Гонки</div>
           </div>
         </div>
-        <p class="desc">Первый сплит в серии: два игрока на одном экране гоняют по реальным трассам MotoGP. Симуляторная физика, но с аркадными помощниками.</p>
+        <p class="desc">Первый сплит в серии: два игрока на одном экране гоняют по реальным трассам MotoGP. Симуляторная физика, но с аркадными помощниками. Вдвоём интересно не только ехать, но и сравнивать стиль: один тормозит позже, второй аккуратнее. Помощники настраиваются, поэтому новичок и ветеран могут ехать вместе.</p>
         <ul class="tags"><li>split-screen</li><li>мото</li><li>симулятор</li><li>2 игрока</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/motogp22_1.jpg" aria-label="Скриншот 1"><img src="img/motogp22_1.jpg" alt="MotoGP 22 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/motogp22_2.jpg" aria-label="Скриншот 2"><img src="img/motogp22_2.jpg" alt="MotoGP 22 — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/motogp22_1.jpg" aria-label="Скриншот 1"><img src="img/motogp22_1.jpg" alt="MotoGP 22 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/motogp22_2.jpg" aria-label="Скриншот 2"><img src="img/motogp22_2.jpg" alt="MotoGP 22 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/motogp22_3.jpg" aria-label="Скриншот 3"><img src="img/motogp22_3.jpg" alt="MotoGP 22 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/motogp22_4.jpg" aria-label="Скриншот 4"><img src="img/motogp22_4.jpg" alt="MotoGP 22 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/motogp22_5.jpg" aria-label="Скриншот 5"><img src="img/motogp22_5.jpg" alt="MotoGP 22 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">сессионно</span></span>
@@ -961,9 +1139,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">28</span>Rainbow Studios · 2018 · Гонки</div>
           </div>
         </div>
-        <p class="desc">Мотокросс и квадроциклы: сплит на двоих, трюки, суперкросс и открытые локации. Простая аркада для двоих за одним монитором.</p>
+        <p class="desc">Мотокросс и квадроциклы: сплит на двоих, трюки, суперкросс и открытые локации. Простая аркада для двоих за одним монитором. Управление прощает ошибки, поэтому вдвоём можно гонять без долгого обучения. Трюки дают очки, а падения лечатся перезапуском — можно пробовать снова. Физика аркадная, поэтому падения смешные, а не обидные.</p>
         <ul class="tags"><li>split-screen</li><li>мотокросс</li><li>трюки</li><li>2 игрока</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/mxatv_1.jpg" aria-label="Скриншот 1"><img src="img/mxatv_1.jpg" alt="MX vs ATV All Out — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/mxatv_2.jpg" aria-label="Скриншот 2"><img src="img/mxatv_2.jpg" alt="MX vs ATV All Out — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/mxatv_1.jpg" aria-label="Скриншот 1"><img src="img/mxatv_1.jpg" alt="MX vs ATV All Out — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/mxatv_2.jpg" aria-label="Скриншот 2"><img src="img/mxatv_2.jpg" alt="MX vs ATV All Out — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/mxatv_3.jpg" aria-label="Скриншот 3"><img src="img/mxatv_3.jpg" alt="MX vs ATV All Out — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/mxatv_4.jpg" aria-label="Скриншот 4"><img src="img/mxatv_4.jpg" alt="MX vs ATV All Out — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/mxatv_5.jpg" aria-label="Скриншот 5"><img src="img/mxatv_5.jpg" alt="MX vs ATV All Out — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">сессионно</span></span>
@@ -985,9 +1169,15 @@ footer a{color:#ffb4cd;text-decoration:none}
             <div class="sub"><span class="num">29</span>Rainbow Studios · 2021 · Гонки</div>
           </div>
         </div>
-        <p class="desc">Монстр-траки на аренах: сплит на двоих и кооп-режим, где можно вместе ломать декорации и прыгать с трамплинов.</p>
+        <p class="desc">Монстр-траки на аренах: сплит на двоих и кооп-режим, где можно вместе ломать декорации и прыгать с трамплинов. Плюс привычная кампания и прокачка. Самая беззаботная гонка в этом списке — чистое «поломать всё вместе». Кампания короткая, зато арены можно переигрывать ради рекордов. Прыжки и разрушения тут важнее времени на круге.</p>
         <ul class="tags"><li>split-screen</li><li>монстр-траки</li><li>кооп</li><li>2 игрока</li></ul>
-        <div class="gallery"><button class="shot" type="button" data-full="img/monsterjam_1.jpg" aria-label="Скриншот 1"><img src="img/monsterjam_1.jpg" alt="Monster Jam Steel Titans 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/monsterjam_2.jpg" aria-label="Скриншот 2"><img src="img/monsterjam_2.jpg" alt="Monster Jam Steel Titans 2 — скриншот 2" loading="lazy"></button></div>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/monsterjam_1.jpg" aria-label="Скриншот 1"><img src="img/monsterjam_1.jpg" alt="Monster Jam Steel Titans 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/monsterjam_2.jpg" aria-label="Скриншот 2"><img src="img/monsterjam_2.jpg" alt="Monster Jam Steel Titans 2 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/monsterjam_3.jpg" aria-label="Скриншот 3"><img src="img/monsterjam_3.jpg" alt="Monster Jam Steel Titans 2 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/monsterjam_4.jpg" aria-label="Скриншот 4"><img src="img/monsterjam_4.jpg" alt="Monster Jam Steel Titans 2 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/monsterjam_5.jpg" aria-label="Скриншот 5"><img src="img/monsterjam_5.jpg" alt="Monster Jam Steel Titans 2 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
         <div class="foot">
           <a class="totoc" href="#table">↑ К содержанию</a>
           <span class="facts">2 игрока · <span class="accent">сессионно</span></span>
@@ -1138,6 +1328,130 @@ footer a{color:#ffb4cd;text-decoration:none}
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="../assets/app.js?v=2026-11-14.1"></script>
+<script>
+(function(){
+  var V = "2026-11-27.1";
+  try {
+    fetch("../version.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if (!d || !d.v || d.v === V) return;
+      var k = "vupd:" + d.v;
+      try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) {}
+      location.replace(location.pathname + "?v=" + encodeURIComponent(d.v) + location.hash);
+    }).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+
+<script>
+(function(){
+  var roots=[].slice.call(document.querySelectorAll('[data-carousel]'));
+  roots.forEach(function(root){
+    var track=root.querySelector('.shots-track');
+    var shots=[].slice.call(track.querySelectorAll('.shot'));
+    if(!shots.length) return;
+    var prev=root.querySelector('.shots-btn.prev');
+    var next=root.querySelector('.shots-btn.next');
+    var dots=root.querySelector('.shots-dots');
+    var count=root.querySelector('.shots-count');
+    var idx=0;
+    shots.forEach(function(_,i){
+      var b=document.createElement('button');
+      b.type='button'; b.setAttribute('aria-label','Скриншот '+(i+1));
+      b.addEventListener('click',function(){ go(i); });
+      dots.appendChild(b);
+    });
+    function paint(){
+      [].forEach.call(dots.children,function(b,i){ b.classList.toggle('on', i===idx); });
+      if(count) count.textContent=(idx+1)+' / '+shots.length;
+      if(prev) prev.disabled = idx===0;
+      if(next) next.disabled = idx===shots.length-1;
+    }
+    function go(i,instant){
+      idx=Math.max(0,Math.min(shots.length-1,i));
+      var left=shots[idx].offsetLeft-shots[0].offsetLeft;
+      try{ track.scrollTo({left:left,behavior:instant?'auto':'smooth'}); }catch(e){ track.scrollLeft=left; }
+      if(!instant){
+        setTimeout(function(){ if(Math.abs(track.scrollLeft-left)>2){ track.scrollLeft=left; } },420);
+      }
+      paint();
+    }
+    if(prev) prev.addEventListener('click',function(){ go(idx-1); });
+    if(next) next.addEventListener('click',function(){ go(idx+1); });
+    var raf=null;
+    track.addEventListener('scroll',function(){
+      if(raf) return;
+      raf=requestAnimationFrame(function(){
+        raf=null;
+        var step=shots.length>1?(shots[1].offsetLeft-shots[0].offsetLeft):1;
+        if(!step) return;
+        var i=Math.round(track.scrollLeft/step);
+        if(i!==idx){ idx=Math.max(0,Math.min(shots.length-1,i)); paint(); }
+      });
+    },{passive:true});
+    root.tabIndex=0;
+    root.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'){ e.preventDefault(); go(idx-1); }
+      if(e.key==='ArrowRight'){ e.preventDefault(); go(idx+1); }
+    });
+    paint();
+  });
+})();
+(function(){
+  var lb=document.createElement('div'); lb.className='lb';
+  lb.innerHTML='<button class="lb-btn prev" type="button" aria-label="Предыдущий кадр">\u2039</button>'
+    +'<img alt="">'
+    +'<button class="lb-btn next" type="button" aria-label="Следующий кадр">\u203A</button>'
+    +'<div class="lb-count"></div>';
+  document.body.appendChild(lb);
+  var im=lb.querySelector('img');
+  var cnt=lb.querySelector('.lb-count');
+  var bPrev=lb.querySelector('.lb-btn.prev');
+  var bNext=lb.querySelector('.lb-btn.next');
+  var list=[], pos=0;
+  function show(){
+    im.src=list[pos];
+    cnt.textContent=(pos+1)+' / '+list.length;
+    var many=list.length>1;
+    bPrev.style.display=many?'':'none';
+    bNext.style.display=many?'':'none';
+    cnt.style.display=many?'':'none';
+  }
+  function open(images,i){
+    list=images; pos=i; show();
+    lb.classList.add('on'); document.body.style.overflow='hidden';
+  }
+  function close(){ lb.classList.remove('on'); document.body.style.overflow=''; }
+  function step(d){ if(list.length<2) return; pos=(pos+d+list.length)%list.length; show(); }
+  document.addEventListener('click',function(e){
+    var s=e.target.closest('.shot');
+    if(s){
+      var root=s.closest('[data-carousel]');
+      if(root){
+        var shots=[].slice.call(root.querySelectorAll('.shot'));
+        open(shots.map(function(x){ return x.getAttribute('data-full'); }), shots.indexOf(s));
+        return;
+      }
+    }
+    if(!lb.classList.contains('on')) return;
+    if(e.target.closest('.lb-btn.prev')){ step(-1); return; }
+    if(e.target.closest('.lb-btn.next')){ step(1); return; }
+    if(e.target===im||e.target===lb||e.target.closest('.lb-count')){ close(); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowLeft') step(-1);
+    if(e.key==='ArrowRight') step(1);
+  });
+})();
+(function(){
+  var btn=document.querySelector('.totop');
+  if(!btn) return;
+  function upd(){ if(window.scrollY>500){btn.classList.add('on');}else{btn.classList.remove('on');} }
+  window.addEventListener('scroll',upd,{passive:true});
+  upd();
+  btn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+})();
+</script>
 </body>
 </html>
