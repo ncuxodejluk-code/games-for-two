@@ -11,8 +11,7 @@
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
 <title>Кооп за одним ПК: 80 игр на двоих — локальная игра</title>
-<style>
-:root{
+<style>:root{
   --bg:#07070b; --card:#101017; --card2:#0c0c12;
   --line:rgba(255,255,255,.08); --txt:#e9e9f2; --dim:#9a9aae;
   --cyan:#38bdf8;
@@ -32,32 +31,6 @@ body{
 }
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 a{color:inherit}
-.nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
-  background:rgba(7,7,11,.72);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
-.nav a.link{font-size:13.5px;color:var(--dim);text-decoration:none;padding:6px 2px;white-space:nowrap}
-.nav a.link:hover{color:var(--txt)}
-.nav .spacer{flex:1}
-.nav .logo{width:168px;flex:0 0 auto;text-decoration:none;white-space:nowrap;font-weight:800;
-  letter-spacing:-.02em;font-size:15px;overflow:hidden}
-.nav .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.switch{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;
-  background:rgba(255,255,255,.03);flex:0 0 auto}
-.switch a{display:inline-flex;align-items:center;justify-content:center;width:124px;font-size:13px;font-weight:600;
-  line-height:1;text-decoration:none;color:var(--dim);padding:8px 0;border-radius:999px;white-space:nowrap;
-  transition:color .2s ease,background .2s ease}
-.switch a:hover{color:var(--txt)}
-.switch a.on{color:#0b0b12;background:linear-gradient(90deg,#38bdf8,#a855f7)}
-.home{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;
-  border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#dcdce8;
-  text-decoration:none;transition:border-color .2s ease,background .2s ease,color .2s ease}
-.home:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.07);color:#fff}
-.home svg{width:16px;height:16px}
-.anchors{display:flex;align-items:center;gap:18px}
-@media(max-width:1120px){.anchors{display:none}}
-@media(max-width:760px){.nav .logo{display:none}}
-@media(max-width:430px){.switch a{width:104px;font-size:12px}}
-
 .hero{padding:72px 0 16px}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;
   text-transform:uppercase;color:#c9c9d8;border:1px solid var(--line);border-radius:999px;
@@ -138,7 +111,8 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .lb .lb-btn.next{right:2vw}
 .lb .lb-count{position:absolute;bottom:2.2vh;left:50%;transform:translateX(-50%);font-size:12.5px;letter-spacing:.12em;
   color:#cfcfdd;background:rgba(7,7,11,.7);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px}
-@media(max-width:640px){.shots-btn{width:34px;height:34px;font-size:19px}.shots-dots button{width:20px}}
+@media(max-width:640px){.shots-btn{width:34px;height:34px;font-size:19px}
+.shots-dots button{width:20px}}
 .foot{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:13.5px;color:var(--dim)}
 .foot .facts{margin-left:auto}
 .accent{color:#a8e4ff}
@@ -195,9 +169,6 @@ footer a{color:#a8e4ff;text-decoration:none}
   background:linear-gradient(90deg,#38bdf8,#a855f7);transition:filter .2s ease,transform .2s ease;
   box-shadow:0 10px 24px -14px rgba(56,189,248,.9)}
 .totoc:hover{filter:brightness(1.12);transform:translateY(-1px)}
-
-
-
 /* --- единая шапка сайта (геометрия общая для всех страниц) --- */
 .nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
   background:rgba(7,7,11,.72);border-bottom:1px solid var(--line)}
@@ -2837,7 +2808,7 @@ footer a{color:#a8e4ff;text-decoration:none}
 
 <script>
 (function(){
-  var V = "2026-11-27.4";
+  var V = "2026-11-27.5";
   try {
     fetch("../version.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       if (!d || !d.v || d.v === V) return;

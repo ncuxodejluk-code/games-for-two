@@ -81,7 +81,7 @@ footer a{color:#a8e4ff;text-decoration:none}
 <body>
 <nav class="nav"><div class="wrap">
   <a class="logo" href="index.html">Подборки <b>игр</b></a>
-  <a class="home" href="index.html" aria-label="На главную" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></a>
+  <a class="home on" href="index.html" aria-label="На главную" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></a>
   <div class="switch"><a href="splitfiction-like/split-fiction-like-pc.html">Сплит</a><a href="coop-one-screen/coop-one-screen-pc.html">Кооп</a><a href="roguelike-2026/index.html">Рогалики</a><a href="hades-like-2026/index.html">Hades</a><a href="indie-ratings-2022-2026/index.html">Рейтинги</a></div>
   <div class="spacer"></div>
   <div class="anchors"></div>
@@ -154,7 +154,7 @@ footer a{color:#a8e4ff;text-decoration:none}
 </div>
 <script>
 (function(){
-  var V = "2026-11-27.4";
+  var V = "2026-11-27.5";
   try {
     fetch("../version.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       if (!d || !d.v || d.v === V) return;
