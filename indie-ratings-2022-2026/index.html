@@ -250,21 +250,29 @@ footer a{color:#a8e4ff;text-decoration:none}
 .note-warn{border-color:rgba(56,189,248,.28);background:rgba(56,189,248,.05)}
 @media(max-width:700px){.scale{font-size:13px}.scale th,.scale td{padding:7px 6px}}
 
-/* --- единая шапка сайта --- */
-.nav .logo{width:auto;max-width:230px;flex:0 0 auto;text-decoration:none;white-space:nowrap;font-weight:800;
-  letter-spacing:-.02em;font-size:15px;color:var(--txt)}
+/* --- единая шапка сайта (геометрия общая для всех страниц) --- */
+.nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+  background:rgba(7,7,11,.72);border-bottom:1px solid var(--line)}
+.nav .wrap{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;
+  gap:22px;height:56px}
+.nav .logo{width:auto;max-width:230px;flex:0 0 auto;overflow:hidden;text-overflow:ellipsis;
+  text-decoration:none;white-space:nowrap;font-weight:800;letter-spacing:-.02em;font-size:15px;color:var(--txt)}
 .nav .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav .anchors{display:flex;align-items:center;gap:20px;overflow:hidden;min-width:0}
+.nav a.link{font-size:13.5px;color:var(--dim);text-decoration:none;padding:6px 2px;white-space:nowrap}
+.nav a.link:hover{color:var(--txt)}
+.nav .spacer{flex:1 1 auto}
 .home{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;
   border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#dcdce8;
   text-decoration:none;transition:border-color .2s ease,background .2s ease,color .2s ease}
 .home:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.07);color:#fff}
 .home svg{width:16px;height:16px}
 .switch{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;
-  background:rgba(255,255,255,.03);flex:0 1 auto;overflow-x:auto;scrollbar-width:none}
+  background:rgba(255,255,255,.03);flex:0 0 auto;overflow-x:auto;scrollbar-width:none}
 .switch::-webkit-scrollbar{display:none}
-.switch a{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;line-height:1;
-  text-decoration:none;color:var(--dim);padding:8px 12px;border-radius:999px;white-space:nowrap;
-  transition:color .2s ease,background .2s ease}
+.switch a{display:inline-flex;align-items:center;justify-content:center;width:auto;flex:0 0 auto;
+  font-size:13px;font-weight:600;line-height:1;text-decoration:none;color:var(--dim);
+  padding:8px 12px;border-radius:999px;white-space:nowrap;transition:color .2s ease,background .2s ease}
 .switch a:hover{color:var(--txt)}
 .switch a.on{color:#0b0b12;background:linear-gradient(90deg,#38bdf8,#a855f7)}
 @media(max-width:1180px){.nav .anchors{display:none}}
@@ -2194,7 +2202,7 @@ footer a{color:#a8e4ff;text-decoration:none}
 <script src="assets/app.js"></script>
 <script>
 (function(){
-  var V = "2026-11-27.3";
+  var V = "2026-11-27.4";
   try {
     fetch("../version.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       if (!d || !d.v || d.v === V) return;
