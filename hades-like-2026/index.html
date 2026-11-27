@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0b0b12">
+<title>Игры в духе Hades: 26 штук — что вышло и что играть</title>
+<style>
+:root{
+  --bg:#07070b; --card:#101017; --card2:#0c0c12;
+  --line:rgba(255,255,255,.08); --txt:#e9e9f2; --dim:#9a9aae;
+  --cyan:#38bdf8;
+  --grad:linear-gradient(90deg,#38bdf8,#a855f7 55%,#ff2e74);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--txt);
+  font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 12% -8%, rgba(56,189,248,.15), transparent 60%),
+    radial-gradient(800px 500px at 92% 4%, rgba(255,46,116,.12), transparent 60%),
+    radial-gradient(700px 600px at 50% 40%, rgba(168,85,247,.06), transparent 65%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+.nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+  background:rgba(7,7,11,.72);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
+.nav a.link{font-size:13.5px;color:var(--dim);text-decoration:none;padding:6px 2px;white-space:nowrap}
+.nav a.link:hover{color:var(--txt)}
+.nav .spacer{flex:1}
+.nav .logo{width:168px;flex:0 0 auto;text-decoration:none;white-space:nowrap;font-weight:800;
+  letter-spacing:-.02em;font-size:15px;overflow:hidden}
+.nav .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.switch{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.03);flex:0 0 auto}
+.switch a{display:inline-flex;align-items:center;justify-content:center;width:124px;font-size:13px;font-weight:600;
+  line-height:1;text-decoration:none;color:var(--dim);padding:8px 0;border-radius:999px;white-space:nowrap;
+  transition:color .2s ease,background .2s ease}
+.switch a:hover{color:var(--txt)}
+.switch a.on{color:#0b0b12;background:linear-gradient(90deg,#38bdf8,#a855f7)}
+.home{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;
+  border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#dcdce8;
+  text-decoration:none;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.home:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.07);color:#fff}
+.home svg{width:16px;height:16px}
+.anchors{display:flex;align-items:center;gap:18px}
+@media(max-width:1120px){.anchors{display:none}}
+@media(max-width:760px){.nav .logo{display:none}}
+@media(max-width:430px){.switch a{width:104px;font-size:12px}}
+
+.hero{padding:72px 0 16px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:#c9c9d8;border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;background:rgba(255,255,255,.03)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1{font-size:clamp(36px,5.8vw,66px);line-height:1.03;letter-spacing:-.035em;margin:22px 0 0;font-weight:800}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:780px;color:#c3c3d2;font-size:19px;margin:20px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(255,255,255,.03);min-width:132px}
+.stat b{display:block;font-size:22px;letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.jump a{font-size:13px;text-decoration:none;color:#cfcfdd;border:1px solid var(--line);border-radius:999px;
+  padding:7px 13px;background:rgba(255,255,255,.03);transition:all .2s ease}
+.jump a:hover{border-color:rgba(56,189,248,.5);color:#fff;background:rgba(56,189,248,.1)}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:32px 0 6px}
+@media(max-width:1000px){.moods{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.moods{grid-template-columns:1fr}}
+.mood{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.mood-k{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.mood-v{font-weight:700;margin-top:6px;font-size:15.5px;line-height:1.3}
+.mood p{margin:8px 0 0;font-size:13.5px;color:#a9a9bb;line-height:1.45}
+.section{margin:62px 0 0;scroll-margin-top:74px}
+.sec-head{display:flex;align-items:baseline;gap:18px;border-top:1px solid var(--line);padding-top:26px;margin-bottom:26px}
+.sec-num{font-size:13px;font-weight:700;color:var(--cyan);letter-spacing:.1em}
+.sec-head h2{margin:0;font-size:clamp(25px,3.2vw,36px);letter-spacing:-.03em;font-weight:800}
+.sec-note{margin:6px 0 0;color:var(--dim);font-size:14.5px;max-width:660px}
+.sec-count{margin-left:auto;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.cards{display:grid;gap:24px}
+.card{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(180deg,var(--card),var(--card2));
+  box-shadow:0 30px 60px -40px rgba(0,0,0,.9);transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.34)}
+.banner{position:relative;aspect-ratio:21/9;min-height:160px;overflow:hidden;background:#0a0a10}
+.banner img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
+.banner-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,11,.05),rgba(7,7,11,.22) 55%,rgba(16,16,23,.98))}
+.pill{position:absolute;top:14px;right:14px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:6px 10px;border-radius:999px;font-weight:700;backdrop-filter:blur(6px)}
+.pill.shared{border:1px solid rgba(56,189,248,.45);background:rgba(6,16,22,.6);color:#a8e4ff}
+.pill.split{border:1px solid rgba(255,46,116,.45);background:rgba(22,6,12,.6);color:#ffb4cd}
+.body{padding:20px 26px 24px}
+.head{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px}
+.num{font-size:12px;font-weight:700;color:#8fd8ff;letter-spacing:.1em;padding-top:9px}
+.head h3{margin:0;font-size:clamp(21px,2.8vw,30px);letter-spacing:-.03em;font-weight:800;line-height:1.15}
+.sub{color:#a9a9bd;font-size:13.5px;margin-top:5px;letter-spacing:.01em}
+.desc{margin:0 0 14px;color:#d6d6e2;font-size:16.5px;max-width:76ch}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 18px}
+.tags li{font-size:12px;color:#bdbdcd;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.03)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.gallery{grid-template-columns:1fr}}
+.shot{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in;line-height:0}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .4s ease,filter .4s ease}
+.shot:hover img{transform:scale(1.035);filter:brightness(1.08)}
+.foot{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:13.5px;color:var(--dim)}
+.foot .facts{margin-left:auto}
+.accent{color:#a8e4ff}
+.steam{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:#dcdce8;transition:all .2s}
+.steam:hover{border-color:rgba(255,46,116,.5);color:#fff;background:rgba(255,46,116,.1)}
+.copylink{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;color:#dcdce8;background:none;
+  border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap;transition:all .2s}
+.copylink svg{width:14px;height:14px;flex:0 0 auto;opacity:.85}
+.copylink:hover{border-color:rgba(56,189,248,.5);color:#fff;background:rgba(56,189,248,.1)}
+.copylink.done{border-color:rgba(52,211,153,.55);color:#4ade80;background:rgba(52,211,153,.08)}
+.copylink.done svg{opacity:1}
+@media(max-width:600px){.foot{flex-wrap:wrap}}
+.bonus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.bonus-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.bonus-grid{grid-template-columns:1fr}}
+.mini{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.025)}
+.mini img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.92}
+.mini-body{padding:14px 16px 16px}
+.mini h4{margin:0;font-size:16px;letter-spacing:-.01em}
+.mini h4 span{color:var(--dim);font-weight:400;font-size:13px}
+.mini-sub{font-size:12px;color:var(--dim);margin-top:2px}
+.mini p{margin:8px 0 0;font-size:13.5px;color:#b8b8c9;line-height:1.5}
+.note{border:1px solid var(--line);border-radius:20px;padding:22px 24px;background:rgba(255,255,255,.025);margin-top:26px}
+.note h3{margin:0 0 10px;font-size:17px;letter-spacing:-.01em}
+.note p{margin:8px 0;font-size:14.5px;color:#c2c2d2}
+.note b{color:#fff}
+.note a{color:#a8e4ff}
+.warn{border-color:rgba(56,189,248,.28);background:rgba(56,189,248,.05)}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:800px){.faq{grid-template-columns:1fr}}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.025)}
+.q h4{margin:0 0 6px;font-size:15px}
+.q p{margin:0;font-size:14px;color:#b6b6c7}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.t-name a{text-decoration:none;font-weight:600}
+.t-name a:hover{color:#a8e4ff}
+.tbl-wrap{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:18px;padding:4px 10px;background:rgba(255,255,255,.02);
+  scrollbar-width:thin;scrollbar-color:#3c3c4e rgba(255,255,255,.05)}
+.tbl-wrap::-webkit-scrollbar{width:10px;height:10px}
+.tbl-wrap::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:999px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:#3c3c4e;border-radius:999px}
+.tbl-wrap::-webkit-scrollbar-thumb:hover{background:#55556d}
+.tbl-wrap::-webkit-scrollbar-corner{background:transparent}
+footer{margin:80px 0 60px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer a{color:#a8e4ff;text-decoration:none}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(4,4,7,.92);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out;backdrop-filter:blur(8px)}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+.totop{position:fixed;right:max(16px,calc(50% - 542px));bottom:24px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.16);background:rgba(16,16,23,.84);color:#fff;cursor:pointer;z-index:60;
+  backdrop-filter:blur(10px);opacity:0;transform:translateY(12px);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,border-color .25s ease,background .25s ease;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:18px;height:18px}
+.totop:hover{border-color:rgba(56,189,248,.65);background:rgba(56,189,248,.16)}
+@media(max-width:600px){.totop{right:16px;bottom:16px;width:42px;height:42px}}
+@media print{.totop{display:none}}
+.micro{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:0 0 auto;border:1px solid var(--line);background:#0a0a10}
+.head{align-items:center}
+.sub .num{padding-top:0;margin-right:8px}
+.totoc{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:700;
+  color:#0b0b12;border:0;border-radius:999px;padding:8px 15px;white-space:nowrap;
+  background:linear-gradient(90deg,#38bdf8,#a855f7);transition:filter .2s ease,transform .2s ease;
+  box-shadow:0 10px 24px -14px rgba(56,189,248,.9)}
+.totoc:hover{filter:brightness(1.12);transform:translateY(-1px)}
+
+/* локальная версия: без переключателя подборок */
+.nav .wrap{gap:16px}
+.nav .anchors{gap:14px;overflow:hidden}
+.nav a.link{font-size:13px;padding:6px 0}
+@media(max-width:1180px){.nav .anchors{display:none}}
+.t-n{color:#7f7f95;font-size:12px}
+.tbl-wrap tbody td:first-child{white-space:nowrap}
+.facts{white-space:nowrap}
+@media(max-width:760px){.facts{white-space:normal}}
+
+/* --- карусель скриншотов --- */
+.shots{position:relative;margin-top:4px}
+.shots-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  border-radius:12px;overscroll-behavior-x:contain}
+.shots-track::-webkit-scrollbar{display:none}
+.shots .shot{flex:0 0 100%;scroll-snap-align:start;padding:0;border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;background:#000;cursor:zoom-in;line-height:0}
+.shots .shot img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .4s ease,filter .4s ease}
+.shots .shot:hover img{transform:scale(1.02);filter:brightness(1.06)}
+.shots-btn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);background:rgba(10,10,16,.7);color:#fff;font-size:22px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;backdrop-filter:blur(6px);
+  padding:0 0 3px;transition:border-color .2s ease,background .2s ease,opacity .2s ease}
+.shots-btn:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.18)}
+.shots-btn.prev{left:10px}
+.shots-btn.next{right:10px}
+.shots-btn[disabled]{opacity:.25;cursor:default;background:rgba(10,10,16,.5)}
+.shots-count{position:absolute;top:12px;right:12px;font-size:11px;letter-spacing:.1em;padding:5px 9px;border-radius:999px;
+  background:rgba(7,7,11,.66);border:1px solid rgba(255,255,255,.14);color:#dcdce8;backdrop-filter:blur(6px);z-index:3}
+.shots-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.shots-dots button{width:26px;height:4px;border-radius:999px;border:0;background:rgba(255,255,255,.16);cursor:pointer;
+  padding:0;transition:background .2s ease,transform .2s ease}
+.shots-dots button:hover{background:rgba(255,255,255,.32)}
+.shots-dots button.on{background:linear-gradient(90deg,#38bdf8,#a855f7);transform:scaleY(1.4)}
+.lb .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.2);background:rgba(12,12,20,.72);color:#fff;font-size:26px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 0 4px;z-index:2}
+.lb .lb-btn:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.2)}
+.lb .lb-btn.prev{left:2vw}
+.lb .lb-btn.next{right:2vw}
+.lb .lb-count{position:absolute;bottom:2.2vh;left:50%;transform:translateX(-50%);font-size:12.5px;letter-spacing:.12em;
+  color:#cfcfdd;background:rgba(7,7,11,.7);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px}
+@media(max-width:640px){.shots-btn{width:34px;height:34px;font-size:19px}.shots-dots button{width:20px}}
+
+.us{color:#8f8fa3;font-size:12.5px}
+.facts{white-space:normal}
+
+/* таблица на узких экранах: оставляем игру, дату и отзывы */
+@media(max-width:700px){
+  .tbl-wrap table{font-size:13.5px}
+  .tbl-wrap th,.tbl-wrap td{padding:9px 8px}
+  .tbl-wrap th:nth-child(4),.tbl-wrap td:nth-child(4),
+  .tbl-wrap th:nth-child(5),.tbl-wrap td:nth-child(5){display:none}
+  .tbl-wrap tbody td:first-child{white-space:normal}
+  .tbl-wrap tbody td{white-space:nowrap}
+  .tbl-wrap tbody td:first-child{white-space:normal}
+  .t-n{min-width:0}
+}
+@media(max-width:700px){
+  .facts{display:block;width:100%;order:3}
+  .foot{flex-wrap:wrap}
+}
+
+/* --- единая шапка сайта --- */
+.nav .logo{width:auto;max-width:230px;flex:0 0 auto;text-decoration:none;white-space:nowrap;font-weight:800;
+  letter-spacing:-.02em;font-size:15px;color:var(--txt)}
+.nav .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;
+  border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#dcdce8;
+  text-decoration:none;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.home:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.07);color:#fff}
+.home svg{width:16px;height:16px}
+.switch{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.03);flex:0 1 auto;overflow-x:auto;scrollbar-width:none}
+.switch::-webkit-scrollbar{display:none}
+.switch a{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;line-height:1;
+  text-decoration:none;color:var(--dim);padding:8px 12px;border-radius:999px;white-space:nowrap;
+  transition:color .2s ease,background .2s ease}
+.switch a:hover{color:var(--txt)}
+.switch a.on{color:#0b0b12;background:linear-gradient(90deg,#38bdf8,#a855f7)}
+@media(max-width:1180px){.nav .anchors{display:none}}
+@media(max-width:980px){.nav .logo{display:none}}
+@media(max-width:760px){.switch a{padding:7px 9px;font-size:12px}}
+@media(max-width:480px){.switch a{padding:6px 7px;font-size:11.5px}.nav .wrap{gap:8px}}
+
+</style>
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="0">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="../index.html">Подборки <b>игр</b></a>
+  <a class="home" href="../index.html" aria-label="На главную" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></a>
+  <div class="switch"><a href="../splitfiction-like/split-fiction-like-pc.html">Сплит</a><a href="../coop-one-screen/coop-one-screen-pc.html">Кооп</a><a href="../roguelike-2026/index.html">Рогалики</a><a class="on" href="../hades-like-2026/index.html">Hades</a><a href="../indie-ratings-2022-2026/index.html">Рейтинги</a></div>
+  <div class="spacer"></div>
+  <div class="anchors"><a class="link" href="#sec01">Свежее 2026</a><a class="link" href="#sec02">2024–2025</a><a class="link" href="#sec03">Классика</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="kicker"><i></i>каталог · Steam · ноябрь 2026</div>
+  <h1>Игры в духе Hades:<br><span class="g">26 штук на любой вкус</span></h1>
+  <p class="lede">Собрано по механике, а не по тегу: быстрый бой, забег по комнатам, благословения между ними
+  и история, которую хочется досмотреть. У каждой игры — подробное описание, пять скриншотов в карусели
+  и ссылка в Steam.</p>
+  <div class="stats">
+    <div class="stat"><b>26</b><span>игр в каталоге</span></div>
+    <div class="stat"><b>5</b><span>кадров в карусели</span></div>
+    <div class="stat"><b>3</b><span>раздела</span></div>
+    <div class="stat"><b>12</b><span>с рейтингом 90%+</span></div>
+  </div>
+  <div class="jump"><a href="#table">Содержание</a><a href="#sec01">Свежее 2026</a><a href="#sec02">2024–2025</a><a href="#sec03">Классика</a></div>
+  <div class="moods"><div class="mood"><div class="mood-k">Хочу продолжение</div><div class="mood-v">Hades II</div><p>Мелиноя, Олимп и Титаны — 96% из 66 тысяч отзывов.</p></div><div class="mood"><div class="mood-k">Хочу сюжет</div><div class="mood-v">Annihilated</div><p>История сломленного героя, четыре маршрута и расплата.</p></div><div class="mood"><div class="mood-k">Хочу с друзьями</div><div class="mood-v">SWORN</div><p>Кооп на четверых про павший Камелот и рыцарей.</p></div><div class="mood"><div class="mood-k">Хочу классику</div><div class="mood-v">Dead Cells</div><p>Эталон роглайт-метроидвании за 499 ₽.</p></div><div class="mood"><div class="mood-k">Хочу подешевле</div><div class="mood-v">Ember Knights</div><p>248 ₽, кооп до четырёх и мягкий вход в жанр.</p></div></div>
+</div></header>
+
+<main class="wrap">
+  <section class="section" id="table">
+    <div class="sec-head">
+      <span class="sec-num">00</span>
+      <div>
+        <h2>Содержание</h2>
+        <p class="sec-note">Все 26 игр списком: клик по названию ведёт к карточке. Таблица прокручивается.</p>
+      </div>
+      <span class="sec-count">оглавление</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Игра</th><th>Дата</th><th>Отзывы</th><th>Цена</th><th>Раздел</th></tr></thead>
+        <tbody><tr><td class="t-name"><a href="#g-grimtrials">Grim Trials</a></td><td>19.08</td><td>81% <span class="t-n">(33)</span></td><td>785 ₽</td><td>Свежее 2026</td></tr><tr><td class="t-name"><a href="#g-cinderia">Cinderia</a></td><td>30.03</td><td>95% <span class="t-n">(909)</span></td><td>520 ₽</td><td>Свежее 2026</td></tr><tr><td class="t-name"><a href="#g-annihilated">Annihilated</a></td><td>09.11</td><td>95% <span class="t-n">(1 973)</span></td><td>745 ₽</td><td>Свежее 2026</td></tr><tr><td class="t-name"><a href="#g-asteris">ASTERIS</a></td><td>05.11</td><td>92% <span class="t-n">(126)</span></td><td>890 ₽</td><td>Свежее 2026</td></tr><tr><td class="t-name"><a href="#g-neonabyss2">Neon Abyss 2</a></td><td>07.10</td><td>88% <span class="t-n">(510)</span></td><td>710 ₽</td><td>Свежее 2026</td></tr><tr><td class="t-name"><a href="#g-sakura">Eternal Palace Sakura</a></td><td>04.11</td><td>80% <span class="t-n">(175)</span></td><td>555 ₽</td><td>Свежее 2026</td></tr><tr><td class="t-name"><a href="#g-trakonius">Trakonius</a></td><td>13.11</td><td>81% <span class="t-n">(362)</span></td><td>288 ₽</td><td>Свежее 2026</td></tr><tr><td class="t-name"><a href="#g-astralhunter">Astral Hunter: Homebound</a></td><td>13.11</td><td>83% <span class="t-n">(160)</span></td><td>336 ₽</td><td>Свежее 2026</td></tr><tr><td class="t-name"><a href="#g-immortals33">33 Immortals</a></td><td>10.06</td><td>79% <span class="t-n">(952)</span></td><td>655,60 ₽</td><td>Свежее 2026</td></tr><tr><td class="t-name"><a href="#g-hades2">Hades II</a></td><td>25.09</td><td>96% <span class="t-n">(66 483)</span></td><td>1100 ₽</td><td>2024–2025</td></tr><tr><td class="t-name"><a href="#g-sworn">SWORN</a></td><td>23.09</td><td>82% <span class="t-n">(2 739)</span></td><td>$24.99</td><td>2024–2025</td></tr><tr><td class="t-name"><a href="#g-lostinrandom">Lost in Random: The Eternal Die</a></td><td>17.06</td><td>84% <span class="t-n">(799)</span></td><td>880 ₽</td><td>2024–2025</td></tr><tr><td class="t-name"><a href="#g-warriorsabyss">WARRIORS: Abyss</a></td><td>12.02</td><td>87% <span class="t-n">(834)</span></td><td>$24.99</td><td>2024–2025</td></tr><tr><td class="t-name"><a href="#g-windblown">Windblown</a></td><td>24.10</td><td>92% <span class="t-n">(4 993)</span></td><td>899 ₽</td><td>2024–2025</td></tr><tr><td class="t-name"><a href="#g-ravenswatch">Ravenswatch</a></td><td>26.09</td><td>85% <span class="t-n">(8 612)</span></td><td>399 ₽</td><td>2024–2025</td></tr><tr><td class="t-name"><a href="#g-tmnt">Teenage Mutant Ninja Turtles: Splintered Fate</a></td><td>06.11</td><td>85% <span class="t-n">(2 604)</span></td><td>$7.49</td><td>2024–2025</td></tr><tr><td class="t-name"><a href="#g-deadcells">Dead Cells</a></td><td>06.08</td><td>96% <span class="t-n">(44 925)</span></td><td>499 ₽</td><td>Классика</td></tr><tr><td class="t-name"><a href="#g-cotdg">Curse of the Dead Gods</a></td><td>23.02</td><td>84% <span class="t-n">(3 793)</span></td><td>1199 ₽</td><td>Классика</td></tr><tr><td class="t-name"><a href="#g-skul">Skul: The Hero Slayer</a></td><td>20.01</td><td>92% <span class="t-n">(9 715)</span></td><td>460 ₽</td><td>Классика</td></tr><tr><td class="t-name"><a href="#g-roguelegacy2">Rogue Legacy 2</a></td><td>28.04</td><td>91% <span class="t-n">(7 744)</span></td><td>880 ₽</td><td>Классика</td></tr><tr><td class="t-name"><a href="#g-childrenofmorta">Children of Morta</a></td><td>03.09</td><td>88% <span class="t-n">(7 668)</span></td><td>465 ₽</td><td>Классика</td></tr><tr><td class="t-name"><a href="#g-astralascent">Astral Ascent</a></td><td>14.11</td><td>95% <span class="t-n">(1 882)</span></td><td>240 ₽</td><td>Классика</td></tr><tr><td class="t-name"><a href="#g-emberknights">Ember Knights</a></td><td>18.07</td><td>95% <span class="t-n">(3 904)</span></td><td>248 ₽</td><td>Классика</td></tr><tr><td class="t-name"><a href="#g-warmsnow">Warm Snow</a></td><td>18.01</td><td>94% <span class="t-n">(1 314)</span></td><td>539 ₽</td><td>Классика</td></tr><tr><td class="t-name"><a href="#g-haveanicedeath">Have a Nice Death</a></td><td>22.03</td><td>87% <span class="t-n">(4 217)</span></td><td>349 ₽</td><td>Классика</td></tr><tr><td class="t-name"><a href="#g-dreamscaper">Dreamscaper</a></td><td>05.08</td><td>91% <span class="t-n">(1 342)</span></td><td>176 ₽</td><td>Классика</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="sec01">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <div>
+        <h2>Свежее 2026</h2>
+        <p class="sec-note">Девять игр, вышедших в этом году: от жнеца-стажёра в академии смерти до рейда на 33 игрока.</p>
+      </div>
+      <span class="sec-count">9 игр</span>
+    </div>
+    <div class="cards">
+    <article class="card" id="g-grimtrials">
+      <div class="banner">
+        <img src="img/grimtrials_h.jpg" alt="Grim Trials" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2026</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/grimtrials_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Grim Trials</h3>
+            <div class="sub"><span class="num">01</span>Glory Jam · 19 августа 2026 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Жнец-стажёр проходит испытания в академии смерти: комнаты с врагами, оружие и благословения между ними, а ещё другие жнецы и наставники, с которыми можно сблизиться. Драка быстрая и злая, с огнестрелом и хэви-металом в основе, а тайна собственной жизни и любви раскрывается между попытками. Игра совсем свежая, отзывов пока мало — вариант для тех, кому мало Hades II и хочется ещё.</p>
+        <ul class="tags"><li>боевой рогалик</li><li>хэви-метал</li><li>новинка</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/grimtrials_1.jpg" aria-label="Скриншот 1"><img src="img/grimtrials_1.jpg" alt="Grim Trials — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/grimtrials_2.jpg" aria-label="Скриншот 2"><img src="img/grimtrials_2.jpg" alt="Grim Trials — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/grimtrials_3.jpg" aria-label="Скриншот 3"><img src="img/grimtrials_3.jpg" alt="Grim Trials — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/grimtrials_4.jpg" aria-label="Скриншот 4"><img src="img/grimtrials_4.jpg" alt="Grim Trials — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/grimtrials_5.jpg" aria-label="Скриншот 5"><img src="img/grimtrials_5.jpg" alt="Grim Trials — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">81% из 33 отзывов · <span class="accent">785 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2621930/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-cinderia">
+      <div class="banner">
+        <img src="img/cinderia_h.jpg" alt="Cinderia" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2026</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/cinderia_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Cinderia</h3>
+            <div class="sub"><span class="num">02</span>MyACG Studio · 30 марта 2026 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Если искать замену Hades по ритму боя, то в этом году ближе не нашлось: быстрые комбо, уклонения и комнаты с выбором усилений. Поверх — «угли маны»: сила растёт вместе с порчей, и каждую комнату приходится решать, сколько взять. Рисованная картинка обманчиво милая, а игра злая и требует точности. Подойдёт тем, кто в Hades любил именно драку и готов терпеть наказание за ошибку.</p>
+        <ul class="tags"><li>быстрый бой</li><li>порча</li><li>2026</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/cinderia_1.jpg" aria-label="Скриншот 1"><img src="img/cinderia_1.jpg" alt="Cinderia — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/cinderia_2.jpg" aria-label="Скриншот 2"><img src="img/cinderia_2.jpg" alt="Cinderia — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/cinderia_3.jpg" aria-label="Скриншот 3"><img src="img/cinderia_3.jpg" alt="Cinderia — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/cinderia_4.jpg" aria-label="Скриншот 4"><img src="img/cinderia_4.jpg" alt="Cinderia — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/cinderia_5.jpg" aria-label="Скриншот 5"><img src="img/cinderia_5.jpg" alt="Cinderia — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">95% из 909 отзывов · <span class="accent">520 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/3214610/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-annihilated">
+      <div class="banner">
+        <img src="img/annihilated_h.jpg" alt="Annihilated" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2026</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/annihilated_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Annihilated</h3>
+            <div class="sub"><span class="num">03</span>Death Kumiai · 9 ноября 2026 · инди, ролевые игры</div>
+          </div>
+        </div>
+        <p class="desc">Партия героя уничтожена: ты выносишь одного из них из проклятого подземелья и по дороге узнаёшь, что именно его сломал. Между забегами — разговоры, отношения и четыре маршрута, у каждого своя расплата. Сюжет здесь важнее прокачки, а история идёт после каждой смерти, как в Hades. Для тех, кто ждал от Hades новых диалогов больше, чем боссов.</p>
+        <ul class="tags"><li>сюжет</li><li>RPG</li><li>мрачное</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/annihilated_1.jpg" aria-label="Скриншот 1"><img src="img/annihilated_1.jpg" alt="Annihilated — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/annihilated_2.jpg" aria-label="Скриншот 2"><img src="img/annihilated_2.jpg" alt="Annihilated — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/annihilated_3.jpg" aria-label="Скриншот 3"><img src="img/annihilated_3.jpg" alt="Annihilated — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/annihilated_4.jpg" aria-label="Скриншот 4"><img src="img/annihilated_4.jpg" alt="Annihilated — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/annihilated_5.jpg" aria-label="Скриншот 5"><img src="img/annihilated_5.jpg" alt="Annihilated — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">95% из 1 973 отзывов · <span class="accent">745 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2638080/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-asteris">
+      <div class="banner">
+        <img src="img/asteris_h.jpg" alt="ASTERIS" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2026</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/asteris_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>ASTERIS</h3>
+            <div class="sub"><span class="num">04</span>ARCENCIEL · 5 ноября 2026 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Слэшер для команды до четырёх, с боссами в духе MMO-рейдов: 33 активных навыка, у каждого 24 модификации, облик бога и ультимейт. Внутри забега всё держится на синергиях отряда, а снаряжение и развитие переходят из попытки в попытку. Отзывов пока немного, но из свежих кооперативов этот ближе всего к темпу Hades. Берите, если есть с кем играть.</p>
+        <ul class="tags"><li>кооп до 4</li><li>слэшер</li><li>боссы</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/asteris_1.jpg" aria-label="Скриншот 1"><img src="img/asteris_1.jpg" alt="ASTERIS — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/asteris_2.jpg" aria-label="Скриншот 2"><img src="img/asteris_2.jpg" alt="ASTERIS — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/asteris_3.jpg" aria-label="Скриншот 3"><img src="img/asteris_3.jpg" alt="ASTERIS — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/asteris_4.jpg" aria-label="Скриншот 4"><img src="img/asteris_4.jpg" alt="ASTERIS — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/asteris_5.jpg" aria-label="Скриншот 5"><img src="img/asteris_5.jpg" alt="ASTERIS — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">92% из 126 отзывов · <span class="accent">890 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/5365410/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-neonabyss2">
+      <div class="banner">
+        <img src="img/neonabyss2_h.jpg" alt="Neon Abyss 2" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2026</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/neonabyss2_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Neon Abyss 2</h3>
+            <div class="sub"><span class="num">05</span>Veewo Games · 7 октября 2026 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Вид сбоку, питомцы, бесконечные синергии предметов и онлайн-кооп на четверых — экшен-роглайт, выросший из хитовой первой части. Уровни здесь ветвятся, а не делятся на комнаты, так что это скорее Dead Cells, чем Hades, зато темп, метапрогресс и «ещё один забег» работают так же. Хороший вариант, если нравится собирать билд из случайных предметов и играть с друзьями.</p>
+        <ul class="tags"><li>вид сбоку</li><li>питомцы</li><li>кооп</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/neonabyss2_1.jpg" aria-label="Скриншот 1"><img src="img/neonabyss2_1.jpg" alt="Neon Abyss 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/neonabyss2_2.jpg" aria-label="Скриншот 2"><img src="img/neonabyss2_2.jpg" alt="Neon Abyss 2 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/neonabyss2_3.jpg" aria-label="Скриншот 3"><img src="img/neonabyss2_3.jpg" alt="Neon Abyss 2 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/neonabyss2_4.jpg" aria-label="Скриншот 4"><img src="img/neonabyss2_4.jpg" alt="Neon Abyss 2 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/neonabyss2_5.jpg" aria-label="Скриншот 5"><img src="img/neonabyss2_5.jpg" alt="Neon Abyss 2 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">88% из 510 отзывов · <span class="accent">710 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2235200/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-sakura">
+      <div class="banner">
+        <img src="img/sakura_h.jpg" alt="Eternal Palace Sakura" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2026</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/sakura_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Eternal Palace Sakura</h3>
+            <div class="sub"><span class="num">06</span>Denneko Yuugi · 4 ноября 2026 · экшены</div>
+          </div>
+        </div>
+        <p class="desc">Дворец-лабиринт с беспокойными ёкаями и аниме-стилистика: бой строится на клинках и уклонениях. Долгой прокачки здесь нет, так что сюда идут за дракой и атмосферой, а не за метапрогрессом. Этажи дворца постоянно меняются, так что заучивать расклад не получится. Тем, кому в Hades нравилась картинка и настроение, а не сложность, будет в самый раз.</p>
+        <ul class="tags"><li>аниме</li><li>3D</li><li>ёкаи</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/sakura_1.jpg" aria-label="Скриншот 1"><img src="img/sakura_1.jpg" alt="Eternal Palace Sakura — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/sakura_2.jpg" aria-label="Скриншот 2"><img src="img/sakura_2.jpg" alt="Eternal Palace Sakura — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/sakura_3.jpg" aria-label="Скриншот 3"><img src="img/sakura_3.jpg" alt="Eternal Palace Sakura — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/sakura_4.jpg" aria-label="Скриншот 4"><img src="img/sakura_4.jpg" alt="Eternal Palace Sakura — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/sakura_5.jpg" aria-label="Скриншот 5"><img src="img/sakura_5.jpg" alt="Eternal Palace Sakura — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">80% из 175 отзывов · <span class="accent">555 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2991310/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-trakonius">
+      <div class="banner">
+        <img src="img/trakonius_h.jpg" alt="Trakonius" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2026</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/trakonius_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Trakonius</h3>
+            <div class="sub"><span class="num">07</span>Edvar Studio · 13 ноября 2026 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Песчаная арена, гладиатор против Марса и четыре площадки с мифическими тварями и боссами; между схватками выбираешь усиления. Рогалик короткий и злой, на Hades не замахивается, зато ритм «дай ещё один бой» выдерживает. За 288 рублей это способ провести вечер в драке для тех, кто хочет просто подраться и не ждёт от рогалика большего.</p>
+        <ul class="tags"><li>арена</li><li>гладиатор</li><li>дёшево</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/trakonius_1.jpg" aria-label="Скриншот 1"><img src="img/trakonius_1.jpg" alt="Trakonius — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/trakonius_2.jpg" aria-label="Скриншот 2"><img src="img/trakonius_2.jpg" alt="Trakonius — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/trakonius_3.jpg" aria-label="Скриншот 3"><img src="img/trakonius_3.jpg" alt="Trakonius — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/trakonius_4.jpg" aria-label="Скриншот 4"><img src="img/trakonius_4.jpg" alt="Trakonius — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/trakonius_5.jpg" aria-label="Скриншот 5"><img src="img/trakonius_5.jpg" alt="Trakonius — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">81% из 362 отзывов · <span class="accent">288 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2418490/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-astralhunter">
+      <div class="banner">
+        <img src="img/astralhunter_h.jpg" alt="Astral Hunter: Homebound" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2026</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/astralhunter_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Astral Hunter: Homebound</h3>
+            <div class="sub"><span class="num">08</span>Mosscat · 13 ноября 2026 · экшены</div>
+          </div>
+        </div>
+        <p class="desc">Ловишь инопланетных тварей, приручаешь их ради ресурсов или помощи в бою и собираешь оружие с модулями — экшен сверху, где билд важнее всего. Забеги короткие, кооп есть, а почти вся глубина в комбинациях питомцев и модулей. Даже при скромном объёме здесь ясная идея и приятный темп: подойдёт тем, кому важнее сборка, чем сюжет.</p>
+        <ul class="tags"><li>питомцы</li><li>вид сверху</li><li>кооп</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/astralhunter_1.jpg" aria-label="Скриншот 1"><img src="img/astralhunter_1.jpg" alt="Astral Hunter: Homebound — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/astralhunter_2.jpg" aria-label="Скриншот 2"><img src="img/astralhunter_2.jpg" alt="Astral Hunter: Homebound — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/astralhunter_3.jpg" aria-label="Скриншот 3"><img src="img/astralhunter_3.jpg" alt="Astral Hunter: Homebound — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/astralhunter_4.jpg" aria-label="Скриншот 4"><img src="img/astralhunter_4.jpg" alt="Astral Hunter: Homebound — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/astralhunter_5.jpg" aria-label="Скриншот 5"><img src="img/astralhunter_5.jpg" alt="Astral Hunter: Homebound — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">83% из 160 отзывов · <span class="accent">336 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/3540610/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-immortals33">
+      <div class="banner">
+        <img src="img/immortals33_h.jpg" alt="33 Immortals" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2026</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/immortals33_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>33 Immortals</h3>
+            <div class="sub"><span class="num">09</span>Thunder Lotus · 10 июня 2026 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Тридцать три бессмертных штурмуют ад по мотивам «Божественной комедии» — кооп-роглайт от авторов Spiritfarer, где один забег делят десятки игроков. Бой почти как в Hades — резкие удары, уклонения, комбо, — но масштаб рейдовый: общие цели, подъём павших и хаос на экране. Такого размера в жанре больше нет, правда, отзывы неровные. Идти сюда стоит за ощущением, что в Hades играет целая армия.</p>
+        <ul class="tags"><li>33 игрока</li><li>рейд</li><li>кооп</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/immortals33_1.jpg" aria-label="Скриншот 1"><img src="img/immortals33_1.jpg" alt="33 Immortals — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/immortals33_2.jpg" aria-label="Скриншот 2"><img src="img/immortals33_2.jpg" alt="33 Immortals — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/immortals33_3.jpg" aria-label="Скриншот 3"><img src="img/immortals33_3.jpg" alt="33 Immortals — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/immortals33_4.jpg" aria-label="Скриншот 4"><img src="img/immortals33_4.jpg" alt="33 Immortals — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/immortals33_5.jpg" aria-label="Скриншот 5"><img src="img/immortals33_5.jpg" alt="33 Immortals — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">79% из 952 отзывов · <span class="accent">655,60 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/958520/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec02">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <div>
+        <h2>2024–2025</h2>
+        <p class="sec-note">Крупные релизы последних двух лет, включая продолжение эталона и кооп-варианты.</p>
+      </div>
+      <span class="sec-count">7 игр</span>
+    </div>
+    <div class="cards">
+    <article class="card" id="g-hades2">
+      <div class="banner">
+        <img src="img/hades2_h.jpg" alt="Hades II" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2025</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/hades2_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Hades II</h3>
+            <div class="sub"><span class="num">01</span>Supergiant Games · 25 сентября 2025 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Мелиноя, дочь Аида, пробивается через подземный мир и Олимп, собирает благословения богов и воюет с Титанами — продолжение эталона, с которого удобно начинать жанр. Оружия, богов и разговоров между забегами стало больше, а из раннего доступа игра вышла 25 сентября 2025-го. Если жанр для вас новый, знакомство лучше начинать здесь: объяснить, что такое Hades, проще всего этой игрой.</p>
+        <ul class="tags"><li>эталон</li><li>сюжет</li><li>боги</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/hades2_1.jpg" aria-label="Скриншот 1"><img src="img/hades2_1.jpg" alt="Hades II — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/hades2_2.jpg" aria-label="Скриншот 2"><img src="img/hades2_2.jpg" alt="Hades II — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/hades2_3.jpg" aria-label="Скриншот 3"><img src="img/hades2_3.jpg" alt="Hades II — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/hades2_4.jpg" aria-label="Скриншот 4"><img src="img/hades2_4.jpg" alt="Hades II — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/hades2_5.jpg" aria-label="Скриншот 5"><img src="img/hades2_5.jpg" alt="Hades II — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">96% из 66 483 отзывов · <span class="accent">1100 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1145350/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-sworn">
+      <div class="banner">
+        <img src="img/sworn_h.jpg" alt="SWORN" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2025</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/sworn_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>SWORN</h3>
+            <div class="sub"><span class="num">02</span>Windwalk Games · 23 сентября 2025 · action, indie</div>
+          </div>
+        </div>
+        <p class="desc">Камелот пал, Артур и рыцари Круглого стола сломлены, а королевство нужно вернуть — и лучше вчетвером. Быстрые бои, благословения и договоры с феями делают забеги самыми похожими на Hades среди кооперативов. В российском Steam её не купить, цена видна только в долларах. Брать стоит, если есть компания и хочется той же петли, но на четверых.</p>
+        <ul class="tags"><li>кооп до 4</li><li>Камелот</li><li>не в РФ</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/sworn_1.jpg" aria-label="Скриншот 1"><img src="img/sworn_1.jpg" alt="SWORN — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/sworn_2.jpg" aria-label="Скриншот 2"><img src="img/sworn_2.jpg" alt="SWORN — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/sworn_3.jpg" aria-label="Скриншот 3"><img src="img/sworn_3.jpg" alt="SWORN — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/sworn_4.jpg" aria-label="Скриншот 4"><img src="img/sworn_4.jpg" alt="SWORN — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/sworn_5.jpg" aria-label="Скриншот 5"><img src="img/sworn_5.jpg" alt="SWORN — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">82% из 2 739 отзывов · <span class="accent">$24.99</span> <span class="us">· в RU не продаётся</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1763250/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-lostinrandom">
+      <div class="banner">
+        <img src="img/lostinrandom_h.jpg" alt="Lost in Random: The Eternal Die" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2025</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/lostinrandom_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Lost in Random: The Eternal Die</h3>
+            <div class="sub"><span class="num">03</span>Stormteller Games · 17 июня 2025 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Кубик решает, что случится дальше, а мрачная сказка ведёт через забеги — экшен-роглайт во вселенной Lost in Random. Между забегами здесь история и персонажи, внутри — быстрые бои и выбор усилений, так что петля та же, что в Hades. Ошибки прощают чаще, поэтому игра подойдёт тем, кому нравилась подача, а не сложность. Хороший вход в жанр для тех, кто любит сказки.</p>
+        <ul class="tags"><li>сказка</li><li>сюжет</li><li>кубик</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/lostinrandom_1.jpg" aria-label="Скриншот 1"><img src="img/lostinrandom_1.jpg" alt="Lost in Random: The Eternal Die — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/lostinrandom_2.jpg" aria-label="Скриншот 2"><img src="img/lostinrandom_2.jpg" alt="Lost in Random: The Eternal Die — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/lostinrandom_3.jpg" aria-label="Скриншот 3"><img src="img/lostinrandom_3.jpg" alt="Lost in Random: The Eternal Die — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/lostinrandom_4.jpg" aria-label="Скриншот 4"><img src="img/lostinrandom_4.jpg" alt="Lost in Random: The Eternal Die — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/lostinrandom_5.jpg" aria-label="Скриншот 5"><img src="img/lostinrandom_5.jpg" alt="Lost in Random: The Eternal Die — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">84% из 799 отзывов · <span class="accent">880 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2564520/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-warriorsabyss">
+      <div class="banner">
+        <img src="img/warriorsabyss_h.jpg" alt="WARRIORS: Abyss" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2025</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/warriorsabyss_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>WARRIORS: Abyss</h3>
+            <div class="sub"><span class="num">04</span>KOEI TECMO GAMES CO., LTD. · 12 февраля 2025 · action, rpg</div>
+          </div>
+        </div>
+        <p class="desc">Koei Tecmo отправляет десятки героев в ад: орды врагов, боссы, а между волнами — выбор благословений. Структура простая и мясная: сложность берёт не хитростью врагов, а их количеством. В российском регионе карточка недоступна; если вы там не живёте, это Hades для тех, кто хочет рубить без остановки и без сложных правил.</p>
+        <ul class="tags"><li>орды</li><li>Koei</li><li>не в РФ</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/warriorsabyss_1.jpg" aria-label="Скриншот 1"><img src="img/warriorsabyss_1.jpg" alt="WARRIORS: Abyss — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/warriorsabyss_2.jpg" aria-label="Скриншот 2"><img src="img/warriorsabyss_2.jpg" alt="WARRIORS: Abyss — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/warriorsabyss_3.jpg" aria-label="Скриншот 3"><img src="img/warriorsabyss_3.jpg" alt="WARRIORS: Abyss — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/warriorsabyss_4.jpg" aria-label="Скриншот 4"><img src="img/warriorsabyss_4.jpg" alt="WARRIORS: Abyss — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/warriorsabyss_5.jpg" aria-label="Скриншот 5"><img src="img/warriorsabyss_5.jpg" alt="WARRIORS: Abyss — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">87% из 834 отзывов · <span class="accent">$24.99</span> <span class="us">· в RU не продаётся</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/3178350/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-windblown">
+      <div class="banner">
+        <img src="img/windblown_h.jpg" alt="Windblown" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2024</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/windblown_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Windblown</h3>
+            <div class="sub"><span class="num">05</span>Motion Twin · 24 октября 2024 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Авторы Dead Cells сделали забеги по парящим островам, где оружие меняется на лету и можно играть втроём. Драка быстрее и хаотичнее, чем в Hades, а прогресс между попытками мягче — хорошо заходит короткими набегами. Кооп здесь сетевой и рассчитан на троих. За последние два года это один из самых бодрых примеров жанра; учиться долго не придётся.</p>
+        <ul class="tags"><li>от Dead Cells</li><li>кооп до 3</li><li>быстро</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/windblown_1.jpg" aria-label="Скриншот 1"><img src="img/windblown_1.jpg" alt="Windblown — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/windblown_2.jpg" aria-label="Скриншот 2"><img src="img/windblown_2.jpg" alt="Windblown — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/windblown_3.jpg" aria-label="Скриншот 3"><img src="img/windblown_3.jpg" alt="Windblown — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/windblown_4.jpg" aria-label="Скриншот 4"><img src="img/windblown_4.jpg" alt="Windblown — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/windblown_5.jpg" aria-label="Скриншот 5"><img src="img/windblown_5.jpg" alt="Windblown — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">92% из 4 993 отзывов · <span class="accent">899 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1911610/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-ravenswatch">
+      <div class="banner">
+        <img src="img/ravenswatch_h.jpg" alt="Ravenswatch" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2024</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/ravenswatch_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Ravenswatch</h3>
+            <div class="sub"><span class="num">06</span>Passtech Games · 26 сентября 2024 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Сказки взяты за основу: Красная Шапочка, Алладин и другие герои сражаются с Кошмаром — кооп-роглайт от авторов Curse of the Dead Gods. Время ночи ограничено таймером, билды растут из навыков и предметов, а рассчитывать лучше на четверых: к слаженности игра строже, чем Hades. Берите, если нужен кооп с давлением, а не спокойное прохождение.</p>
+        <ul class="tags"><li>кооп до 4</li><li>сказки</li><li>таймер</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/ravenswatch_1.jpg" aria-label="Скриншот 1"><img src="img/ravenswatch_1.jpg" alt="Ravenswatch — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/ravenswatch_2.jpg" aria-label="Скриншот 2"><img src="img/ravenswatch_2.jpg" alt="Ravenswatch — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/ravenswatch_3.jpg" aria-label="Скриншот 3"><img src="img/ravenswatch_3.jpg" alt="Ravenswatch — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/ravenswatch_4.jpg" aria-label="Скриншот 4"><img src="img/ravenswatch_4.jpg" alt="Ravenswatch — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/ravenswatch_5.jpg" aria-label="Скриншот 5"><img src="img/ravenswatch_5.jpg" alt="Ravenswatch — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">85% из 8 612 отзывов · <span class="accent">399 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2071280/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-tmnt">
+      <div class="banner">
+        <img src="img/tmnt_h.jpg" alt="Teenage Mutant Ninja Turtles: Splintered Fate" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2024</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/tmnt_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Teenage Mutant Ninja Turtles: Splintered Fate</h3>
+            <div class="sub"><span class="num">07</span>Super Evil Megacorp · 6 ноября 2024 · action, adventure</div>
+          </div>
+        </div>
+        <p class="desc">Сплинтера похитили, и четверо братьев пробиваются через Нью-Йорк, собирая усиления и открывая способности; по сути это Hades с черепашками. Кооп до четырёх, короткие забеги и самый понятный вход в жанр: та же петля «комнаты — усиления — смерть», только проще и добрее. Хороший вариант, если хочется поиграть с ребёнком или человеком, который рогалики не пробовал.</p>
+        <ul class="tags"><li>черепашки</li><li>кооп до 4</li><li>для новичков</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/tmnt_1.jpg" aria-label="Скриншот 1"><img src="img/tmnt_1.jpg" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/tmnt_2.jpg" aria-label="Скриншот 2"><img src="img/tmnt_2.jpg" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/tmnt_3.jpg" aria-label="Скриншот 3"><img src="img/tmnt_3.jpg" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/tmnt_4.jpg" aria-label="Скриншот 4"><img src="img/tmnt_4.jpg" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/tmnt_5.jpg" aria-label="Скриншот 5"><img src="img/tmnt_5.jpg" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">85% из 2 604 отзывов · <span class="accent">$7.49</span> <span class="us">· в RU не продаётся</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2996040/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec03">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <div>
+        <h2>Классика</h2>
+        <p class="sec-note">Если жанр для вас новый: игры, с которых всё началось, и самые крепкие представители.</p>
+      </div>
+      <span class="sec-count">10 игр</span>
+    </div>
+    <div class="cards">
+    <article class="card" id="g-deadcells">
+      <div class="banner">
+        <img src="img/deadcells_h.jpg" alt="Dead Cells" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2018</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/deadcells_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Dead Cells</h3>
+            <div class="sub"><span class="num">01</span>Motion Twin · 6 августа 2018 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Быстрый бой, проклятия и оружие, которое перестраивает весь забег: эталон роглайт-метроидвании. Уровни здесь не комнатные, а ветвящиеся, так что это не совсем Hades, — зато темп, смерть и «ещё разок» работают безотказно. Контента с дополнениями огромное количество, и за 499 рублей его хватит надолго. Берите, если хочется больше платформинга и меньше разговоров.</p>
+        <ul class="tags"><li>эталон</li><li>метроидвания</li><li>пиксели</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/deadcells_1.jpg" aria-label="Скриншот 1"><img src="img/deadcells_1.jpg" alt="Dead Cells — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/deadcells_2.jpg" aria-label="Скриншот 2"><img src="img/deadcells_2.jpg" alt="Dead Cells — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/deadcells_3.jpg" aria-label="Скриншот 3"><img src="img/deadcells_3.jpg" alt="Dead Cells — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/deadcells_4.jpg" aria-label="Скриншот 4"><img src="img/deadcells_4.jpg" alt="Dead Cells — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/deadcells_5.jpg" aria-label="Скриншот 5"><img src="img/deadcells_5.jpg" alt="Dead Cells — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">96% из 44 925 отзывов · <span class="accent">499 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/588650/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-cotdg">
+      <div class="banner">
+        <img src="img/cotdg_h.jpg" alt="Curse of the Dead Gods" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2021</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/cotdg_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Curse of the Dead Gods</h3>
+            <div class="sub"><span class="num">02</span>Passtech Games · 23 февраля 2021 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Драка здесь тяжелее и мрачнее, чем в Hades: парирования, проклятия и храмы, где каждая комната требует решения. Боевая система при этом глубже, и жадность она наказывает — придётся учиться, а не полагаться на удачу. Комнатная структура та же, только каждый удар весит больше. Если Hades показался слишком простым, начинать стоит отсюда.</p>
+        <ul class="tags"><li>парирование</li><li>мрачное</li><li>храмы</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/cotdg_1.jpg" aria-label="Скриншот 1"><img src="img/cotdg_1.jpg" alt="Curse of the Dead Gods — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/cotdg_2.jpg" aria-label="Скриншот 2"><img src="img/cotdg_2.jpg" alt="Curse of the Dead Gods — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/cotdg_3.jpg" aria-label="Скриншот 3"><img src="img/cotdg_3.jpg" alt="Curse of the Dead Gods — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/cotdg_4.jpg" aria-label="Скриншот 4"><img src="img/cotdg_4.jpg" alt="Curse of the Dead Gods — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/cotdg_5.jpg" aria-label="Скриншот 5"><img src="img/cotdg_5.jpg" alt="Curse of the Dead Gods — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">84% из 3 793 отзывов · <span class="accent">1199 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1123770/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-skul">
+      <div class="banner">
+        <img src="img/skul_h.jpg" alt="Skul: The Hero Slayer" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2021</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/skul_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Skul: The Hero Slayer</h3>
+            <div class="sub"><span class="num">03</span>SOUTHPAW GAMES · 20 января 2021 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Оружие здесь — головы: меняешь черепа, получаешь новые наборы атак и держишь два сразу. Пиксельный экшен с боссами и прокачкой между забегами, и по темпу он в первых рядах жанра. По сложности игра ближе к Hades, чем кажется по картинке, а по структуре — те же забеги с выбором усилений. Подойдёт тем, кто любит искать необычные комбинации.</p>
+        <ul class="tags"><li>головы</li><li>пиксели</li><li>боссы</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/skul_1.jpg" aria-label="Скриншот 1"><img src="img/skul_1.jpg" alt="Skul: The Hero Slayer — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/skul_2.jpg" aria-label="Скриншот 2"><img src="img/skul_2.jpg" alt="Skul: The Hero Slayer — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/skul_3.jpg" aria-label="Скриншот 3"><img src="img/skul_3.jpg" alt="Skul: The Hero Slayer — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/skul_4.jpg" aria-label="Скриншот 4"><img src="img/skul_4.jpg" alt="Skul: The Hero Slayer — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/skul_5.jpg" aria-label="Скриншот 5"><img src="img/skul_5.jpg" alt="Skul: The Hero Slayer — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">92% из 9 715 отзывов · <span class="accent">460 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1147560/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-roguelegacy2">
+      <div class="banner">
+        <img src="img/roguelegacy2_h.jpg" alt="Rogue Legacy 2" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2022</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/roguelegacy2_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Rogue Legacy 2</h3>
+            <div class="sub"><span class="num">04</span>Cellar Door Games · 28 апреля 2022 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Умираешь — и играть продолжает наследник со своими перками и классом, а золото уходит на усадьбу. Метроидвания, где роглайт мягкий, персонажей очень много, а затягивает почти сразу: у наследников разные классы и перки. Каждый забег — новый герой рода, и в этом главное отличие от Hades. Хороший вход в жанр для тех, кому Hades кажется слишком быстрым.</p>
+        <ul class="tags"><li>наследники</li><li>метроидвания</li><li>лёгкий вход</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/roguelegacy2_1.jpg" aria-label="Скриншот 1"><img src="img/roguelegacy2_1.jpg" alt="Rogue Legacy 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/roguelegacy2_2.jpg" aria-label="Скриншот 2"><img src="img/roguelegacy2_2.jpg" alt="Rogue Legacy 2 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/roguelegacy2_3.jpg" aria-label="Скриншот 3"><img src="img/roguelegacy2_3.jpg" alt="Rogue Legacy 2 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/roguelegacy2_4.jpg" aria-label="Скриншот 4"><img src="img/roguelegacy2_4.jpg" alt="Rogue Legacy 2 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/roguelegacy2_5.jpg" aria-label="Скриншот 5"><img src="img/roguelegacy2_5.jpg" alt="Rogue Legacy 2 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">91% из 7 744 отзывов · <span class="accent">880 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1253920/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-childrenofmorta">
+      <div class="banner">
+        <img src="img/childrenofmorta_h.jpg" alt="Children of Morta" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2019</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/childrenofmorta_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Children of Morta</h3>
+            <div class="sub"><span class="num">05</span>Dead Mage · 3 сентября 2019 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Семья Бергсонов защищает гору Морт: у героев разные классы, есть кооп на двоих и настоящая сюжетная кампания. Забеги медленнее, чем в Hades, зато дух тот же — семья, потери и разговоры между попытками. Пиксельная графика и очень тёплая подача. Берите, если хочется сюжета и уюта, а не только боя, и готовы не спешить.</p>
+        <ul class="tags"><li>сюжет</li><li>кооп на двоих</li><li>семья</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/childrenofmorta_1.jpg" aria-label="Скриншот 1"><img src="img/childrenofmorta_1.jpg" alt="Children of Morta — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/childrenofmorta_2.jpg" aria-label="Скриншот 2"><img src="img/childrenofmorta_2.jpg" alt="Children of Morta — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/childrenofmorta_3.jpg" aria-label="Скриншот 3"><img src="img/childrenofmorta_3.jpg" alt="Children of Morta — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/childrenofmorta_4.jpg" aria-label="Скриншот 4"><img src="img/childrenofmorta_4.jpg" alt="Children of Morta — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/childrenofmorta_5.jpg" aria-label="Скриншот 5"><img src="img/childrenofmorta_5.jpg" alt="Children of Morta — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">88% из 7 668 отзывов · <span class="accent">465 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/330020/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-astralascent">
+      <div class="banner">
+        <img src="img/astralascent_h.jpg" alt="Astral Ascent" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2023</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/astralascent_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Astral Ascent</h3>
+            <div class="sub"><span class="num">06</span>Hibernian Workshop · 14 ноября 2023 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Четыре героя, боссы-созвездия и предельно быстрый бой: забеги короткие, а билд растёт из заклинаний и пассивок. С коопом и стильной анимацией, отзывы почти единодушно положительные — и при этом игру знают хуже, чем она заслуживает. По структуре это Hades с акцентом на скорость: подойдёт тем, кто хочет больше драки и меньше разговоров.</p>
+        <ul class="tags"><li>кооп</li><li>созвездия</li><li>быстро</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/astralascent_1.jpg" aria-label="Скриншот 1"><img src="img/astralascent_1.jpg" alt="Astral Ascent — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/astralascent_2.jpg" aria-label="Скриншот 2"><img src="img/astralascent_2.jpg" alt="Astral Ascent — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/astralascent_3.jpg" aria-label="Скриншот 3"><img src="img/astralascent_3.jpg" alt="Astral Ascent — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/astralascent_4.jpg" aria-label="Скриншот 4"><img src="img/astralascent_4.jpg" alt="Astral Ascent — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/astralascent_5.jpg" aria-label="Скриншот 5"><img src="img/astralascent_5.jpg" alt="Astral Ascent — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">95% из 1 882 отзывов · <span class="accent">240 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1280930/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-emberknights">
+      <div class="banner">
+        <img src="img/emberknights_h.jpg" alt="Ember Knights" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2023</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/emberknights_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Ember Knights</h3>
+            <div class="sub"><span class="num">07</span>Doom Turtle · 18 июля 2023 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Рыцари против злого чародея Праксиса: оружие с эволюциями, быстрые комнаты и кооп до четырёх. Боевая система простая и очень приятная: это Hades для компании, где не хотят напрягаться, — вход в жанр почти без боли. Билды собираются из реликвий, забег длится недолго, так что пробовать снова легко и не жалко. За 248 рублей — почти без риска.</p>
+        <ul class="tags"><li>кооп до 4</li><li>эволюции</li><li>лёгкий вход</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/emberknights_1.jpg" aria-label="Скриншот 1"><img src="img/emberknights_1.jpg" alt="Ember Knights — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/emberknights_2.jpg" aria-label="Скриншот 2"><img src="img/emberknights_2.jpg" alt="Ember Knights — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/emberknights_3.jpg" aria-label="Скриншот 3"><img src="img/emberknights_3.jpg" alt="Ember Knights — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/emberknights_4.jpg" aria-label="Скриншот 4"><img src="img/emberknights_4.jpg" alt="Ember Knights — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/emberknights_5.jpg" aria-label="Скриншот 5"><img src="img/emberknights_5.jpg" alt="Ember Knights — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">95% из 3 904 отзывов · <span class="accent">248 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1135230/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-warmsnow">
+      <div class="banner">
+        <img src="img/warmsnow_h.jpg" alt="Warm Snow" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2022</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/warmsnow_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Warm Snow</h3>
+            <div class="sub"><span class="num">08</span>BadMudStudio · 18 января 2022 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Холодное оружие, школы боя и стремительные схватки с боссами — боевой роглайт из Китая. История идёт между попытками, прокачка глубокая, а оружие и «морозы» складываются в очень разные стили. Игра менее известная, но крепкая: по структуре ближе к Hades, чем кажется, и подойдёт тем, кто устал от западного фэнтези.</p>
+        <ul class="tags"><li>холодное оружие</li><li>Китай</li><li>сюжет</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/warmsnow_1.jpg" aria-label="Скриншот 1"><img src="img/warmsnow_1.jpg" alt="Warm Snow — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/warmsnow_2.jpg" aria-label="Скриншот 2"><img src="img/warmsnow_2.jpg" alt="Warm Snow — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/warmsnow_3.jpg" aria-label="Скриншот 3"><img src="img/warmsnow_3.jpg" alt="Warm Snow — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/warmsnow_4.jpg" aria-label="Скриншот 4"><img src="img/warmsnow_4.jpg" alt="Warm Snow — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/warmsnow_5.jpg" aria-label="Скриншот 5"><img src="img/warmsnow_5.jpg" alt="Warm Snow — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 1 314 отзывов · <span class="accent">539 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1296830/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-haveanicedeath">
+      <div class="banner">
+        <img src="img/haveanicedeath_h.jpg" alt="Have a Nice Death" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2023</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/haveanicedeath_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Have a Nice Death</h3>
+            <div class="sub"><span class="num">09</span>Magic Design Studios · 22 марта 2023 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Смерть утонула в бумагах и пробивается по этажам собственной корпорации, восстанавливая порядок косой. Офисная метафора, быстрая драка и мрачные шутки: короче и легче Hades, зато подача ни на что не похожа. Хорошо заходит короткими сессиями — для тех, кто хочет посмеяться и не сидеть над боссом час. Петля забегов при этом та же: умер, вернулся, добрался дальше.</p>
+        <ul class="tags"><li>офис</li><li>юмор</li><li>мрачное</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/haveanicedeath_1.jpg" aria-label="Скриншот 1"><img src="img/haveanicedeath_1.jpg" alt="Have a Nice Death — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/haveanicedeath_2.jpg" aria-label="Скриншот 2"><img src="img/haveanicedeath_2.jpg" alt="Have a Nice Death — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/haveanicedeath_3.jpg" aria-label="Скриншот 3"><img src="img/haveanicedeath_3.jpg" alt="Have a Nice Death — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/haveanicedeath_4.jpg" aria-label="Скриншот 4"><img src="img/haveanicedeath_4.jpg" alt="Have a Nice Death — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/haveanicedeath_5.jpg" aria-label="Скриншот 5"><img src="img/haveanicedeath_5.jpg" alt="Have a Nice Death — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">87% из 4 217 отзывов · <span class="accent">349 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1740720/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g-dreamscaper">
+      <div class="banner">
+        <img src="img/dreamscaper_h.jpg" alt="Dreamscaper" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">2021</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/dreamscaper_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Dreamscaper</h3>
+            <div class="sub"><span class="num">10</span>Afterburner Studios · 5 августа 2021 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Днём — город, друзья и разговоры, ночью — сны с кошмарами и забегами: жизнь делится на две половины. Рогалик мягкий и эмоциональный: драка проще, чем в Hades, а сюжет — про принятие и потерю. Днём отношения в городе усиливают ночные сны, так что прогресс между попытками здесь сюжетный. Если хочется не хардкора, а атмосферы, это оно.</p>
+        <ul class="tags"><li>сны</li><li>эмоции</li><li>проще</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/dreamscaper_1.jpg" aria-label="Скриншот 1"><img src="img/dreamscaper_1.jpg" alt="Dreamscaper — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/dreamscaper_2.jpg" aria-label="Скриншот 2"><img src="img/dreamscaper_2.jpg" alt="Dreamscaper — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/dreamscaper_3.jpg" aria-label="Скриншот 3"><img src="img/dreamscaper_3.jpg" alt="Dreamscaper — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/dreamscaper_4.jpg" aria-label="Скриншот 4"><img src="img/dreamscaper_4.jpg" alt="Dreamscaper — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/dreamscaper_5.jpg" aria-label="Скриншот 5"><img src="img/dreamscaper_5.jpg" alt="Dreamscaper — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">91% из 1 342 отзывов · <span class="accent">176 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1040420/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="section" id="soon">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <div>
+        <h2>Ещё не вышли</h2>
+        <p class="sec-note">Две игры, которые обещают быть ближе всего к Hades, но пока недоступны.</p>
+      </div>
+      <span class="sec-count">на подходе</span>
+    </div>
+    <div class="note warn">
+      <h3>Armatus и Conan: The Black Pyramid</h3>
+      <p><b>Armatus</b> — новый роглайт от Counterplay Games (авторов Godfall), выходит <b>7 января 2027</b>.
+      Журналисты уже описывают его как смесь современного Doom и Hades: тяжёлый бой, арены и забеги.</p>
+      <p><b>Conan: The Black Pyramid</b> — экшен-роглайт про Конана и других героев, <b>2027 год</b>.
+      Авторы прямо называют вдохновителем Hades: комнаты, благословения и разговоры между забегами.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Подборка собрана 24 ноября 2026 · отзывы, цены и скриншоты — из магазина Steam</span>
+    <span>Положительные отзывы — доля от общего числа на дату сборки</span>
+  </footer>
+</main>
+
+<button class="totop" type="button" aria-label="Наверх" title="Наверх">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var V = "2026-11-27.3";
+  try {
+    fetch("../version.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if (!d || !d.v || d.v === V) return;
+      var k = "vupd:" + d.v;
+      try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) {}
+      location.replace(location.pathname + "?v=" + encodeURIComponent(d.v) + location.hash);
+    }).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

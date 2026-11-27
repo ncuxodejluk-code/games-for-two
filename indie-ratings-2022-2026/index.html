@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0b0b12">
+<title>Инди 2022–2026 на 4 и 5 из 5: 60 игр с лучшим рейтингом Steam</title>
+<style>
+:root{
+  --bg:#07070b; --card:#101017; --card2:#0c0c12;
+  --line:rgba(255,255,255,.08); --txt:#e9e9f2; --dim:#9a9aae;
+  --cyan:#38bdf8;
+  --grad:linear-gradient(90deg,#38bdf8,#a855f7 55%,#ff2e74);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--txt);
+  font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 12% -8%, rgba(56,189,248,.15), transparent 60%),
+    radial-gradient(800px 500px at 92% 4%, rgba(255,46,116,.12), transparent 60%),
+    radial-gradient(700px 600px at 50% 40%, rgba(168,85,247,.06), transparent 65%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+.nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+  background:rgba(7,7,11,.72);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
+.nav a.link{font-size:13.5px;color:var(--dim);text-decoration:none;padding:6px 2px;white-space:nowrap}
+.nav a.link:hover{color:var(--txt)}
+.nav .spacer{flex:1}
+.nav .logo{width:168px;flex:0 0 auto;text-decoration:none;white-space:nowrap;font-weight:800;
+  letter-spacing:-.02em;font-size:15px;overflow:hidden}
+.nav .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.switch{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.03);flex:0 0 auto}
+.switch a{display:inline-flex;align-items:center;justify-content:center;width:124px;font-size:13px;font-weight:600;
+  line-height:1;text-decoration:none;color:var(--dim);padding:8px 0;border-radius:999px;white-space:nowrap;
+  transition:color .2s ease,background .2s ease}
+.switch a:hover{color:var(--txt)}
+.switch a.on{color:#0b0b12;background:linear-gradient(90deg,#38bdf8,#a855f7)}
+.home{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;
+  border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#dcdce8;
+  text-decoration:none;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.home:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.07);color:#fff}
+.home svg{width:16px;height:16px}
+.anchors{display:flex;align-items:center;gap:18px}
+@media(max-width:1120px){.anchors{display:none}}
+@media(max-width:760px){.nav .logo{display:none}}
+@media(max-width:430px){.switch a{width:104px;font-size:12px}}
+
+.hero{padding:72px 0 16px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:#c9c9d8;border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;background:rgba(255,255,255,.03)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1{font-size:clamp(36px,5.8vw,66px);line-height:1.03;letter-spacing:-.035em;margin:22px 0 0;font-weight:800}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:780px;color:#c3c3d2;font-size:19px;margin:20px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(255,255,255,.03);min-width:132px}
+.stat b{display:block;font-size:22px;letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.jump a{font-size:13px;text-decoration:none;color:#cfcfdd;border:1px solid var(--line);border-radius:999px;
+  padding:7px 13px;background:rgba(255,255,255,.03);transition:all .2s ease}
+.jump a:hover{border-color:rgba(56,189,248,.5);color:#fff;background:rgba(56,189,248,.1)}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:32px 0 6px}
+@media(max-width:1000px){.moods{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.moods{grid-template-columns:1fr}}
+.mood{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.mood-k{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.mood-v{font-weight:700;margin-top:6px;font-size:15.5px;line-height:1.3}
+.mood p{margin:8px 0 0;font-size:13.5px;color:#a9a9bb;line-height:1.45}
+.section{margin:62px 0 0;scroll-margin-top:74px}
+.sec-head{display:flex;align-items:baseline;gap:18px;border-top:1px solid var(--line);padding-top:26px;margin-bottom:26px}
+.sec-num{font-size:13px;font-weight:700;color:var(--cyan);letter-spacing:.1em}
+.sec-head h2{margin:0;font-size:clamp(25px,3.2vw,36px);letter-spacing:-.03em;font-weight:800}
+.sec-note{margin:6px 0 0;color:var(--dim);font-size:14.5px;max-width:660px}
+.sec-count{margin-left:auto;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.cards{display:grid;gap:24px}
+.card{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(180deg,var(--card),var(--card2));
+  box-shadow:0 30px 60px -40px rgba(0,0,0,.9);transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.34)}
+.banner{position:relative;aspect-ratio:21/9;min-height:160px;overflow:hidden;background:#0a0a10}
+.banner img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
+.banner-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,11,.05),rgba(7,7,11,.22) 55%,rgba(16,16,23,.98))}
+.pill{position:absolute;top:14px;right:14px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:6px 10px;border-radius:999px;font-weight:700;backdrop-filter:blur(6px)}
+.pill.shared{border:1px solid rgba(56,189,248,.45);background:rgba(6,16,22,.6);color:#a8e4ff}
+.pill.split{border:1px solid rgba(255,46,116,.45);background:rgba(22,6,12,.6);color:#ffb4cd}
+.body{padding:20px 26px 24px}
+.head{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px}
+.num{font-size:12px;font-weight:700;color:#8fd8ff;letter-spacing:.1em;padding-top:9px}
+.head h3{margin:0;font-size:clamp(21px,2.8vw,30px);letter-spacing:-.03em;font-weight:800;line-height:1.15}
+.sub{color:#a9a9bd;font-size:13.5px;margin-top:5px;letter-spacing:.01em}
+.desc{margin:0 0 14px;color:#d6d6e2;font-size:16.5px;max-width:76ch}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 18px}
+.tags li{font-size:12px;color:#bdbdcd;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.03)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.gallery{grid-template-columns:1fr}}
+.shot{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in;line-height:0}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .4s ease,filter .4s ease}
+.shot:hover img{transform:scale(1.035);filter:brightness(1.08)}
+.foot{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:13.5px;color:var(--dim)}
+.foot .facts{margin-left:auto}
+.accent{color:#a8e4ff}
+.steam{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:#dcdce8;transition:all .2s}
+.steam:hover{border-color:rgba(255,46,116,.5);color:#fff;background:rgba(255,46,116,.1)}
+.copylink{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;color:#dcdce8;background:none;
+  border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap;transition:all .2s}
+.copylink svg{width:14px;height:14px;flex:0 0 auto;opacity:.85}
+.copylink:hover{border-color:rgba(56,189,248,.5);color:#fff;background:rgba(56,189,248,.1)}
+.copylink.done{border-color:rgba(52,211,153,.55);color:#4ade80;background:rgba(52,211,153,.08)}
+.copylink.done svg{opacity:1}
+@media(max-width:600px){.foot{flex-wrap:wrap}}
+.bonus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.bonus-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.bonus-grid{grid-template-columns:1fr}}
+.mini{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.025)}
+.mini img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.92}
+.mini-body{padding:14px 16px 16px}
+.mini h4{margin:0;font-size:16px;letter-spacing:-.01em}
+.mini h4 span{color:var(--dim);font-weight:400;font-size:13px}
+.mini-sub{font-size:12px;color:var(--dim);margin-top:2px}
+.mini p{margin:8px 0 0;font-size:13.5px;color:#b8b8c9;line-height:1.5}
+.note{border:1px solid var(--line);border-radius:20px;padding:22px 24px;background:rgba(255,255,255,.025);margin-top:26px}
+.note h3{margin:0 0 10px;font-size:17px;letter-spacing:-.01em}
+.note p{margin:8px 0;font-size:14.5px;color:#c2c2d2}
+.note b{color:#fff}
+.note a{color:#a8e4ff}
+.warn{border-color:rgba(56,189,248,.28);background:rgba(56,189,248,.05)}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:800px){.faq{grid-template-columns:1fr}}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.025)}
+.q h4{margin:0 0 6px;font-size:15px}
+.q p{margin:0;font-size:14px;color:#b6b6c7}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.t-name a{text-decoration:none;font-weight:600}
+.t-name a:hover{color:#a8e4ff}
+.tbl-wrap{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:18px;padding:4px 10px;background:rgba(255,255,255,.02);
+  scrollbar-width:thin;scrollbar-color:#3c3c4e rgba(255,255,255,.05)}
+.tbl-wrap::-webkit-scrollbar{width:10px;height:10px}
+.tbl-wrap::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:999px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:#3c3c4e;border-radius:999px}
+.tbl-wrap::-webkit-scrollbar-thumb:hover{background:#55556d}
+.tbl-wrap::-webkit-scrollbar-corner{background:transparent}
+footer{margin:80px 0 60px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer a{color:#a8e4ff;text-decoration:none}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(4,4,7,.92);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out;backdrop-filter:blur(8px)}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+.totop{position:fixed;right:max(16px,calc(50% - 542px));bottom:24px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.16);background:rgba(16,16,23,.84);color:#fff;cursor:pointer;z-index:60;
+  backdrop-filter:blur(10px);opacity:0;transform:translateY(12px);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,border-color .25s ease,background .25s ease;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:18px;height:18px}
+.totop:hover{border-color:rgba(56,189,248,.65);background:rgba(56,189,248,.16)}
+@media(max-width:600px){.totop{right:16px;bottom:16px;width:42px;height:42px}}
+@media print{.totop{display:none}}
+.micro{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:0 0 auto;border:1px solid var(--line);background:#0a0a10}
+.head{align-items:center}
+.sub .num{padding-top:0;margin-right:8px}
+.totoc{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:700;
+  color:#0b0b12;border:0;border-radius:999px;padding:8px 15px;white-space:nowrap;
+  background:linear-gradient(90deg,#38bdf8,#a855f7);transition:filter .2s ease,transform .2s ease;
+  box-shadow:0 10px 24px -14px rgba(56,189,248,.9)}
+.totoc:hover{filter:brightness(1.12);transform:translateY(-1px)}
+
+/* локальная версия: без переключателя подборок */
+.nav .wrap{gap:16px}
+.nav .anchors{gap:14px;overflow:hidden}
+.nav a.link{font-size:13px;padding:6px 0}
+@media(max-width:1180px){.nav .anchors{display:none}}
+.t-n{color:#7f7f95;font-size:12px}
+.tbl-wrap tbody td:first-child{white-space:nowrap}
+.facts{white-space:nowrap}
+@media(max-width:760px){.facts{white-space:normal}}
+
+/* --- карусель скриншотов --- */
+.shots{position:relative;margin-top:4px}
+.shots-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  border-radius:12px;overscroll-behavior-x:contain}
+.shots-track::-webkit-scrollbar{display:none}
+.shots .shot{flex:0 0 100%;scroll-snap-align:start;padding:0;border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;background:#000;cursor:zoom-in;line-height:0}
+.shots .shot img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .4s ease,filter .4s ease}
+.shots .shot:hover img{transform:scale(1.02);filter:brightness(1.06)}
+.shots-btn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);background:rgba(10,10,16,.7);color:#fff;font-size:22px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;backdrop-filter:blur(6px);
+  padding:0 0 3px;transition:border-color .2s ease,background .2s ease,opacity .2s ease}
+.shots-btn:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.18)}
+.shots-btn.prev{left:10px}
+.shots-btn.next{right:10px}
+.shots-btn[disabled]{opacity:.25;cursor:default;background:rgba(10,10,16,.5)}
+.shots-count{position:absolute;top:12px;right:12px;font-size:11px;letter-spacing:.1em;padding:5px 9px;border-radius:999px;
+  background:rgba(7,7,11,.66);border:1px solid rgba(255,255,255,.14);color:#dcdce8;backdrop-filter:blur(6px);z-index:3}
+.shots-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.shots-dots button{width:26px;height:4px;border-radius:999px;border:0;background:rgba(255,255,255,.16);cursor:pointer;
+  padding:0;transition:background .2s ease,transform .2s ease}
+.shots-dots button:hover{background:rgba(255,255,255,.32)}
+.shots-dots button.on{background:linear-gradient(90deg,#38bdf8,#a855f7);transform:scaleY(1.4)}
+.lb .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.2);background:rgba(12,12,20,.72);color:#fff;font-size:26px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 0 4px;z-index:2}
+.lb .lb-btn:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.2)}
+.lb .lb-btn.prev{left:2vw}
+.lb .lb-btn.next{right:2vw}
+.lb .lb-count{position:absolute;bottom:2.2vh;left:50%;transform:translateX(-50%);font-size:12.5px;letter-spacing:.12em;
+  color:#cfcfdd;background:rgba(7,7,11,.7);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px}
+@media(max-width:640px){.shots-btn{width:34px;height:34px;font-size:19px}.shots-dots button{width:20px}}
+
+.us{color:#8f8fa3;font-size:12.5px}
+.facts{white-space:normal}
+
+/* таблица на узких экранах: оставляем игру, дату и отзывы */
+@media(max-width:700px){
+  .tbl-wrap table{font-size:13.5px}
+  .tbl-wrap th,.tbl-wrap td{padding:9px 8px}
+  .tbl-wrap th:nth-child(4),.tbl-wrap td:nth-child(4),
+  .tbl-wrap th:nth-child(5),.tbl-wrap td:nth-child(5){display:none}
+  .tbl-wrap tbody td:first-child{white-space:normal}
+  .tbl-wrap tbody td{white-space:nowrap}
+  .tbl-wrap tbody td:first-child{white-space:normal}
+  .t-n{min-width:0}
+}
+@media(max-width:700px){
+  .facts{display:block;width:100%;order:3}
+  .foot{flex-wrap:wrap}
+}
+
+.nav .logo{width:auto;max-width:340px}
+.scale{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:14px}
+.scale th,.scale td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+.scale th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.scale td:first-child{color:#a8e4ff;font-weight:700;white-space:nowrap}
+.scale td:nth-child(3),.scale td:nth-child(4){white-space:nowrap;color:#cfcfdd}
+.note-warn{border-color:rgba(56,189,248,.28);background:rgba(56,189,248,.05)}
+@media(max-width:700px){.scale{font-size:13px}.scale th,.scale td{padding:7px 6px}}
+
+/* --- единая шапка сайта --- */
+.nav .logo{width:auto;max-width:230px;flex:0 0 auto;text-decoration:none;white-space:nowrap;font-weight:800;
+  letter-spacing:-.02em;font-size:15px;color:var(--txt)}
+.nav .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;
+  border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#dcdce8;
+  text-decoration:none;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.home:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.07);color:#fff}
+.home svg{width:16px;height:16px}
+.switch{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.03);flex:0 1 auto;overflow-x:auto;scrollbar-width:none}
+.switch::-webkit-scrollbar{display:none}
+.switch a{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;line-height:1;
+  text-decoration:none;color:var(--dim);padding:8px 12px;border-radius:999px;white-space:nowrap;
+  transition:color .2s ease,background .2s ease}
+.switch a:hover{color:var(--txt)}
+.switch a.on{color:#0b0b12;background:linear-gradient(90deg,#38bdf8,#a855f7)}
+@media(max-width:1180px){.nav .anchors{display:none}}
+@media(max-width:980px){.nav .logo{display:none}}
+@media(max-width:760px){.switch a{padding:7px 9px;font-size:12px}}
+@media(max-width:480px){.switch a{padding:6px 7px;font-size:11.5px}.nav .wrap{gap:8px}}
+
+</style>
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="0">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="../index.html">Подборки <b>игр</b></a>
+  <a class="home" href="../index.html" aria-label="На главную" title="Главная"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></a>
+  <div class="switch"><a href="../splitfiction-like/split-fiction-like-pc.html">Сплит</a><a href="../coop-one-screen/coop-one-screen-pc.html">Кооп</a><a href="../roguelike-2026/index.html">Рогалики</a><a href="../hades-like-2026/index.html">Hades</a><a class="on" href="../indie-ratings-2022-2026/index.html">Рейтинги</a></div>
+  <div class="spacer"></div>
+  <div class="anchors"><a class="link" href="#sec01">5 из 5</a><a class="link" href="#sec02">4 из 5</a><a class="link" href="#scale">Шкала</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="kicker"><i></i>каталог · Steam · 2022–2026</div>
+  <h1>Инди, которые Steam<br><span class="g">оценил на 4 и 5 из 5</span></h1>
+  <p class="lede">У Steam нет пятёрок — есть доля положительных отзывов и порог по их числу. «Пятёрка» —
+  это Overwhelmingly Positive (95%+ и минимум 500 отзывов), «четвёрка» — Very Positive (80–94%).
+  Здесь по тридцать самых обсуждаемых инди-игр 2022–2026 из каждой группы, с каруселью кадров
+  и полными списками в файлах.</p>
+  <div class="stats">
+    <div class="stat"><b>60</b><span>игр в каталоге</span></div>
+    <div class="stat"><b>5 / 4</b><span>оценки из 5</span></div>
+    <div class="stat"><b>5</b><span>кадров в карусели</span></div>
+    <div class="stat"><b>2022–2026</b><span>годы выхода</span></div>
+  </div>
+  <div class="jump"><a href="#table">Содержание</a><a href="#sec01">5 из 5</a><a href="#sec02">4 из 5</a><a href="#scale">Как считается рейтинг</a></div>
+  <div class="moods"><div class="mood"><div class="mood-k">Хочу 5 из 5</div><div class="mood-v">Balatro</div><p>Покер, джокеры и множители — 98% из 106 тысяч отзывов.</p></div><div class="mood"><div class="mood-k">Хочу 4 из 5</div><div class="mood-v">Megabonk</div><p>Bullet heaven с машинами: 93% из 59 тысяч.</p></div><div class="mood"><div class="mood-k">Хочу бесплатное</div><div class="mood-v">WEBFISHING</div><p>Рыбалка с друзьями и 97% положительных.</p></div><div class="mood"><div class="mood-k">Хочу сюжет</div><div class="mood-v">Dispatch</div><p>Диспетчер спасателей и комиксовая подача.</p></div><div class="mood"><div class="mood-k">Хочу с кооп</div><div class="mood-v">Supermarket Together</div><p>Магазин на четверых, бесплатно и шумно.</p></div></div>
+</div></header>
+
+<main class="wrap">
+  <section class="section" id="table">
+    <div class="sec-head">
+      <span class="sec-num">00</span>
+      <div>
+        <h2>Содержание</h2>
+        <p class="sec-note">Все 60 игр списком: клик по названию ведёт к карточке. Таблица прокручивается.</p>
+      </div>
+      <span class="sec-count">оглавление</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Игра</th><th>Дата</th><th>Отзывы</th><th>Цена</th><th>Оценка</th></tr></thead>
+        <tbody><tr><td class="t-name"><a href="#g1623730">Palworld</a></td><td>09.07</td><td>95% <span class="t-n">(185 962)</span></td><td>1100 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g526870">Satisfactory</a></td><td>10.09</td><td>97% <span class="t-n">(139 249)</span></td><td>1300 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g1794680">Vampire Survivors</a></td><td>20.10</td><td>98% <span class="t-n">(128 747)</span></td><td>200 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g2592160">Dispatch</a></td><td>22.10</td><td>97% <span class="t-n">(110 035)</span></td><td>1100 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g2379780">Balatro</a></td><td>20.02</td><td>98% <span class="t-n">(106 006)</span></td><td>610 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g1903340">Clair Obscur: Expedition 33</a></td><td>24.04</td><td>96% <span class="t-n">(104 369)</span></td><td>3499 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g1332010">Stray</a></td><td>19.07</td><td>97% <span class="t-n">(80 214)</span></td><td>634 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g1167630">Teardown</a></td><td>21.04</td><td>95% <span class="t-n">(77 350)</span></td><td>1399 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g1145350">Hades II</a></td><td>25.09</td><td>96% <span class="t-n">(66 483)</span></td><td>1100 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g1313140">Cult of the Lamb</a></td><td>11.08</td><td>96% <span class="t-n">(61 646)</span></td><td>699 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g3146520">WEBFISHING</a></td><td>11.10</td><td>97% <span class="t-n">(50 096)</span></td><td>200 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g629730">Blade and Sorcery</a></td><td>17.06</td><td>96% <span class="t-n">(49 675)</span></td><td>1300 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g2231450">Pizza Tower</a></td><td>26.01</td><td>98% <span class="t-n">(45 774)</span></td><td>419 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g1290000">PowerWash Simulator</a></td><td>14.07</td><td>97% <span class="t-n">(38 657)</span></td><td>1499 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g2835570">Buckshot Roulette</a></td><td>04.04</td><td>95% <span class="t-n">(37 185)</span></td><td>99 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g3070070">TCG Card Shop Simulator</a></td><td>14.09</td><td>96% <span class="t-n">(34 572)</span></td><td>855 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g3419430">Bongo Cat</a></td><td>05.03</td><td>96% <span class="t-n">(31 539)</span></td><td>бесплатно</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g4001890">How to Fish</a></td><td>20.08</td><td>95% <span class="t-n">(30 669)</span></td><td>359 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g2475490">Mouthwashing</a></td><td>26.09</td><td>95% <span class="t-n">(25 211)</span></td><td>490 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g1809540">Nine Sols</a></td><td>28.05</td><td>95% <span class="t-n">(20 934)</span></td><td>1100 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g450540">Hot Dogs, Horseshoes &amp; Hand Grenades</a></td><td>04.07</td><td>97% <span class="t-n">(19 864)</span></td><td>419 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g2324650">The Murder of Sonic the Hedgehog</a></td><td>31.03</td><td>97% <span class="t-n">(19 788)</span></td><td>бесплатно</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g1211020">Wobbly Life</a></td><td>18.09</td><td>97% <span class="t-n">(18 667)</span></td><td>949 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g2386720">STRAFTAT</a></td><td>24.10</td><td>96% <span class="t-n">(17 954)</span></td><td>бесплатно</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g2504480">Indigo Park: Chapter 1</a></td><td>18.05</td><td>95% <span class="t-n">(17 324)</span></td><td>бесплатно</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g3191030">Nubby&#x27;s Number Factory</a></td><td>07.03</td><td>97% <span class="t-n">(17 174)</span></td><td>200 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g4019220">Dressmaker</a></td><td>21.09</td><td>99% <span class="t-n">(16 554)</span></td><td>666,05 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g2062430">BALL x PIT</a></td><td>15.10</td><td>95% <span class="t-n">(16 085)</span></td><td>550 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g1040200">Crime Scene Cleaner</a></td><td>14.08</td><td>98% <span class="t-n">(15 902)</span></td><td>980 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g1455840">Dorfromantik</a></td><td>28.04</td><td>96% <span class="t-n">(15 856)</span></td><td>600 ₽</td><td>5 из 5 — Overwhelmingly Positive</td></tr><tr><td class="t-name"><a href="#g3405340">Megabonk</a></td><td>18.09</td><td>93% <span class="t-n">(59 021)</span></td><td>429 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g387990">Scrap Mechanic</a></td><td>24.07</td><td>90% <span class="t-n">(48 281)</span></td><td>1300 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g516750">My Summer Car</a></td><td>08.01</td><td>93% <span class="t-n">(37 677)</span></td><td>390 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g2709570">Supermarket Together</a></td><td>09.08</td><td>94% <span class="t-n">(36 008)</span></td><td>бесплатно</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g2670630">Supermarket Simulator</a></td><td>19.06</td><td>92% <span class="t-n">(34 726)</span></td><td>479 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1703340">The Stanley Parable: Ultra Deluxe</a></td><td>27.04</td><td>94% <span class="t-n">(24 662)</span></td><td>465 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1621690">Core Keeper</a></td><td>27.08</td><td>94% <span class="t-n">(24 095)</span></td><td>710 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g4197610">Librarian: Tidy Up the Arcane Library!</a></td><td>30.04</td><td>93% <span class="t-n">(17 198)</span></td><td>290 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1210320">Potion Craft: Alchemist Simulator</a></td><td>13.12</td><td>93% <span class="t-n">(16 843)</span></td><td>710 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1062520">Dinkum</a></td><td>22.04</td><td>93% <span class="t-n">(15 886)</span></td><td>799 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1169040">Necesse</a></td><td>16.10</td><td>94% <span class="t-n">(12 682)</span></td><td>550 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g2784470">9 Kings</a></td><td>12.11</td><td>92% <span class="t-n">(10 859)</span></td><td>299 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1588550">Cairn</a></td><td>29.01</td><td>94% <span class="t-n">(10 469)</span></td><td>1100 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1712830">Baldi&#x27;s Basics Classic Remastered</a></td><td>21.10</td><td>93% <span class="t-n">(10 190)</span></td><td>бесплатно</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g2075070">KinitoPET</a></td><td>09.01</td><td>93% <span class="t-n">(9 333)</span></td><td>240 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g3265700">Vampire Crawlers: The Turbo Wildcard from Vampire Survivors</a></td><td>21.04</td><td>94% <span class="t-n">(8 814)</span></td><td>385 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1846170">Iron Lung</a></td><td>09.03</td><td>92% <span class="t-n">(8 592)</span></td><td>320 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1063660">Bendy and the Dark Revival</a></td><td>15.11</td><td>91% <span class="t-n">(7 988)</span></td><td>849 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1488200">Symphony of War: The Nephilim Saga</a></td><td>10.06</td><td>94% <span class="t-n">(7 259)</span></td><td>710 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g4164420">My Winter Car</a></td><td>29.12</td><td>93% <span class="t-n">(6 851)</span></td><td>390 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g3812600">ReStory: Chill Electronics Repairs</a></td><td>06.08</td><td>94% <span class="t-n">(6 590)</span></td><td>499 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1578650">Citizen Sleeper</a></td><td>05.05</td><td>93% <span class="t-n">(6 562)</span></td><td>267 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g3809440">Cheese Rolling</a></td><td>19.08</td><td>94% <span class="t-n">(6 511)</span></td><td>бесплатно</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1179080">FAITH: The Unholy Trinity</a></td><td>21.10</td><td>94% <span class="t-n">(6 098)</span></td><td>399 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1150760">Gloomwood</a></td><td>05.09</td><td>94% <span class="t-n">(5 846)</span></td><td>620 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1147550">Not For Broadcast</a></td><td>25.01</td><td>94% <span class="t-n">(5 338)</span></td><td>880 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g598980">The Coin Game</a></td><td>19.03</td><td>92% <span class="t-n">(4 945)</span></td><td>710 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g1295920">The Mortuary Assistant</a></td><td>02.08</td><td>92% <span class="t-n">(4 874)</span></td><td>465 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g2637990">Duck Detective: The Secret Salami</a></td><td>23.05</td><td>94% <span class="t-n">(4 868)</span></td><td>385 ₽</td><td>4 из 5 — Very Positive</td></tr><tr><td class="t-name"><a href="#g2273430">BlazBlue Entropy Effect</a></td><td>14.02</td><td>94% <span class="t-n">(4 808)</span></td><td>426 ₽</td><td>4 из 5 — Very Positive</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="sec01">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <div>
+        <h2>5 из 5 — Overwhelmingly Positive</h2>
+        <p class="sec-note">95% положительных и минимум 500 отзывов: тридцать самых обсуждаемых инди-игр 2022–2026 из 521.</p>
+      </div>
+      <span class="sec-count">30 игр</span>
+    </div>
+    <div class="cards">
+    <article class="card" id="g1623730">
+      <div class="banner">
+        <img src="img/1623730_h.jpg" alt="Palworld" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1623730_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Palworld</h3>
+            <div class="sub"><span class="num">01</span>Pocketpair · 9 июля 2026 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Огромный открытый мир, где диковинных существ можно не только ловить, но и заставлять работать: они таскают руду, строят и стреляют вместе с тобой. Между вылазками собираешь базу, крафтишь снаряжение и растишь плантации. Кооператив превращает возню с палами в общий проект, а времени на изучение мира уходит непозволительно много.</p>
+        <ul class="tags"><li>выживание</li><li>крафт</li><li>кооп</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1623730_1.jpg" aria-label="Скриншот 1"><img src="img/1623730_1.jpg" alt="Palworld — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1623730_2.jpg" aria-label="Скриншот 2"><img src="img/1623730_2.jpg" alt="Palworld — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1623730_3.jpg" aria-label="Скриншот 3"><img src="img/1623730_3.jpg" alt="Palworld — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1623730_4.jpg" aria-label="Скриншот 4"><img src="img/1623730_4.jpg" alt="Palworld — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1623730_5.jpg" aria-label="Скриншот 5"><img src="img/1623730_5.jpg" alt="Palworld — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">95% из 185 962 отзывов · <span class="accent">1100 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1623730/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g526870">
+      <div class="banner">
+        <img src="img/526870_h.jpg" alt="Satisfactory" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/526870_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Satisfactory</h3>
+            <div class="sub"><span class="num">02</span>Coffee Stain Studios · 10 сентября 2024 · приключенческие игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Завод, который растёт из одной шахты в многоэтажный лабиринт конвейеров, поездов и труб. Вид от первого лица, чужая планета, разведка и схватки за ресурсы — но главное здесь расчёт: как развести потоки так, чтобы ничего не встало. С друзьями стройка превращается в отдельную игру про договорённости и хаос.</p>
+        <ul class="tags"><li>фабрика</li><li>конвейеры</li><li>строительство</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/526870_1.jpg" aria-label="Скриншот 1"><img src="img/526870_1.jpg" alt="Satisfactory — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/526870_2.jpg" aria-label="Скриншот 2"><img src="img/526870_2.jpg" alt="Satisfactory — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/526870_3.jpg" aria-label="Скриншот 3"><img src="img/526870_3.jpg" alt="Satisfactory — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/526870_4.jpg" aria-label="Скриншот 4"><img src="img/526870_4.jpg" alt="Satisfactory — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/526870_5.jpg" aria-label="Скриншот 5"><img src="img/526870_5.jpg" alt="Satisfactory — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">97% из 139 249 отзывов · <span class="accent">1300 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/526870/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1794680">
+      <div class="banner">
+        <img src="img/1794680_h.jpg" alt="Vampire Survivors" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1794680_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Vampire Survivors</h3>
+            <div class="sub"><span class="num">03</span>poncle · 20 октября 2022 · экшены, казуальные игры</div>
+          </div>
+        </div>
+        <p class="desc">Пятнадцать минут, одна арена и оружие, которое само стреляет по подступающей орде. Ты только выбираешь улучшения — и провожаешь взглядом, как скромный нож превращается в лавину урона. Дёшево, просто и опасно затягивающе: именно с этой игры началось повальное увлечение bullet heaven. Готический хоррор здесь скорее декорация, а главное — как собирается урон и растёт сила.</p>
+        <ul class="tags"><li>bullet heaven</li><li>орды</li><li>билды</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1794680_1.jpg" aria-label="Скриншот 1"><img src="img/1794680_1.jpg" alt="Vampire Survivors — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1794680_2.jpg" aria-label="Скриншот 2"><img src="img/1794680_2.jpg" alt="Vampire Survivors — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1794680_3.jpg" aria-label="Скриншот 3"><img src="img/1794680_3.jpg" alt="Vampire Survivors — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1794680_4.jpg" aria-label="Скриншот 4"><img src="img/1794680_4.jpg" alt="Vampire Survivors — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1794680_5.jpg" aria-label="Скриншот 5"><img src="img/1794680_5.jpg" alt="Vampire Survivors — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">98% из 128 747 отзывов · <span class="accent">200 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1794680/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2592160">
+      <div class="banner">
+        <img src="img/2592160_h.jpg" alt="Dispatch" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2592160_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Dispatch</h3>
+            <div class="sub"><span class="num">04</span>AdHoc Studio · 22 октября 2025 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Диспетчерская, где вместо будничных вызовов — супергерои с проблемами. Отправляешь их на задания, читаешь переписки и решаешь, кому верить, пока таймер тикает. Комиксовая подача, крепкий сценарий и выбор, который правда меняет разговор. Для тех, кто любит истории, где надо нажимать кнопки, а не только смотреть.</p>
+        <ul class="tags"><li>сюжет</li><li>выбор</li><li>комикс</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2592160_1.jpg" aria-label="Скриншот 1"><img src="img/2592160_1.jpg" alt="Dispatch — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2592160_2.jpg" aria-label="Скриншот 2"><img src="img/2592160_2.jpg" alt="Dispatch — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2592160_3.jpg" aria-label="Скриншот 3"><img src="img/2592160_3.jpg" alt="Dispatch — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2592160_4.jpg" aria-label="Скриншот 4"><img src="img/2592160_4.jpg" alt="Dispatch — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2592160_5.jpg" aria-label="Скриншот 5"><img src="img/2592160_5.jpg" alt="Dispatch — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">97% из 110 035 отзывов · <span class="accent">1100 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2592160/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2379780">
+      <div class="banner">
+        <img src="img/2379780_h.jpg" alt="Balatro" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2379780_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Balatro</h3>
+            <div class="sub"><span class="num">05</span>LocalThunk · 20 февраля 2024 · казуальные игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Классический покер, к которому подмешали джокеров и дикие множители. Собираешь колоду, ловишь редкие карты и смотришь, как скромная комбинация выдаёт числа, от которых кругом идёт голова. Правила понятны за минуту, а забег за забегом проходит незаметно. Главный хит жанра за последние годы: открыть на десять минут легко, а закрыть через три часа почти невозможно.</p>
+        <ul class="tags"><li>карты</li><li>покер</li><li>рогалик</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2379780_1.jpg" aria-label="Скриншот 1"><img src="img/2379780_1.jpg" alt="Balatro — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2379780_2.jpg" aria-label="Скриншот 2"><img src="img/2379780_2.jpg" alt="Balatro — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2379780_3.jpg" aria-label="Скриншот 3"><img src="img/2379780_3.jpg" alt="Balatro — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2379780_4.jpg" aria-label="Скриншот 4"><img src="img/2379780_4.jpg" alt="Balatro — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2379780_5.jpg" aria-label="Скриншот 5"><img src="img/2379780_5.jpg" alt="Balatro — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">98% из 106 006 отзывов · <span class="accent">610 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2379780/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1903340">
+      <div class="banner">
+        <img src="img/1903340_h.jpg" alt="Clair Obscur: Expedition 33" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1903340_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Clair Obscur: Expedition 33</h3>
+            <div class="sub"><span class="num">06</span>Sandfall Interactive · 24 апреля 2025 · экшены, ролевые игры</div>
+          </div>
+        </div>
+        <p class="desc">Франция Прекрасной эпохи, по которой прошла волна сюрреализма, и отряд, идущий против Художницы. Бои пошаговые, но парировать и уклоняться нужно в реальном времени — от ритма зависит, выживет ли группа. История про искусство, память и людей, которых стирают из мира. Для тех, кто ценит в RPG сюжет не меньше боёв.</p>
+        <ul class="tags"><li>RPG</li><li>пошаговые бои</li><li>сюжет</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1903340_1.jpg" aria-label="Скриншот 1"><img src="img/1903340_1.jpg" alt="Clair Obscur: Expedition 33 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1903340_2.jpg" aria-label="Скриншот 2"><img src="img/1903340_2.jpg" alt="Clair Obscur: Expedition 33 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1903340_3.jpg" aria-label="Скриншот 3"><img src="img/1903340_3.jpg" alt="Clair Obscur: Expedition 33 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1903340_4.jpg" aria-label="Скриншот 4"><img src="img/1903340_4.jpg" alt="Clair Obscur: Expedition 33 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1903340_5.jpg" aria-label="Скриншот 5"><img src="img/1903340_5.jpg" alt="Clair Obscur: Expedition 33 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">96% из 104 369 отзывов · <span class="accent">3499 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1903340/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1332010">
+      <div class="banner">
+        <img src="img/1332010_h.jpg" alt="Stray" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1332010_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Stray</h3>
+            <div class="sub"><span class="num">07</span>BlueTwelve Studio · 19 июля 2022 · приключенческие игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Бродячий кот, потерявшийся в заброшенном кибергороде, где остались одни роботы. Боёв нет: есть прыжки по трубам, узкие проходы, исследование и разговоры с машинами. Тихая история с атмосферой, о которой вспоминают спустя годы, и очень точной подачей. Идеально на вечер, когда хочется чего-то тихого и красивого.</p>
+        <ul class="tags"><li>кот</li><li>приключение</li><li>атмосфера</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1332010_1.jpg" aria-label="Скриншот 1"><img src="img/1332010_1.jpg" alt="Stray — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1332010_2.jpg" aria-label="Скриншот 2"><img src="img/1332010_2.jpg" alt="Stray — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1332010_3.jpg" aria-label="Скриншот 3"><img src="img/1332010_3.jpg" alt="Stray — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1332010_4.jpg" aria-label="Скриншот 4"><img src="img/1332010_4.jpg" alt="Stray — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1332010_5.jpg" aria-label="Скриншот 5"><img src="img/1332010_5.jpg" alt="Stray — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">97% из 80 214 отзывов · <span class="accent">634 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1332010/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1167630">
+      <div class="banner">
+        <img src="img/1167630_h.jpg" alt="Teardown" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1167630_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Teardown</h3>
+            <div class="sub"><span class="num">08</span>Tuxedo Labs · 21 апреля 2022 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Воксельные уровни, которые можно снести до основания, и ограбления, где стены — не преграда, а материал. Прокладываешь путь взрывчаткой или таранишь здание машиной, но времени всегда мало. Всё держится на физике, и правильного пути через уровень обычно больше одного. В компании до двенадцати человек разрушение становится отдельным развлечением.</p>
+        <ul class="tags"><li>физика</li><li>разрушение</li><li>ограбления</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1167630_1.jpg" aria-label="Скриншот 1"><img src="img/1167630_1.jpg" alt="Teardown — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1167630_2.jpg" aria-label="Скриншот 2"><img src="img/1167630_2.jpg" alt="Teardown — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1167630_3.jpg" aria-label="Скриншот 3"><img src="img/1167630_3.jpg" alt="Teardown — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1167630_4.jpg" aria-label="Скриншот 4"><img src="img/1167630_4.jpg" alt="Teardown — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1167630_5.jpg" aria-label="Скриншот 5"><img src="img/1167630_5.jpg" alt="Teardown — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">95% из 77 350 отзывов · <span class="accent">1399 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1167630/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1145350">
+      <div class="banner">
+        <img src="img/1145350_h.jpg" alt="Hades II" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1145350_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Hades II</h3>
+            <div class="sub"><span class="num">09</span>Supergiant Games · 25 сентября 2025 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Мелиноя идёт против титана времени, и каждый забег по подземному миру — новая попытка собрать силы. Больше оружия, больше богов и больше поводов задержаться на одну попытку. Продолжение признанного образца жанра: правила здесь объясняют без снисхождения. Тем, кто ещё не пробовал жанр, лучшего входа не найти.</p>
+        <ul class="tags"><li>эталон</li><li>боги</li><li>сюжет</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1145350_1.jpg" aria-label="Скриншот 1"><img src="img/1145350_1.jpg" alt="Hades II — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1145350_2.jpg" aria-label="Скриншот 2"><img src="img/1145350_2.jpg" alt="Hades II — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1145350_3.jpg" aria-label="Скриншот 3"><img src="img/1145350_3.jpg" alt="Hades II — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1145350_4.jpg" aria-label="Скриншот 4"><img src="img/1145350_4.jpg" alt="Hades II — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1145350_5.jpg" aria-label="Скриншот 5"><img src="img/1145350_5.jpg" alt="Hades II — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">96% из 66 483 отзывов · <span class="accent">1100 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1145350/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1313140">
+      <div class="banner">
+        <img src="img/1313140_h.jpg" alt="Cult of the Lamb" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1313140_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Cult of the Lamb</h3>
+            <div class="sub"><span class="num">10</span>Massive Monster · 11 августа 2022 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Собственный культ: между вылазками в подземелья строишь базу, кормишь паству и следишь, чтобы она не разошлась. А потом идёшь драться с лжепророками и приносишь домой новые ресурсы. Тут мрачное и милое живут рядом, и это сочетание работает лучше, чем звучит. Для тех, кому нравится и рогалик, и менеджмент.</p>
+        <ul class="tags"><li>культ</li><li>рогалик</li><li>менеджмент</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1313140_1.jpg" aria-label="Скриншот 1"><img src="img/1313140_1.jpg" alt="Cult of the Lamb — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1313140_2.jpg" aria-label="Скриншот 2"><img src="img/1313140_2.jpg" alt="Cult of the Lamb — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1313140_3.jpg" aria-label="Скриншот 3"><img src="img/1313140_3.jpg" alt="Cult of the Lamb — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1313140_4.jpg" aria-label="Скриншот 4"><img src="img/1313140_4.jpg" alt="Cult of the Lamb — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1313140_5.jpg" aria-label="Скриншот 5"><img src="img/1313140_5.jpg" alt="Cult of the Lamb — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">96% из 61 646 отзывов · <span class="accent">699 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1313140/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g3146520">
+      <div class="banner">
+        <img src="img/3146520_h.jpg" alt="WEBFISHING" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/3146520_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>WEBFISHING</h3>
+            <div class="sub"><span class="num">11</span>lamedeveloper · 11 октября 2024 · казуальные игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Многопользовательская рыбалка, устроенная как чат: забрасываешь удочку, ловишь рыбу и болтаешь с теми, кто оказался рядом. Никакой спешки и соревнований — просто летний вечер на берегу, где все заняты своим. Простая механика и неожиданно большая аудитория. Хорошо идёт под разговор с друзьями или в тишине.</p>
+        <ul class="tags"><li>рыбалка</li><li>кооп</li><li>бесплатно</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/3146520_1.jpg" aria-label="Скриншот 1"><img src="img/3146520_1.jpg" alt="WEBFISHING — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/3146520_2.jpg" aria-label="Скриншот 2"><img src="img/3146520_2.jpg" alt="WEBFISHING — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/3146520_3.jpg" aria-label="Скриншот 3"><img src="img/3146520_3.jpg" alt="WEBFISHING — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/3146520_4.jpg" aria-label="Скриншот 4"><img src="img/3146520_4.jpg" alt="WEBFISHING — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/3146520_5.jpg" aria-label="Скриншот 5"><img src="img/3146520_5.jpg" alt="WEBFISHING — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">97% из 50 096 отзывов · <span class="accent">200 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/3146520/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g629730">
+      <div class="banner">
+        <img src="img/629730_h.jpg" alt="Blade and Sorcery" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/629730_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Blade and Sorcery</h3>
+            <div class="sub"><span class="num">12</span>WarpFrog · 17 июня 2024 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">VR-фэнтези про средневековые драки: мечи, луки и магия, которые ведут себя как настоящие. Баланс, замах и вес оружия ощущаются руками, а не кнопками. Можно стать воином, стрелком или колдуном и разносить врагов разными способами. Драки выходят физическими: оружие застревает, враги падают, случайности становятся частью удовольствия.</p>
+        <ul class="tags"><li>VR</li><li>физика</li><li>бои</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/629730_1.jpg" aria-label="Скриншот 1"><img src="img/629730_1.jpg" alt="Blade and Sorcery — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/629730_2.jpg" aria-label="Скриншот 2"><img src="img/629730_2.jpg" alt="Blade and Sorcery — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/629730_3.jpg" aria-label="Скриншот 3"><img src="img/629730_3.jpg" alt="Blade and Sorcery — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/629730_4.jpg" aria-label="Скриншот 4"><img src="img/629730_4.jpg" alt="Blade and Sorcery — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/629730_5.jpg" aria-label="Скриншот 5"><img src="img/629730_5.jpg" alt="Blade and Sorcery — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">96% из 49 675 отзывов · <span class="accent">1300 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/629730/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2231450">
+      <div class="banner">
+        <img src="img/2231450_h.jpg" alt="Pizza Tower" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2231450_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Pizza Tower</h3>
+            <div class="sub"><span class="num">13</span>Tour De Pizza · 26 января 2023 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Платформер, где всё построено вокруг движения: разгон, комбо и скорость, которую не хочется терять. Пиксель-арт в духе мультфильмов девяностых и очень громкая музыка. Уровень хочется перепробовать не один раз, выжимая из маршрута всё быстрее, и это затягивает сильнее, чем ждёшь. Место, где скорость важнее аккуратности.</p>
+        <ul class="tags"><li>платформер</li><li>скорость</li><li>музыка</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2231450_1.jpg" aria-label="Скриншот 1"><img src="img/2231450_1.jpg" alt="Pizza Tower — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2231450_2.jpg" aria-label="Скриншот 2"><img src="img/2231450_2.jpg" alt="Pizza Tower — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2231450_3.jpg" aria-label="Скриншот 3"><img src="img/2231450_3.jpg" alt="Pizza Tower — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2231450_4.jpg" aria-label="Скриншот 4"><img src="img/2231450_4.jpg" alt="Pizza Tower — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2231450_5.jpg" aria-label="Скриншот 5"><img src="img/2231450_5.jpg" alt="Pizza Tower — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">98% из 45 774 отзывов · <span class="accent">419 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2231450/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1290000">
+      <div class="banner">
+        <img src="img/1290000_h.jpg" alt="PowerWash Simulator" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1290000_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>PowerWash Simulator</h3>
+            <div class="sub"><span class="num">14</span>FuturLab · 14 июля 2022 · казуальные игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Струя воды, старые пятна и момент, когда всё наконец заблестит: моешь машины, фасады и целые дома. Боёв и сюжета нет — только шум воды и исчезающее пятно. Медитативное занятие, которое странно успокаивает после рабочего дня. Хорошо включать под подкаст и никуда не спешить: игра сама задаёт спокойный темп.</p>
+        <ul class="tags"><li>медитация</li><li>мойка</li><li>расслабление</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1290000_1.jpg" aria-label="Скриншот 1"><img src="img/1290000_1.jpg" alt="PowerWash Simulator — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1290000_2.jpg" aria-label="Скриншот 2"><img src="img/1290000_2.jpg" alt="PowerWash Simulator — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1290000_3.jpg" aria-label="Скриншот 3"><img src="img/1290000_3.jpg" alt="PowerWash Simulator — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1290000_4.jpg" aria-label="Скриншот 4"><img src="img/1290000_4.jpg" alt="PowerWash Simulator — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1290000_5.jpg" aria-label="Скриншот 5"><img src="img/1290000_5.jpg" alt="PowerWash Simulator — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">97% из 38 657 отзывов · <span class="accent">1499 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1290000/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2835570">
+      <div class="banner">
+        <img src="img/2835570_h.jpg" alt="Buckshot Roulette" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2835570_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Buckshot Roulette</h3>
+            <div class="sub"><span class="num">15</span>Mike Klubnika · 4 апреля 2024 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Дробовик двенадцатого калибра, стол и русская рулетка: за столом четверо, останется один. Недолгая, дешёвая и предельно нервная: важен не только жребий, но и расчёт. Дьявол-крупье не спешит помогать, атмосфера давит с первой минуты. Такие игры потом пересказывают приятелям: правил немного, а нервы на пределе.</p>
+        <ul class="tags"><li>хоррор</li><li>рулетка</li><li>короткое</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2835570_1.jpg" aria-label="Скриншот 1"><img src="img/2835570_1.jpg" alt="Buckshot Roulette — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2835570_2.jpg" aria-label="Скриншот 2"><img src="img/2835570_2.jpg" alt="Buckshot Roulette — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2835570_3.jpg" aria-label="Скриншот 3"><img src="img/2835570_3.jpg" alt="Buckshot Roulette — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2835570_4.jpg" aria-label="Скриншот 4"><img src="img/2835570_4.jpg" alt="Buckshot Roulette — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2835570_5.jpg" aria-label="Скриншот 5"><img src="img/2835570_5.jpg" alt="Buckshot Roulette — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">95% из 37 185 отзывов · <span class="accent">99 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2835570/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g3070070">
+      <div class="banner">
+        <img src="img/3070070_h.jpg" alt="TCG Card Shop Simulator" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/3070070_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>TCG Card Shop Simulator</h3>
+            <div class="sub"><span class="num">16</span>OPNeon Games · 14 сентября 2026 · симуляторы</div>
+          </div>
+        </div>
+        <p class="desc">Свой магазин коллекционных карточек: закупаешь бустеры, выкладываешь их на полки и решаешь, что продать, а что оставить себе. Можно вскрывать пачки и собирать коллекцию, нанимать продавцов и проводить мероприятия. Сюжета почти нет, зато цикл закупки и продажи затягивает. Для тех, кто любит считать и выбирать редкости.</p>
+        <ul class="tags"><li>магазин</li><li>карточки</li><li>экономика</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/3070070_1.jpg" aria-label="Скриншот 1"><img src="img/3070070_1.jpg" alt="TCG Card Shop Simulator — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/3070070_2.jpg" aria-label="Скриншот 2"><img src="img/3070070_2.jpg" alt="TCG Card Shop Simulator — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/3070070_3.jpg" aria-label="Скриншот 3"><img src="img/3070070_3.jpg" alt="TCG Card Shop Simulator — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/3070070_4.jpg" aria-label="Скриншот 4"><img src="img/3070070_4.jpg" alt="TCG Card Shop Simulator — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/3070070_5.jpg" aria-label="Скриншот 5"><img src="img/3070070_5.jpg" alt="TCG Card Shop Simulator — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">96% из 34 572 отзывов · <span class="accent">855 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/3070070/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g3419430">
+      <div class="banner">
+        <img src="img/3419430_h.jpg" alt="Bongo Cat" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/3419430_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Bongo Cat</h3>
+            <div class="sub"><span class="num">17</span>Irox Games · 5 марта 2025 · казуальные игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Бесплатный питомец на рабочем столе: живёт поверх окон и отзывается на каждое нажатие. Печатаешь, кликаешь, работаешь — кот барабанит по панели задач и зарабатывает очки на новые шляпы. Никакой цели, кроме милоты и коллекции, но именно это и держит. Хорошая штука для тех, кто много сидит за компьютером.</p>
+        <ul class="tags"><li>бесплатно</li><li>питомец</li><li>милота</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/3419430_1.jpg" aria-label="Скриншот 1"><img src="img/3419430_1.jpg" alt="Bongo Cat — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/3419430_2.jpg" aria-label="Скриншот 2"><img src="img/3419430_2.jpg" alt="Bongo Cat — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/3419430_3.jpg" aria-label="Скриншот 3"><img src="img/3419430_3.jpg" alt="Bongo Cat — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/3419430_4.jpg" aria-label="Скриншот 4"><img src="img/3419430_4.jpg" alt="Bongo Cat — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/3419430_5.jpg" aria-label="Скриншот 5"><img src="img/3419430_5.jpg" alt="Bongo Cat — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">96% из 31 539 отзывов · <span class="accent">бесплатно</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/3419430/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g4001890">
+      <div class="banner">
+        <img src="img/4001890_h.jpg" alt="How to Fish" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/4001890_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>How to Fish</h3>
+            <div class="sub"><span class="num">18</span>Dazed Games · 20 августа 2026 · экшены, казуальные игры</div>
+          </div>
+        </div>
+        <p class="desc">Лодка, крошечный остров и никакого пути домой, пока не научишься рыбачить. Симулятор с физикой для одного-четырёх игроков: забрасываешь снасть, возишься с уловом и постепенно разбираешься в местных правилах. Спокойная, притворяющаяся простой игра, которая на самом деле про людей и их истории. Тёплая история без спешки.</p>
+        <ul class="tags"><li>рыбалка</li><li>история</li><li>спокойное</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/4001890_1.jpg" aria-label="Скриншот 1"><img src="img/4001890_1.jpg" alt="How to Fish — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/4001890_2.jpg" aria-label="Скриншот 2"><img src="img/4001890_2.jpg" alt="How to Fish — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/4001890_3.jpg" aria-label="Скриншот 3"><img src="img/4001890_3.jpg" alt="How to Fish — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/4001890_4.jpg" aria-label="Скриншот 4"><img src="img/4001890_4.jpg" alt="How to Fish — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/4001890_5.jpg" aria-label="Скриншот 5"><img src="img/4001890_5.jpg" alt="How to Fish — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">95% из 30 669 отзывов · <span class="accent">359 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/4001890/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2475490">
+      <div class="banner">
+        <img src="img/2475490_h.jpg" alt="Mouthwashing" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2475490_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Mouthwashing</h3>
+            <div class="sub"><span class="num">19</span>Wrong Organ · 26 сентября 2024 · приключенческие игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Грузовой корабль «Тулпар» застрял в открытом космосе, и пятеро членов экипажа остались наедине с вечным закатом. Короткий хоррор, где страшно не от погонь, а от того, что происходит между людьми. История переворачивает привычное и подводит к очень неудобной правде о героях. Помнят её ещё долго, хотя проходится она за вечер.</p>
+        <ul class="tags"><li>хоррор</li><li>сюжет</li><li>психоделика</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2475490_1.jpg" aria-label="Скриншот 1"><img src="img/2475490_1.jpg" alt="Mouthwashing — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2475490_2.jpg" aria-label="Скриншот 2"><img src="img/2475490_2.jpg" alt="Mouthwashing — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2475490_3.jpg" aria-label="Скриншот 3"><img src="img/2475490_3.jpg" alt="Mouthwashing — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2475490_4.jpg" aria-label="Скриншот 4"><img src="img/2475490_4.jpg" alt="Mouthwashing — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2475490_5.jpg" aria-label="Скриншот 5"><img src="img/2475490_5.jpg" alt="Mouthwashing — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">95% из 25 211 отзывов · <span class="accent">490 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2475490/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1809540">
+      <div class="banner">
+        <img src="img/1809540_h.jpg" alt="Nine Sols" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1809540_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Nine Sols</h3>
+            <div class="sub"><span class="num">20</span>RedCandleGames · 28 мая 2024 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Метроидвания в азиатском фэнтези с парированием в духе Sekiro: важен ритм, а не выученные комбинации. Идёшь по землям давно ушедшей расы, чтобы одолеть девять Солов — здешних правителей. Жёстко, красиво и с сюжетом, ради которого стоит терпеть сложные схватки. Для тех, кому нравится, когда игра требует точности.</p>
+        <ul class="tags"><li>метроидвания</li><li>парирование</li><li>сложное</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1809540_1.jpg" aria-label="Скриншот 1"><img src="img/1809540_1.jpg" alt="Nine Sols — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1809540_2.jpg" aria-label="Скриншот 2"><img src="img/1809540_2.jpg" alt="Nine Sols — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1809540_3.jpg" aria-label="Скриншот 3"><img src="img/1809540_3.jpg" alt="Nine Sols — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1809540_4.jpg" aria-label="Скриншот 4"><img src="img/1809540_4.jpg" alt="Nine Sols — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1809540_5.jpg" aria-label="Скриншот 5"><img src="img/1809540_5.jpg" alt="Nine Sols — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">95% из 20 934 отзывов · <span class="accent">1100 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1809540/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g450540">
+      <div class="banner">
+        <img src="img/450540_h.jpg" alt="Hot Dogs, Horseshoes &amp; Hand Grenades" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/450540_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Hot Dogs, Horseshoes &amp; Hand Grenades</h3>
+            <div class="sub"><span class="num">21</span>RUST LTD. · 4 июля 2026 · экшены, симуляторы</div>
+          </div>
+        </div>
+        <p class="desc">VR-песочница, где главное — оружие: разные модели, баллистика и полная свобода обращаться с ними как вздумается. Можно разбирать, заряжать, стрелять по мишеням или устраивать собственные сценарии без правил. Рай для тех, кому нравится разбираться в устройстве оружия. Требует шлема и терпимости к кривоватому юмору.</p>
+        <ul class="tags"><li>VR</li><li>оружие</li><li>песочница</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/450540_1.jpg" aria-label="Скриншот 1"><img src="img/450540_1.jpg" alt="Hot Dogs, Horseshoes &amp; Hand Grenades — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/450540_2.jpg" aria-label="Скриншот 2"><img src="img/450540_2.jpg" alt="Hot Dogs, Horseshoes &amp; Hand Grenades — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/450540_3.jpg" aria-label="Скриншот 3"><img src="img/450540_3.jpg" alt="Hot Dogs, Horseshoes &amp; Hand Grenades — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/450540_4.jpg" aria-label="Скриншот 4"><img src="img/450540_4.jpg" alt="Hot Dogs, Horseshoes &amp; Hand Grenades — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/450540_5.jpg" aria-label="Скриншот 5"><img src="img/450540_5.jpg" alt="Hot Dogs, Horseshoes &amp; Hand Grenades — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">97% из 19 864 отзывов · <span class="accent">419 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/450540/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2324650">
+      <div class="banner">
+        <img src="img/2324650_h.jpg" alt="The Murder of Sonic the Hedgehog" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2324650_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>The Murder of Sonic the Hedgehog</h3>
+            <div class="sub"><span class="num">22</span>SEGA · 31 марта 2023 · казуальные игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Соника убили, и разбираться в этом предстоит тебе — бесплатно, в форме визуальной новеллы. Собираешь показания, сопоставляешь детали и ведёшь расследование, полное шуток и мемов. Дело смешное, короткое и на удивление крепко сбитое, на один вечер. Для тех, кто вырос на Сонике и любит детективы без пафоса.</p>
+        <ul class="tags"><li>детектив</li><li>бесплатно</li><li>мемы</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2324650_1.jpg" aria-label="Скриншот 1"><img src="img/2324650_1.jpg" alt="The Murder of Sonic the Hedgehog — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2324650_2.jpg" aria-label="Скриншот 2"><img src="img/2324650_2.jpg" alt="The Murder of Sonic the Hedgehog — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2324650_3.jpg" aria-label="Скриншот 3"><img src="img/2324650_3.jpg" alt="The Murder of Sonic the Hedgehog — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2324650_4.jpg" aria-label="Скриншот 4"><img src="img/2324650_4.jpg" alt="The Murder of Sonic the Hedgehog — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2324650_5.jpg" aria-label="Скриншот 5"><img src="img/2324650_5.jpg" alt="The Murder of Sonic the Hedgehog — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">97% из 19 788 отзывов · <span class="accent">бесплатно</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2324650/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1211020">
+      <div class="banner">
+        <img src="img/1211020_h.jpg" alt="Wobbly Life" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1211020_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Wobbly Life</h3>
+            <div class="sub"><span class="num">23</span>RubberBandGames · 18 сентября 2025 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Мир тряпичных человечков и убедительная физика: берёшься за любую работу, играешь в мини-игры и просто валяешь дурака. Можно в сетевом кооперативе или на одном экране, покупать одежду, машины и дома, выполнять сюжетные задания. Мир яркий, а список дел бесконечный. Хорошо для тех, кто любит свободу без обязательств.</p>
+        <ul class="tags"><li>песочница</li><li>кооп</li><li>работа</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1211020_1.jpg" aria-label="Скриншот 1"><img src="img/1211020_1.jpg" alt="Wobbly Life — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1211020_2.jpg" aria-label="Скриншот 2"><img src="img/1211020_2.jpg" alt="Wobbly Life — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1211020_3.jpg" aria-label="Скриншот 3"><img src="img/1211020_3.jpg" alt="Wobbly Life — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1211020_4.jpg" aria-label="Скриншот 4"><img src="img/1211020_4.jpg" alt="Wobbly Life — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1211020_5.jpg" aria-label="Скриншот 5"><img src="img/1211020_5.jpg" alt="Wobbly Life — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">97% из 18 667 отзывов · <span class="accent">949 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1211020/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2386720">
+      <div class="banner">
+        <img src="img/2386720_h.jpg" alt="STRAFTAT" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2386720_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>STRAFTAT</h3>
+            <div class="sub"><span class="num">24</span>Sirius Lemaitre, Léonard Lemaitre · 24 октября 2024 · экшены</div>
+          </div>
+        </div>
+        <p class="desc">Бесплатный сетевой шутер один на один или два на два с раундами на пару минут. Больше трёхсот карт, всё оружие сразу и никакой прокачки — только темп и умение оказаться в нужном месте. Перестрелки на коротких дистанциях, где секунды решают, а голосовой чат поблизости добавляет хаоса. Для тех, кто устал от долгих матчей.</p>
+        <ul class="tags"><li>шутер</li><li>бесплатно</li><li>быстро</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2386720_1.jpg" aria-label="Скриншот 1"><img src="img/2386720_1.jpg" alt="STRAFTAT — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2386720_2.jpg" aria-label="Скриншот 2"><img src="img/2386720_2.jpg" alt="STRAFTAT — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2386720_3.jpg" aria-label="Скриншот 3"><img src="img/2386720_3.jpg" alt="STRAFTAT — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2386720_4.jpg" aria-label="Скриншот 4"><img src="img/2386720_4.jpg" alt="STRAFTAT — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2386720_5.jpg" aria-label="Скриншот 5"><img src="img/2386720_5.jpg" alt="STRAFTAT — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">96% из 17 954 отзывов · <span class="accent">бесплатно</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2386720/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2504480">
+      <div class="banner">
+        <img src="img/2504480_h.jpg" alt="Indigo Park: Chapter 1" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2504480_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Indigo Park: Chapter 1</h3>
+            <div class="sub"><span class="num">25</span>UniqueGeese · 18 мая 2024 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Заброшенный парк развлечений и говорящий енот Рэмбл, который ведёт тебя по аттракционам. Первая глава бесплатная: помогаешь восстановить питание парка и заодно понимаешь, почему его закрыли. Милый фасад быстро показывает зубы, а погони начинаются без предупреждения. Для тех, кто любит хорроры с ностальгией.</p>
+        <ul class="tags"><li>хоррор</li><li>бесплатно</li><li>парк</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2504480_1.jpg" aria-label="Скриншот 1"><img src="img/2504480_1.jpg" alt="Indigo Park: Chapter 1 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2504480_2.jpg" aria-label="Скриншот 2"><img src="img/2504480_2.jpg" alt="Indigo Park: Chapter 1 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2504480_3.jpg" aria-label="Скриншот 3"><img src="img/2504480_3.jpg" alt="Indigo Park: Chapter 1 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2504480_4.jpg" aria-label="Скриншот 4"><img src="img/2504480_4.jpg" alt="Indigo Park: Chapter 1 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2504480_5.jpg" aria-label="Скриншот 5"><img src="img/2504480_5.jpg" alt="Indigo Park: Chapter 1 — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">95% из 17 324 отзывов · <span class="accent">бесплатно</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2504480/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g3191030">
+      <div class="banner">
+        <img src="img/3191030_h.jpg" alt="Nubby&#x27;s Number Factory" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/3191030_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Nubby&#x27;s Number Factory</h3>
+            <div class="sub"><span class="num">26</span>MogDogBlog Productions · 7 марта 2025 · стратегии</div>
+          </div>
+        </div>
+        <p class="desc">Фабрика чисел, где сферический друг Набби катится по доске с шариками, а результат растёт с каждым запуском. Механика в духе Плинко, рогалик и производственная квота: не насчитаешь нужного — солнце взорвётся. Смотрится пустяком, а затягивает надолго, особенно когда значения растут в геометрической прогрессии. Для тех, кто любит инкремент и абсурд.</p>
+        <ul class="tags"><li>числа</li><li>инкремент</li><li>залипание</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/3191030_1.jpg" aria-label="Скриншот 1"><img src="img/3191030_1.jpg" alt="Nubby&#x27;s Number Factory — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/3191030_2.jpg" aria-label="Скриншот 2"><img src="img/3191030_2.jpg" alt="Nubby&#x27;s Number Factory — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/3191030_3.jpg" aria-label="Скриншот 3"><img src="img/3191030_3.jpg" alt="Nubby&#x27;s Number Factory — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/3191030_4.jpg" aria-label="Скриншот 4"><img src="img/3191030_4.jpg" alt="Nubby&#x27;s Number Factory — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/3191030_5.jpg" aria-label="Скриншот 5"><img src="img/3191030_5.jpg" alt="Nubby&#x27;s Number Factory — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">97% из 17 174 отзывов · <span class="accent">200 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/3191030/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g4019220">
+      <div class="banner">
+        <img src="img/4019220_h.jpg" alt="Dressmaker" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/4019220_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Dressmaker</h3>
+            <div class="sub"><span class="num">27</span>Cozy Lives · 21 сентября 2026 · казуальные игры, симуляторы</div>
+          </div>
+        </div>
+        <p class="desc">Швейная мастерская: выбираешь ткань, вырезаешь детали по выкройке и собираешь наряд, как это делают настоящие портные. Заказы надо успевать сдавать, но спешки в удовольствие нет. Спокойное занятие, в котором приятно даже просто перебирать материалы. Хорошо подходит тем, кто любит тактильные симуляторы.</p>
+        <ul class="tags"><li>мастерская</li><li>одежда</li><li>тактильность</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/4019220_1.jpg" aria-label="Скриншот 1"><img src="img/4019220_1.jpg" alt="Dressmaker — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/4019220_2.jpg" aria-label="Скриншот 2"><img src="img/4019220_2.jpg" alt="Dressmaker — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/4019220_3.jpg" aria-label="Скриншот 3"><img src="img/4019220_3.jpg" alt="Dressmaker — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/4019220_4.jpg" aria-label="Скриншот 4"><img src="img/4019220_4.jpg" alt="Dressmaker — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/4019220_5.jpg" aria-label="Скриншот 5"><img src="img/4019220_5.jpg" alt="Dressmaker — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">99% из 16 554 отзывов · <span class="accent">666,05 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/4019220/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2062430">
+      <div class="banner">
+        <img src="img/2062430_h.jpg" alt="BALL x PIT" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2062430_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>BALL x PIT</h3>
+            <div class="sub"><span class="num">28</span>Kenny Sun and Friends · 15 октября 2025 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Рогалик на выживание, где отбиваешь мячи, разбиваешь кирпичи и сплавляешь шары в нечто более разрушительное. Между забегами строишь поместье, нанимаешь героев и собираешь ресурсы. Странная на вид аркада с безотказной механикой «ещё один мячик». Забег короткий, а продолжить хочется сразу, даже если знаешь, чем всё кончится.</p>
+        <ul class="tags"><li>аркада</li><li>мячи</li><li>база</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2062430_1.jpg" aria-label="Скриншот 1"><img src="img/2062430_1.jpg" alt="BALL x PIT — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2062430_2.jpg" aria-label="Скриншот 2"><img src="img/2062430_2.jpg" alt="BALL x PIT — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2062430_3.jpg" aria-label="Скриншот 3"><img src="img/2062430_3.jpg" alt="BALL x PIT — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2062430_4.jpg" aria-label="Скриншот 4"><img src="img/2062430_4.jpg" alt="BALL x PIT — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2062430_5.jpg" aria-label="Скриншот 5"><img src="img/2062430_5.jpg" alt="BALL x PIT — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">95% из 16 085 отзывов · <span class="accent">550 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2062430/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1040200">
+      <div class="banner">
+        <img src="img/1040200_h.jpg" alt="Crime Scene Cleaner" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1040200_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Crime Scene Cleaner</h3>
+            <div class="sub"><span class="num">29</span>President Studio · 14 августа 2024 · экшены, симуляторы</div>
+          </div>
+        </div>
+        <p class="desc">Мафия платит за уборку мест преступлений, и ты убираешь: кровь, улики, следы, которые не должны остаться. Работа простая на вид, но оторваться труднее, чем ждёшь, а полиция иногда задаёт неудобные вопросы. Отмыть комнату до блеска приятно, даже если знаешь, что здесь случилось. Для тех, кто любит наводить порядок.</p>
+        <ul class="tags"><li>уборка</li><li>криминал</li><li>работа</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1040200_1.jpg" aria-label="Скриншот 1"><img src="img/1040200_1.jpg" alt="Crime Scene Cleaner — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1040200_2.jpg" aria-label="Скриншот 2"><img src="img/1040200_2.jpg" alt="Crime Scene Cleaner — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1040200_3.jpg" aria-label="Скриншот 3"><img src="img/1040200_3.jpg" alt="Crime Scene Cleaner — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1040200_4.jpg" aria-label="Скриншот 4"><img src="img/1040200_4.jpg" alt="Crime Scene Cleaner — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1040200_5.jpg" aria-label="Скриншот 5"><img src="img/1040200_5.jpg" alt="Crime Scene Cleaner — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">98% из 15 902 отзывов · <span class="accent">980 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1040200/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1455840">
+      <div class="banner">
+        <img src="img/1455840_h.jpg" alt="Dorfromantik" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">5 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1455840_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Dorfromantik</h3>
+            <div class="sub"><span class="num">30</span>Toukana Interactive · 28 апреля 2022 · казуальные игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Мирная головоломка, где из тайлов складываешь деревню: поля, реки, леса и домики. Задания подсказывают, куда поставить кусочек, а пейзаж растёт сам, без спешки и поражений. Лучшее занятие под музыку и тихий вечер. Новых механик минимум, зато сочетание простоты и уюта работает безотказно и не отпускает до последнего тайла.</p>
+        <ul class="tags"><li>тайлы</li><li>головоломка</li><li>спокойное</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1455840_1.jpg" aria-label="Скриншот 1"><img src="img/1455840_1.jpg" alt="Dorfromantik — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1455840_2.jpg" aria-label="Скриншот 2"><img src="img/1455840_2.jpg" alt="Dorfromantik — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1455840_3.jpg" aria-label="Скриншот 3"><img src="img/1455840_3.jpg" alt="Dorfromantik — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1455840_4.jpg" aria-label="Скриншот 4"><img src="img/1455840_4.jpg" alt="Dorfromantik — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1455840_5.jpg" aria-label="Скриншот 5"><img src="img/1455840_5.jpg" alt="Dorfromantik — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">96% из 15 856 отзывов · <span class="accent">600 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1455840/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec02">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <div>
+        <h2>4 из 5 — Very Positive</h2>
+        <p class="sec-note">80–94% положительных: тридцать самых обсуждаемых из 2 305 — тех, что набрали больше всего отзывов.</p>
+      </div>
+      <span class="sec-count">30 игр</span>
+    </div>
+    <div class="cards">
+    <article class="card" id="g3405340">
+      <div class="banner">
+        <img src="img/3405340_h.jpg" alt="Megabonk" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/3405340_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Megabonk</h3>
+            <div class="sub"><span class="num">01</span>vedinad · 18 сентября 2025 · экшены, казуальные игры</div>
+          </div>
+        </div>
+        <p class="desc">Машина, пушки и волны врагов: едешь, стреляешь и собираешь билд, пока орда не кончится. Лут, уровни и новые персонажи добавляют прогресс, который чувствуется сразу. Мелко, шумно и очень быстро. Для тех, кто уже прошёл Vampire Survivors и хочет ещё: забеги короткие, а абсурдность сборок только подогревает.</p>
+        <ul class="tags"><li>bullet heaven</li><li>машины</li><li>билды</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/3405340_1.jpg" aria-label="Скриншот 1"><img src="img/3405340_1.jpg" alt="Megabonk — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/3405340_2.jpg" aria-label="Скриншот 2"><img src="img/3405340_2.jpg" alt="Megabonk — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/3405340_3.jpg" aria-label="Скриншот 3"><img src="img/3405340_3.jpg" alt="Megabonk — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/3405340_4.jpg" aria-label="Скриншот 4"><img src="img/3405340_4.jpg" alt="Megabonk — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/3405340_5.jpg" aria-label="Скриншот 5"><img src="img/3405340_5.jpg" alt="Megabonk — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">93% из 59 021 отзывов · <span class="accent">429 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/3405340/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g387990">
+      <div class="banner">
+        <img src="img/387990_h.jpg" alt="Scrap Mechanic" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/387990_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Scrap Mechanic</h3>
+            <div class="sub"><span class="num">02</span>Axolot Games · 24 июля 2026 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Песочница для конструкторов: собираешь машины из хлама, чтобы выжить и отбиться от волн злых Farmbot. Инструменты позволяют строить почти всё, что придумаешь, и это важнее сюжета. С друзьями создание техники превращается в отдельное соревнование. Никаких готовых решений: любую проблему решаешь тем, что успел собрать.</p>
+        <ul class="tags"><li>строительство</li><li>физика</li><li>песочница</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/387990_1.jpg" aria-label="Скриншот 1"><img src="img/387990_1.jpg" alt="Scrap Mechanic — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/387990_2.jpg" aria-label="Скриншот 2"><img src="img/387990_2.jpg" alt="Scrap Mechanic — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/387990_3.jpg" aria-label="Скриншот 3"><img src="img/387990_3.jpg" alt="Scrap Mechanic — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/387990_4.jpg" aria-label="Скриншот 4"><img src="img/387990_4.jpg" alt="Scrap Mechanic — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/387990_5.jpg" aria-label="Скриншот 5"><img src="img/387990_5.jpg" alt="Scrap Mechanic — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">90% из 48 281 отзывов · <span class="accent">1300 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/387990/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g516750">
+      <div class="banner">
+        <img src="img/516750_h.jpg" alt="My Summer Car" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/516750_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>My Summer Car</h3>
+            <div class="sub"><span class="num">03</span>Amistech Games · 8 января 2025 · инди, гонки</div>
+          </div>
+        </div>
+        <p class="desc">Финская глубинка, сотни разобранных деталей и машина, которую надо собрать своими руками. Игра, которая любит помучить: поездка оборачивается приключением, а поломки учат. Здесь ценится не результат, а сам процесс возни с железом. Для тех, кто выдержит этот темп: сначала смешно, потом больно, потом снова смешно.</p>
+        <ul class="tags"><li>симулятор</li><li>машина</li><li>финляндия</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/516750_1.jpg" aria-label="Скриншот 1"><img src="img/516750_1.jpg" alt="My Summer Car — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/516750_2.jpg" aria-label="Скриншот 2"><img src="img/516750_2.jpg" alt="My Summer Car — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/516750_3.jpg" aria-label="Скриншот 3"><img src="img/516750_3.jpg" alt="My Summer Car — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/516750_4.jpg" aria-label="Скриншот 4"><img src="img/516750_4.jpg" alt="My Summer Car — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/516750_5.jpg" aria-label="Скриншот 5"><img src="img/516750_5.jpg" alt="My Summer Car — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">93% из 37 677 отзывов · <span class="accent">390 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/516750/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2709570">
+      <div class="banner">
+        <img src="img/2709570_h.jpg" alt="Supermarket Together" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2709570_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Supermarket Together</h3>
+            <div class="sub"><span class="num">04</span>DeadDevsTellNoLies · 9 августа 2024 · казуальные игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Бесплатный супермаркет для четверых игроков: заполняешь полки, стоишь на кассе и едва успеваешь за очередью покупателей. Больше народу — больше дел, шума и беготни, а воров ловить тоже приходится самим. Никакого сюжета — только работа, которая смешит. Отлично идёт компанией, когда хочется вместе посмеяться.</p>
+        <ul class="tags"><li>кооп</li><li>магазин</li><li>бесплатно</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2709570_1.jpg" aria-label="Скриншот 1"><img src="img/2709570_1.jpg" alt="Supermarket Together — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2709570_2.jpg" aria-label="Скриншот 2"><img src="img/2709570_2.jpg" alt="Supermarket Together — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2709570_3.jpg" aria-label="Скриншот 3"><img src="img/2709570_3.jpg" alt="Supermarket Together — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2709570_4.jpg" aria-label="Скриншот 4"><img src="img/2709570_4.jpg" alt="Supermarket Together — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2709570_5.jpg" aria-label="Скриншот 5"><img src="img/2709570_5.jpg" alt="Supermarket Together — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 36 008 отзывов · <span class="accent">бесплатно</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2709570/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2670630">
+      <div class="banner">
+        <img src="img/2670630_h.jpg" alt="Supermarket Simulator" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2670630_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Supermarket Simulator</h3>
+            <div class="sub"><span class="num">05</span>Nokta Games · 19 июня 2025 · казуальные игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Один за всех в своём магазине: закупаешь товар, расставляешь по полкам, ставишь цены и стоишь на кассе. Постепенно нанимаешь персонал, расширяешь зал и воюешь с кражами. Механика проста, но вечер за вечером уходит незаметно, пока полки не станут идеальными. Сначала просто стоишь за кассой, а потом уже планируешь зал и считаешь выручку.</p>
+        <ul class="tags"><li>магазин</li><li>симулятор</li><li>оптимизация</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2670630_1.jpg" aria-label="Скриншот 1"><img src="img/2670630_1.jpg" alt="Supermarket Simulator — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2670630_2.jpg" aria-label="Скриншот 2"><img src="img/2670630_2.jpg" alt="Supermarket Simulator — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2670630_3.jpg" aria-label="Скриншот 3"><img src="img/2670630_3.jpg" alt="Supermarket Simulator — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2670630_4.jpg" aria-label="Скриншот 4"><img src="img/2670630_4.jpg" alt="Supermarket Simulator — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2670630_5.jpg" aria-label="Скриншот 5"><img src="img/2670630_5.jpg" alt="Supermarket Simulator — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">92% из 34 726 отзывов · <span class="accent">479 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2670630/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1703340">
+      <div class="banner">
+        <img src="img/1703340_h.jpg" alt="The Stanley Parable: Ultra Deluxe" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1703340_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>The Stanley Parable: Ultra Deluxe</h3>
+            <div class="sub"><span class="num">06</span>Crows Crows Crows · 27 апреля 2022 · приключенческие игры, казуальные игры</div>
+          </div>
+        </div>
+        <p class="desc">Рассказчик комментирует каждый шаг, спорит с тобой и явно знает, что ты собираешься сделать. Проходишь офис, выбираешь двери и ломаешь сценарий, чтобы посмотреть, что выйдет. Смысл здесь не в финале, а в самой дороге к нему. Победить нельзя, зато можно перебрать почти все способы не слушаться и посмотреть, что будет.</p>
+        <ul class="tags"><li>мета</li><li>юмор</li><li>рассказчик</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1703340_1.jpg" aria-label="Скриншот 1"><img src="img/1703340_1.jpg" alt="The Stanley Parable: Ultra Deluxe — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1703340_2.jpg" aria-label="Скриншот 2"><img src="img/1703340_2.jpg" alt="The Stanley Parable: Ultra Deluxe — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1703340_3.jpg" aria-label="Скриншот 3"><img src="img/1703340_3.jpg" alt="The Stanley Parable: Ultra Deluxe — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1703340_4.jpg" aria-label="Скриншот 4"><img src="img/1703340_4.jpg" alt="The Stanley Parable: Ultra Deluxe — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1703340_5.jpg" aria-label="Скриншот 5"><img src="img/1703340_5.jpg" alt="The Stanley Parable: Ultra Deluxe — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 24 662 отзывов · <span class="accent">465 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1703340/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1621690">
+      <div class="banner">
+        <img src="img/1621690_h.jpg" alt="Core Keeper" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1621690_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Core Keeper</h3>
+            <div class="sub"><span class="num">07</span>Pugstorm · 27 августа 2024 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Подземелье, которое хочется перекопать целиком: руда, реликвии, существа и бесконечные ресурсы. Строишь базу, выращиваешь еду и сражаешься, раскрывая тайну древнего Ядра. Темп спокойный, а компания только улучшает уют. Спускаешься всё глубже, открываешь новые места и однажды понимаешь, что база стала домом.</p>
+        <ul class="tags"><li>выживание</li><li>кооп</li><li>подземелья</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1621690_1.jpg" aria-label="Скриншот 1"><img src="img/1621690_1.jpg" alt="Core Keeper — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1621690_2.jpg" aria-label="Скриншот 2"><img src="img/1621690_2.jpg" alt="Core Keeper — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1621690_3.jpg" aria-label="Скриншот 3"><img src="img/1621690_3.jpg" alt="Core Keeper — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1621690_4.jpg" aria-label="Скриншот 4"><img src="img/1621690_4.jpg" alt="Core Keeper — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1621690_5.jpg" aria-label="Скриншот 5"><img src="img/1621690_5.jpg" alt="Core Keeper — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 24 095 отзывов · <span class="accent">710 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1621690/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g4197610">
+      <div class="banner">
+        <img src="img/4197610_h.jpg" alt="Librarian: Tidy Up the Arcane Library!" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/4197610_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Librarian: Tidy Up the Arcane Library!</h3>
+            <div class="sub"><span class="num">08</span>ArtRising · 30 апреля 2026 · казуальные игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Волшебная библиотека, где книги разбросаны и ждут, пока их вернут на места. Расставляешь их по полкам, разблокируешь способности и постепенно ускоряешься, чтобы справиться с тремя тысячами томов. Уютно, спокойно и без спешки — чистый порядок как отдельное удовольствие. Для тех, кому нравится, когда вещи лежат где надо.</p>
+        <ul class="tags"><li>библиотека</li><li>порядок</li><li>уютное</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/4197610_1.jpg" aria-label="Скриншот 1"><img src="img/4197610_1.jpg" alt="Librarian: Tidy Up the Arcane Library! — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/4197610_2.jpg" aria-label="Скриншот 2"><img src="img/4197610_2.jpg" alt="Librarian: Tidy Up the Arcane Library! — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/4197610_3.jpg" aria-label="Скриншот 3"><img src="img/4197610_3.jpg" alt="Librarian: Tidy Up the Arcane Library! — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/4197610_4.jpg" aria-label="Скриншот 4"><img src="img/4197610_4.jpg" alt="Librarian: Tidy Up the Arcane Library! — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/4197610_5.jpg" aria-label="Скриншот 5"><img src="img/4197610_5.jpg" alt="Librarian: Tidy Up the Arcane Library! — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">93% из 17 198 отзывов · <span class="accent">290 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/4197610/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1210320">
+      <div class="banner">
+        <img src="img/1210320_h.jpg" alt="Potion Craft: Alchemist Simulator" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1210320_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Potion Craft: Alchemist Simulator</h3>
+            <div class="sub"><span class="num">09</span>niceplay games · 13 декабря 2022 · инди, симуляторы</div>
+          </div>
+        </div>
+        <p class="desc">Алхимическая мастерская, где зелья варятся руками: возишься с травами и склянками, ищешь рецепты и экспериментируешь. Клиенты приходят с запросами, а весь город рассчитывает на твои умения. Тактильная и очень приятная мастерская без спешки: никакой гонки, можно подолгу перебирать ингредиенты и пробовать снова. Для тех, кто любит крафт и уютные процессы.</p>
+        <ul class="tags"><li>алхимия</li><li>крафт</li><li>тактильность</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1210320_1.jpg" aria-label="Скриншот 1"><img src="img/1210320_1.jpg" alt="Potion Craft: Alchemist Simulator — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1210320_2.jpg" aria-label="Скриншот 2"><img src="img/1210320_2.jpg" alt="Potion Craft: Alchemist Simulator — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1210320_3.jpg" aria-label="Скриншот 3"><img src="img/1210320_3.jpg" alt="Potion Craft: Alchemist Simulator — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1210320_4.jpg" aria-label="Скриншот 4"><img src="img/1210320_4.jpg" alt="Potion Craft: Alchemist Simulator — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1210320_5.jpg" aria-label="Скриншот 5"><img src="img/1210320_5.jpg" alt="Potion Craft: Alchemist Simulator — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">93% из 16 843 отзывов · <span class="accent">710 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1210320/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1062520">
+      <div class="banner">
+        <img src="img/1062520_h.jpg" alt="Dinkum" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1062520_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Dinkum</h3>
+            <div class="sub"><span class="num">10</span>James Bendon · 22 апреля 2025 · приключенческие игры, казуальные игры</div>
+          </div>
+        </div>
+        <p class="desc">Остров в духе австралийской глубинки, который надо обжить в одиночку или с компанией: стройка, ферма и живность. Задач всегда больше, чем успеваешь, но именно это и затягивает. Мягкий симулятор без давления, где на любое дело находится время. Никаких резких рывков и обязательных дедлайнов — только свой остров и свои планы.</p>
+        <ul class="tags"><li>ферма</li><li>выживание</li><li>кооп</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1062520_1.jpg" aria-label="Скриншот 1"><img src="img/1062520_1.jpg" alt="Dinkum — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1062520_2.jpg" aria-label="Скриншот 2"><img src="img/1062520_2.jpg" alt="Dinkum — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1062520_3.jpg" aria-label="Скриншот 3"><img src="img/1062520_3.jpg" alt="Dinkum — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1062520_4.jpg" aria-label="Скриншот 4"><img src="img/1062520_4.jpg" alt="Dinkum — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1062520_5.jpg" aria-label="Скриншот 5"><img src="img/1062520_5.jpg" alt="Dinkum — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">93% из 15 886 отзывов · <span class="accent">799 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1062520/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1169040">
+      <div class="banner">
+        <img src="img/1169040_h.jpg" alt="Necesse" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1169040_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Necesse</h3>
+            <div class="sub"><span class="num">11</span>Fair Games ApS · 16 октября 2025 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Процедурный мир, который можно копать, строить и обживать: поселение, мастера, подземелья и монстры. Свобода полная — идёшь куда захочется и обустраиваешься как нравится. В компании выживание становится уютнее, а список дел длиннее. Для тех, кто любит песочницы, где нет единственно правильного пути.</p>
+        <ul class="tags"><li>выживание</li><li>поселенцы</li><li>кооп</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1169040_1.jpg" aria-label="Скриншот 1"><img src="img/1169040_1.jpg" alt="Necesse — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1169040_2.jpg" aria-label="Скриншот 2"><img src="img/1169040_2.jpg" alt="Necesse — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1169040_3.jpg" aria-label="Скриншот 3"><img src="img/1169040_3.jpg" alt="Necesse — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1169040_4.jpg" aria-label="Скриншот 4"><img src="img/1169040_4.jpg" alt="Necesse — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1169040_5.jpg" aria-label="Скриншот 5"><img src="img/1169040_5.jpg" alt="Necesse — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 12 682 отзывов · <span class="accent">550 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1169040/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2784470">
+      <div class="banner">
+        <img src="img/2784470_h.jpg" alt="9 Kings" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2784470_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>9 Kings</h3>
+            <div class="sub"><span class="num">12</span>Sad Socket · 12 ноября 2026 · ролевые игры, стратегии</div>
+          </div>
+        </div>
+        <p class="desc">Королевство строится за один забег: расширяешь империю, собираешь армии и сражаешься с могучими правителями. Роглайк-стратегия, где безумные тактики не только разрешены, но и нужны. Битвы масштабные, решения быстрые, а реиграбельность высокая. Для тех, кому нравится думать, но без долгих партий: переиграть хочется сразу.</p>
+        <ul class="tags"><li>стратегия</li><li>роглайк</li><li>королевство</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2784470_1.jpg" aria-label="Скриншот 1"><img src="img/2784470_1.jpg" alt="9 Kings — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2784470_2.jpg" aria-label="Скриншот 2"><img src="img/2784470_2.jpg" alt="9 Kings — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2784470_3.jpg" aria-label="Скриншот 3"><img src="img/2784470_3.jpg" alt="9 Kings — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2784470_4.jpg" aria-label="Скриншот 4"><img src="img/2784470_4.jpg" alt="9 Kings — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2784470_5.jpg" aria-label="Скриншот 5"><img src="img/2784470_5.jpg" alt="9 Kings — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">92% из 10 859 отзывов · <span class="accent">299 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2784470/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1588550">
+      <div class="banner">
+        <img src="img/1588550_h.jpg" alt="Cairn" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1588550_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Cairn</h3>
+            <div class="sub"><span class="num">13</span>The Game Bakers · 29 января 2026 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Подъём на гору, где всё решают подготовка и терпение. Планируешь маршрут, следишь за снаряжением и ресурсами, ищешь правильное движение — альпинизм здесь честный и медленный. Чего стоит Аава ради своей цели, узнаёшь по ходу подъёма. Для тех, кто любит вызов без спешки: каждый шаг здесь решение, и вся игра про упорство, а не про удачу.</p>
+        <ul class="tags"><li>скалолазание</li><li>выживание</li><li>сложное</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1588550_1.jpg" aria-label="Скриншот 1"><img src="img/1588550_1.jpg" alt="Cairn — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1588550_2.jpg" aria-label="Скриншот 2"><img src="img/1588550_2.jpg" alt="Cairn — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1588550_3.jpg" aria-label="Скриншот 3"><img src="img/1588550_3.jpg" alt="Cairn — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1588550_4.jpg" aria-label="Скриншот 4"><img src="img/1588550_4.jpg" alt="Cairn — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1588550_5.jpg" aria-label="Скриншот 5"><img src="img/1588550_5.jpg" alt="Cairn — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 10 469 отзывов · <span class="accent">1100 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1588550/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1712830">
+      <div class="banner">
+        <img src="img/1712830_h.jpg" alt="Baldi&#x27;s Basics Classic Remastered" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1712830_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Baldi&#x27;s Basics Classic Remastered</h3>
+            <div class="sub"><span class="num">14</span>Basically Games · 21 октября 2022 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Насмешка над обучающими играми, которая пугает сильнее, чем кажется. Бегаешь по школе, собираешь семь тетрадей, прячешься и стараешься не попасться Балди. В ремастере три игры в одной, улучшенная графика и новые способы играть. Бесплатно, странно и по-своему обаятельно: смех здесь идёт в комплекте с испугом.</p>
+        <ul class="tags"><li>хоррор</li><li>пародия</li><li>ретро</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1712830_1.jpg" aria-label="Скриншот 1"><img src="img/1712830_1.jpg" alt="Baldi&#x27;s Basics Classic Remastered — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1712830_2.jpg" aria-label="Скриншот 2"><img src="img/1712830_2.jpg" alt="Baldi&#x27;s Basics Classic Remastered — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1712830_3.jpg" aria-label="Скриншот 3"><img src="img/1712830_3.jpg" alt="Baldi&#x27;s Basics Classic Remastered — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1712830_4.jpg" aria-label="Скриншот 4"><img src="img/1712830_4.jpg" alt="Baldi&#x27;s Basics Classic Remastered — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1712830_5.jpg" aria-label="Скриншот 5"><img src="img/1712830_5.jpg" alt="Baldi&#x27;s Basics Classic Remastered — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">93% из 10 190 отзывов · <span class="accent">бесплатно</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1712830/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2075070">
+      <div class="banner">
+        <img src="img/2075070_h.jpg" alt="KinitoPET" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2075070_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>KinitoPET</h3>
+            <div class="sub"><span class="num">15</span>troy_en · 9 января 2024 · казуальные игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Психологический хоррор, спрятанный в интерфейсе виртуального помощника начала двухтысячных. Кинито разговаривает, бродит по системе и адаптируется — сначала это мило, потом становится неприятно. Игра про то, что слишком много знает о тебе. Для тех, кто любит хорроры, которые ломают четвёртую стену: границы стираются намеренно.</p>
+        <ul class="tags"><li>хоррор</li><li>питомец</li><li>мета</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2075070_1.jpg" aria-label="Скриншот 1"><img src="img/2075070_1.jpg" alt="KinitoPET — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2075070_2.jpg" aria-label="Скриншот 2"><img src="img/2075070_2.jpg" alt="KinitoPET — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2075070_3.jpg" aria-label="Скриншот 3"><img src="img/2075070_3.jpg" alt="KinitoPET — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2075070_4.jpg" aria-label="Скриншот 4"><img src="img/2075070_4.jpg" alt="KinitoPET — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2075070_5.jpg" aria-label="Скриншот 5"><img src="img/2075070_5.jpg" alt="KinitoPET — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">93% из 9 333 отзывов · <span class="accent">240 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2075070/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g3265700">
+      <div class="banner">
+        <img src="img/3265700_h.jpg" alt="Vampire Crawlers: The Turbo Wildcard from Vampire Survivors" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/3265700_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Vampire Crawlers: The Turbo Wildcard from Vampire Survivors</h3>
+            <div class="sub"><span class="num">16</span>poncle, Nosebleed Interactive · 21 апреля 2026 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Пошаговый карточный рогалик во вселенной Vampire Survivors: собираешь колоду, копишь комбо и прорубаешься через подземелья с ордами. Механика другая — теперь думать надо, а не только уворачиваться. ТУРБОХОД ускоряет всё до абсурда, и это идёт игре. Забеги короткие, а врагов из оригинала тут целые толпы.</p>
+        <ul class="tags"><li>карты</li><li>рогалик</li><li>орды</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/3265700_1.jpg" aria-label="Скриншот 1"><img src="img/3265700_1.jpg" alt="Vampire Crawlers: The Turbo Wildcard from Vampire Survivors — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/3265700_2.jpg" aria-label="Скриншот 2"><img src="img/3265700_2.jpg" alt="Vampire Crawlers: The Turbo Wildcard from Vampire Survivors — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/3265700_3.jpg" aria-label="Скриншот 3"><img src="img/3265700_3.jpg" alt="Vampire Crawlers: The Turbo Wildcard from Vampire Survivors — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/3265700_4.jpg" aria-label="Скриншот 4"><img src="img/3265700_4.jpg" alt="Vampire Crawlers: The Turbo Wildcard from Vampire Survivors — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/3265700_5.jpg" aria-label="Скриншот 5"><img src="img/3265700_5.jpg" alt="Vampire Crawlers: The Turbo Wildcard from Vampire Survivors — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 8 814 отзывов · <span class="accent">385 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/3265700/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1846170">
+      <div class="banner">
+        <img src="img/1846170_h.jpg" alt="Iron Lung" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1846170_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Iron Lung</h3>
+            <div class="sub"><span class="num">17</span>David Szymanski · 9 марта 2022 · приключенческие игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Короткий хоррор про крошечную субмарину в океане крови на чужой луне: никаких погонь, лишь ты, приборы и тишина за бортом. Держит на нервах теми самыми деталями, которых не видно. Проходится за час, но вспоминается долго. Для тех, кто ценит атмосферу больше действия: догадываться приходится самому, а вздрагиваешь от каждого звука.</p>
+        <ul class="tags"><li>хоррор</li><li>субмарина</li><li>короткое</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1846170_1.jpg" aria-label="Скриншот 1"><img src="img/1846170_1.jpg" alt="Iron Lung — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1846170_2.jpg" aria-label="Скриншот 2"><img src="img/1846170_2.jpg" alt="Iron Lung — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1846170_3.jpg" aria-label="Скриншот 3"><img src="img/1846170_3.jpg" alt="Iron Lung — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1846170_4.jpg" aria-label="Скриншот 4"><img src="img/1846170_4.jpg" alt="Iron Lung — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1846170_5.jpg" aria-label="Скриншот 5"><img src="img/1846170_5.jpg" alt="Iron Lung — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">92% из 8 592 отзывов · <span class="accent">320 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1846170/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1063660">
+      <div class="banner">
+        <img src="img/1063660_h.jpg" alt="Bendy and the Dark Revival" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1063660_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Bendy and the Dark Revival</h3>
+            <div class="sub"><span class="num">18</span>Joey Drew Studios · 15 ноября 2022 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Хоррор от первого лица в самой жуткой мультипликационной студии на свете. Исследуешь её, чтобы узнать правду и выбраться, но за тобой идёт Чернильный Демон. Продолжение Bendy, где сюжета больше, а знакомые лица на месте. Для тех, кто любит стилизованные ужасы: атмосфера мультфильма, вывернутого в кошмар, держится до титров.</p>
+        <ul class="tags"><li>хоррор</li><li>мультфильм</li><li>сюжет</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1063660_1.jpg" aria-label="Скриншот 1"><img src="img/1063660_1.jpg" alt="Bendy and the Dark Revival — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1063660_2.jpg" aria-label="Скриншот 2"><img src="img/1063660_2.jpg" alt="Bendy and the Dark Revival — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1063660_3.jpg" aria-label="Скриншот 3"><img src="img/1063660_3.jpg" alt="Bendy and the Dark Revival — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1063660_4.jpg" aria-label="Скриншот 4"><img src="img/1063660_4.jpg" alt="Bendy and the Dark Revival — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1063660_5.jpg" aria-label="Скриншот 5"><img src="img/1063660_5.jpg" alt="Bendy and the Dark Revival — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">91% из 7 988 отзывов · <span class="accent">849 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1063660/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1488200">
+      <div class="banner">
+        <img src="img/1488200_h.jpg" alt="Symphony of War: The Nephilim Saga" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1488200_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Symphony of War: The Nephilim Saga</h3>
+            <div class="sub"><span class="num">19</span>Dancing Dragon Games · 10 июня 2022 · приключенческие игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Тактическая RPG, где собираешь героев и отряды и ведёшь их в пошаговые бои. Ландшафт, боевой дух и правильная расстановка важнее чистых чисел, а сражения любят масштаб. История про нефалимов и войну, которая идёт за спиной у героев. Для тех, кто любит классическую пошаговую тактику с большими армиями.</p>
+        <ul class="tags"><li>тактика</li><li>отряды</li><li>сюжет</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1488200_1.jpg" aria-label="Скриншот 1"><img src="img/1488200_1.jpg" alt="Symphony of War: The Nephilim Saga — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1488200_2.jpg" aria-label="Скриншот 2"><img src="img/1488200_2.jpg" alt="Symphony of War: The Nephilim Saga — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1488200_3.jpg" aria-label="Скриншот 3"><img src="img/1488200_3.jpg" alt="Symphony of War: The Nephilim Saga — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1488200_4.jpg" aria-label="Скриншот 4"><img src="img/1488200_4.jpg" alt="Symphony of War: The Nephilim Saga — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1488200_5.jpg" aria-label="Скриншот 5"><img src="img/1488200_5.jpg" alt="Symphony of War: The Nephilim Saga — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 7 259 отзывов · <span class="accent">710 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1488200/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g4164420">
+      <div class="banner">
+        <img src="img/4164420_h.jpg" alt="My Winter Car" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/4164420_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>My Winter Car</h3>
+            <div class="sub"><span class="num">20</span>Amistech Games · 29 декабря 2025 · инди, гонки</div>
+          </div>
+        </div>
+        <p class="desc">Продолжение My Summer Car, где к машине добавляются снег, холод и новые мучения с ремонтом. Собираешь проект из деталей, настраиваешь и пытаешься выжить в холоде. Для тех, кому летняя версия показалась слишком простой. Симулятор, который ценит терпение куда больше скорости: сборка, ремонт и настройка здесь и есть жизнь.</p>
+        <ul class="tags"><li>симулятор</li><li>зима</li><li>машина</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/4164420_1.jpg" aria-label="Скриншот 1"><img src="img/4164420_1.jpg" alt="My Winter Car — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/4164420_2.jpg" aria-label="Скриншот 2"><img src="img/4164420_2.jpg" alt="My Winter Car — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/4164420_3.jpg" aria-label="Скриншот 3"><img src="img/4164420_3.jpg" alt="My Winter Car — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/4164420_4.jpg" aria-label="Скриншот 4"><img src="img/4164420_4.jpg" alt="My Winter Car — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/4164420_5.jpg" aria-label="Скриншот 5"><img src="img/4164420_5.jpg" alt="My Winter Car — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">93% из 6 851 отзывов · <span class="accent">390 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/4164420/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g3812600">
+      <div class="banner">
+        <img src="img/3812600_h.jpg" alt="ReStory: Chill Electronics Repairs" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/3812600_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>ReStory: Chill Electronics Repairs</h3>
+            <div class="sub"><span class="num">21</span>Mandragora · 6 августа 2026 · инди, симуляторы</div>
+          </div>
+        </div>
+        <p class="desc">Мастерская в Токио двухтысячных: чинишь старые приставки, телефоны и плееры, разбираешься с поломками и развиваешь бизнес. Клиенты приходят с историями, а решения влияют на их жизнь и на судьбу мастерской. Спокойный цикл «разобрал, починил, поговорил», торопиться здесь некуда. Для тех, кто любит ностальгию и ремонт.</p>
+        <ul class="tags"><li>ремонт</li><li>уютное</li><li>истории</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/3812600_1.jpg" aria-label="Скриншот 1"><img src="img/3812600_1.jpg" alt="ReStory: Chill Electronics Repairs — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/3812600_2.jpg" aria-label="Скриншот 2"><img src="img/3812600_2.jpg" alt="ReStory: Chill Electronics Repairs — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/3812600_3.jpg" aria-label="Скриншот 3"><img src="img/3812600_3.jpg" alt="ReStory: Chill Electronics Repairs — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/3812600_4.jpg" aria-label="Скриншот 4"><img src="img/3812600_4.jpg" alt="ReStory: Chill Electronics Repairs — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/3812600_5.jpg" aria-label="Скриншот 5"><img src="img/3812600_5.jpg" alt="ReStory: Chill Electronics Repairs — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 6 590 отзывов · <span class="accent">499 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/3812600/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1578650">
+      <div class="banner">
+        <img src="img/1578650_h.jpg" alt="Citizen Sleeper" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1578650_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Citizen Sleeper</h3>
+            <div class="sub"><span class="num">22</span>Jump Over The Age · 5 мая 2022 · приключенческие игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Рабочий, сбежавший на нелегальную космическую станцию: выживаешь, берёшься за работу, разбираешься с долгами и решаешь, кому помочь. Кубики решают, что получится, а текст и выбор важнее экшена. История про то, как строят будущее на обломках, где судьба складывается из мелочей. Для тех, кто любит TTRPG-механику и разговоры.</p>
+        <ul class="tags"><li>станция</li><li>кубики</li><li>выбор</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1578650_1.jpg" aria-label="Скриншот 1"><img src="img/1578650_1.jpg" alt="Citizen Sleeper — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1578650_2.jpg" aria-label="Скриншот 2"><img src="img/1578650_2.jpg" alt="Citizen Sleeper — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1578650_3.jpg" aria-label="Скриншот 3"><img src="img/1578650_3.jpg" alt="Citizen Sleeper — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1578650_4.jpg" aria-label="Скриншот 4"><img src="img/1578650_4.jpg" alt="Citizen Sleeper — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1578650_5.jpg" aria-label="Скриншот 5"><img src="img/1578650_5.jpg" alt="Citizen Sleeper — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">93% из 6 562 отзывов · <span class="accent">267 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1578650/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g3809440">
+      <div class="banner">
+        <img src="img/3809440_h.jpg" alt="Cheese Rolling" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/3809440_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Cheese Rolling</h3>
+            <div class="sub"><span class="num">23</span>The Interviewed · 19 августа 2025 · экшены, казуальные игры</div>
+          </div>
+        </div>
+        <p class="desc">Головка сыра катится с крутого холма, а ты за ней, и падать смешнее, чем побеждать. Бесплатная и короткая забава по мотивам английской традиции, с тряпичной физикой и друзьями. Забава ровно такая, какой выглядит, и на вечер этого хватает. Смысл не в финише, а в том, как все дружно катятся вниз, кувыркаясь и хохоча.</p>
+        <ul class="tags"><li>бесплатно</li><li>гонка</li><li>смешное</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/3809440_1.jpg" aria-label="Скриншот 1"><img src="img/3809440_1.jpg" alt="Cheese Rolling — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/3809440_2.jpg" aria-label="Скриншот 2"><img src="img/3809440_2.jpg" alt="Cheese Rolling — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/3809440_3.jpg" aria-label="Скриншот 3"><img src="img/3809440_3.jpg" alt="Cheese Rolling — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/3809440_4.jpg" aria-label="Скриншот 4"><img src="img/3809440_4.jpg" alt="Cheese Rolling — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/3809440_5.jpg" aria-label="Скриншот 5"><img src="img/3809440_5.jpg" alt="Cheese Rolling — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 6 511 отзывов · <span class="accent">бесплатно</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/3809440/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1179080">
+      <div class="banner">
+        <img src="img/1179080_h.jpg" alt="FAITH: The Unholy Trinity" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1179080_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>FAITH: The Unholy Trinity</h3>
+            <div class="sub"><span class="num">24</span>Airdorf Games · 21 октября 2022 · приключенческие игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Хоррор в старом ретро-ключе про экзорциста, сделанный двумя цветами и пикселями. Ватикан не одобряет того, что ты собираешься делать, но идти всё равно надо. Страшно от простых вещей: тишины, шагов и того, что показывают не сразу. Для тех, кто любит старую школу и уважает наследие жанра: управление простое, но руки всё равно потеют.</p>
+        <ul class="tags"><li>хоррор</li><li>ретро</li><li>пиксели</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1179080_1.jpg" aria-label="Скриншот 1"><img src="img/1179080_1.jpg" alt="FAITH: The Unholy Trinity — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1179080_2.jpg" aria-label="Скриншот 2"><img src="img/1179080_2.jpg" alt="FAITH: The Unholy Trinity — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1179080_3.jpg" aria-label="Скриншот 3"><img src="img/1179080_3.jpg" alt="FAITH: The Unholy Trinity — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1179080_4.jpg" aria-label="Скриншот 4"><img src="img/1179080_4.jpg" alt="FAITH: The Unholy Trinity — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1179080_5.jpg" aria-label="Скриншот 5"><img src="img/1179080_5.jpg" alt="FAITH: The Unholy Trinity — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 6 098 отзывов · <span class="accent">399 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1179080/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1150760">
+      <div class="banner">
+        <img src="img/1150760_h.jpg" alt="Gloomwood" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1150760_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Gloomwood</h3>
+            <div class="sub"><span class="num">25</span>Dillon Rogers, David Szymanski, Nate Berens, Thomas Porta · 5 сентября 2022 · экшены, инди</div>
+          </div>
+        </div>
+        <p class="desc">Стелс-хоррор от первого лица в викторианском городе, где тени, ножи и старые правила. В духе классических хорроров конца девяностых, где почти любую ситуацию можно обернуть в свою пользу. Двигаться надо медленно, думать — быстро, и иногда лучше обойти по крыше, чем принимать бой. Для тех, кто любит тихую атмосферу.</p>
+        <ul class="tags"><li>стелс</li><li>хоррор</li><li>викторианский</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1150760_1.jpg" aria-label="Скриншот 1"><img src="img/1150760_1.jpg" alt="Gloomwood — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1150760_2.jpg" aria-label="Скриншот 2"><img src="img/1150760_2.jpg" alt="Gloomwood — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1150760_3.jpg" aria-label="Скриншот 3"><img src="img/1150760_3.jpg" alt="Gloomwood — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1150760_4.jpg" aria-label="Скриншот 4"><img src="img/1150760_4.jpg" alt="Gloomwood — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1150760_5.jpg" aria-label="Скриншот 5"><img src="img/1150760_5.jpg" alt="Gloomwood — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 5 846 отзывов · <span class="accent">620 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1150760/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1147550">
+      <div class="banner">
+        <img src="img/1147550_h.jpg" alt="Not For Broadcast" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1147550_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Not For Broadcast</h3>
+            <div class="sub"><span class="num">26</span>NotGames · 25 января 2022 · приключенческие игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Ты не диктор, а человек, который управляет вещанием: переключаешь камеры, глушишь звук и решаешь, что уйдёт в эфир. Страна катится в антиутопию, а каждая ошибка видна всем. Сатира на телеэфир, где мораль приходится выбирать на бегу. Потом видишь плоды решений в выпуске, и это одновременно неловко и смешно.</p>
+        <ul class="tags"><li>новости</li><li>выбор</li><li>сатира</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1147550_1.jpg" aria-label="Скриншот 1"><img src="img/1147550_1.jpg" alt="Not For Broadcast — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1147550_2.jpg" aria-label="Скриншот 2"><img src="img/1147550_2.jpg" alt="Not For Broadcast — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1147550_3.jpg" aria-label="Скриншот 3"><img src="img/1147550_3.jpg" alt="Not For Broadcast — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1147550_4.jpg" aria-label="Скриншот 4"><img src="img/1147550_4.jpg" alt="Not For Broadcast — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1147550_5.jpg" aria-label="Скриншот 5"><img src="img/1147550_5.jpg" alt="Not For Broadcast — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 5 338 отзывов · <span class="accent">880 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1147550/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g598980">
+      <div class="banner">
+        <img src="img/598980_h.jpg" alt="The Coin Game" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/598980_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>The Coin Game</h3>
+            <div class="sub"><span class="num">27</span>devotid · 19 марта 2026 · приключенческие игры, казуальные игры</div>
+          </div>
+        </div>
+        <p class="desc">Зал игровых автоматов и ярмарка в одном открытом мире: играешь на автоматах, собираешь призы и обустраиваешь место. Реалистичная физика, полсотни разных автоматов и ломбард, где можно раздобыть денег. Можно коллекционировать, а можно просто тратить время за аркадой. Для тех, кто скучает по залам с автоматами.</p>
+        <ul class="tags"><li>автоматы</li><li>ярмарка</li><li>симулятор</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/598980_1.jpg" aria-label="Скриншот 1"><img src="img/598980_1.jpg" alt="The Coin Game — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/598980_2.jpg" aria-label="Скриншот 2"><img src="img/598980_2.jpg" alt="The Coin Game — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/598980_3.jpg" aria-label="Скриншот 3"><img src="img/598980_3.jpg" alt="The Coin Game — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/598980_4.jpg" aria-label="Скриншот 4"><img src="img/598980_4.jpg" alt="The Coin Game — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/598980_5.jpg" aria-label="Скриншот 5"><img src="img/598980_5.jpg" alt="The Coin Game — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">92% из 4 945 отзывов · <span class="accent">710 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/598980/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g1295920">
+      <div class="banner">
+        <img src="img/1295920_h.jpg" alt="The Mortuary Assistant" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/1295920_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>The Mortuary Assistant</h3>
+            <div class="sub"><span class="num">28</span>DarkStone Digital · 2 августа 2022 · приключенческие игры, инди</div>
+          </div>
+        </div>
+        <p class="desc">Хоррор, построенный на процедурах: бальзамируешь тела, следуешь инструкциям и постепенно понимаешь, что с этой ночью что-то не так. Погонь почти нет, а страшно от деталей и тишины. Ритуалы надо проводить правильно, если хочешь сохранить душу. Для тех, кто любит медленный ужас без криков: ночь длинная, а от шумов вздрагиваешь постоянно.</p>
+        <ul class="tags"><li>хоррор</li><li>ритуал</li><li>атмосфера</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/1295920_1.jpg" aria-label="Скриншот 1"><img src="img/1295920_1.jpg" alt="The Mortuary Assistant — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/1295920_2.jpg" aria-label="Скриншот 2"><img src="img/1295920_2.jpg" alt="The Mortuary Assistant — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/1295920_3.jpg" aria-label="Скриншот 3"><img src="img/1295920_3.jpg" alt="The Mortuary Assistant — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/1295920_4.jpg" aria-label="Скриншот 4"><img src="img/1295920_4.jpg" alt="The Mortuary Assistant — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/1295920_5.jpg" aria-label="Скриншот 5"><img src="img/1295920_5.jpg" alt="The Mortuary Assistant — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">92% из 4 874 отзывов · <span class="accent">465 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/1295920/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2637990">
+      <div class="banner">
+        <img src="img/2637990_h.jpg" alt="Duck Detective: The Secret Salami" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2637990_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>Duck Detective: The Secret Salami</h3>
+            <div class="sub"><span class="num">29</span>Happy Broccoli Games · 23 мая 2024 · приключенческие игры, казуальные игры</div>
+          </div>
+        </div>
+        <p class="desc">Утка-детектив с неудачами в личной жизни берётся за дело о салями. Осматриваешь улики, заполняешь пропуски в выводах и раскрываешь дело без тупиков и платных подсказок. Дело короткое, и его приятно разбирать по кусочкам за один спокойный вечер. Для тех, кто любит детективы, где главное — сообразить.</p>
+        <ul class="tags"><li>детектив</li><li>юмор</li><li>короткое</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2637990_1.jpg" aria-label="Скриншот 1"><img src="img/2637990_1.jpg" alt="Duck Detective: The Secret Salami — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2637990_2.jpg" aria-label="Скриншот 2"><img src="img/2637990_2.jpg" alt="Duck Detective: The Secret Salami — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2637990_3.jpg" aria-label="Скриншот 3"><img src="img/2637990_3.jpg" alt="Duck Detective: The Secret Salami — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2637990_4.jpg" aria-label="Скриншот 4"><img src="img/2637990_4.jpg" alt="Duck Detective: The Secret Salami — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2637990_5.jpg" aria-label="Скриншот 5"><img src="img/2637990_5.jpg" alt="Duck Detective: The Secret Salami — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 4 868 отзывов · <span class="accent">385 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2637990/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="g2273430">
+      <div class="banner">
+        <img src="img/2273430_h.jpg" alt="BlazBlue Entropy Effect" loading="lazy">
+        <div class="banner-shade"></div>
+        <span class="pill split">4 из 5</span>
+      </div>
+      <div class="body">
+        <div class="head">
+          <img class="micro" src="img/2273430_h.jpg" alt="" loading="lazy">
+          <div class="head-txt">
+            <h3>BlazBlue Entropy Effect</h3>
+            <div class="sub"><span class="num">30</span>91Act · 14 февраля 2024 · экшены, приключенческие игры</div>
+          </div>
+        </div>
+        <p class="desc">Роглайт-экшен по вселенной BlazBlue: персонажи, комбо и забеги, где боевая система от файтинга работает без PvP. Открываешь приёмы и улучшения, меняешь стиль игры и пробуешь новые связки. Один забег длится недолго, а новых связок хватает, чтобы захотеть ещё. Для тех, кому нравятся комбо из файтингов, но не нравится драться с живыми.</p>
+        <ul class="tags"><li>роглайт</li><li>экшен</li><li>комбо</li></ul>
+        <div class="shots" data-carousel>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/2273430_1.jpg" aria-label="Скриншот 1"><img src="img/2273430_1.jpg" alt="BlazBlue Entropy Effect — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/2273430_2.jpg" aria-label="Скриншот 2"><img src="img/2273430_2.jpg" alt="BlazBlue Entropy Effect — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/2273430_3.jpg" aria-label="Скриншот 3"><img src="img/2273430_3.jpg" alt="BlazBlue Entropy Effect — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/2273430_4.jpg" aria-label="Скриншот 4"><img src="img/2273430_4.jpg" alt="BlazBlue Entropy Effect — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/2273430_5.jpg" aria-label="Скриншот 5"><img src="img/2273430_5.jpg" alt="BlazBlue Entropy Effect — скриншот 5" loading="lazy"></button></div>
+          <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
+          <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
+          <span class="shots-count">1 / 5</span>
+          <div class="shots-dots"></div>
+        </div>
+        <div class="foot">
+          <a class="totoc" href="#table">↑ К содержанию</a>
+          <span class="facts">94% из 4 808 отзывов · <span class="accent">426 ₽</span></span>
+          <a class="steam" href="https://store.steampowered.com/app/2273430/" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <div>
+        <h2>Шкала и полные списки</h2>
+        <p class="sec-note">Что именно означает «4 из 5» в Steam и где лежат все игры без отбора.</p>
+      </div>
+      <span class="sec-count">справка</span>
+    </div>
+    <div class="note note-warn" id="scale">
+      <h3>Как Steam оценивает игры</h3>
+      <p>Шкалы «из 5» в Steam нет. Есть доля положительных отзывов и порог по их количеству — вместе они дают
+      один из девяти ярлыков. Вот как это переводится в привычные пятёрки:</p>
+      <table class="scale">
+        <thead><tr><th>Аналог</th><th>Ярлык Steam</th><th>Доля</th><th>Отзывов</th></tr></thead>
+        <tbody>
+          <tr><td>5 из 5</td><td>Overwhelmingly Positive</td><td>95–100%</td><td>от 500</td></tr>
+          <tr><td>4 из 5</td><td>Very Positive</td><td>80–94%</td><td>от 50</td></tr>
+          <tr><td>3 из 5</td><td>Mostly Positive</td><td>70–79%</td><td>от 50</td></tr>
+          <tr><td>2 из 5</td><td>Mixed</td><td>40–69%</td><td>—</td></tr>
+          <tr><td>1 из 5</td><td>Mostly Negative и ниже</td><td>ниже 40%</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p>Считаются только отзывы покупателей, а не ключей и обзоров прессы. В Steam также есть ярлыки
+      <b>Positive</b> (80%+ при 10–49 отзывах) и <b>Very Negative</b> / <b>Overwhelmingly Negative</b> —
+      это те же проценты, но с другими порогами по количеству.</p>
+      <p>В подборке — игры с тегом <b>Indie</b>, вышедшие в 2022–2026 годах. По нашей выборке игр с ярлыком
+      Overwhelmingly Positive — <b>521</b>, с Very Positive — <b>2 305</b>; здесь по 30 самых
+      обсуждаемых из каждой группы. Полные списки — файлы в этой папке:
+      <a href="full-list.csv">full-list.csv</a> и <a href="full-list.md">full-list.md</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Подборка собрана 24 ноября 2026 · отзывы и цены — из магазина Steam</span>
+    <span>Все игры вышли в 2022–2026 годах и имеют тег Indie</span>
+  </footer>
+</main>
+
+<button class="totop" type="button" aria-label="Наверх" title="Наверх">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var V = "2026-11-27.3";
+  try {
+    fetch("../version.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if (!d || !d.v || d.v === V) return;
+      var k = "vupd:" + d.v;
+      try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) {}
+      location.replace(location.pathname + "?v=" + encodeURIComponent(d.v) + location.hash);
+    }).catch(function(){});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
