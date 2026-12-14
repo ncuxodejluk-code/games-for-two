@@ -84,12 +84,6 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .accent{color:#a8e4ff}
 .steam{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:#dcdce8;transition:all .2s}
 .steam:hover{border-color:rgba(255,46,116,.5);color:#fff;background:rgba(255,46,116,.1)}
-.copylink{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;color:#dcdce8;background:none;
-  border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap;transition:all .2s}
-.copylink svg{width:14px;height:14px;flex:0 0 auto;opacity:.85}
-.copylink:hover{border-color:rgba(56,189,248,.5);color:#fff;background:rgba(56,189,248,.1)}
-.copylink.done{border-color:rgba(52,211,153,.55);color:#4ade80;background:rgba(52,211,153,.08)}
-.copylink.done svg{opacity:1}
 @media(max-width:600px){.foot{flex-wrap:wrap}}
 .note{border:1px solid var(--line);border-radius:20px;padding:22px 24px;background:rgba(255,255,255,.025);margin-top:26px}
 .note h3{margin:0 0 10px;font-size:17px;letter-spacing:-.01em}
@@ -216,6 +210,7 @@ footer a{color:#a8e4ff;text-decoration:none}
 @media(max-width:480px){.switch a{padding:6px 7px;font-size:11.5px}.nav .wrap{gap:8px}}
 
 </style>
+<link rel="stylesheet" href="../assets/site.css">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="0">
@@ -276,13 +271,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     <div class="cards">
     <article class="card" id="g-grimtrials">
       <div class="banner">
-        <img src="img/grimtrials_h.jpg" alt="Grim Trials" loading="lazy">
+        <img decoding="async" src="img/thumbs/grimtrials_h.webp" alt="Grim Trials" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2026</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/grimtrials_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/grimtrials_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Grim Trials</h3>
             <div class="sub"><span class="num">01</span>Glory Jam · 19 августа 2026 · экшены, приключенческие игры</div>
@@ -291,7 +286,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Жнец-стажёр проходит испытания в академии смерти: комнаты с врагами, оружие и благословения между ними, а ещё другие жнецы и наставники, с которыми можно сблизиться. Драка быстрая и злая, с огнестрелом и хэви-металом в основе, а тайна собственной жизни и любви раскрывается между попытками. Игра совсем свежая, отзывов пока мало — вариант для тех, кому мало Hades II и хочется ещё.</p>
         <ul class="tags"><li>боевой рогалик</li><li>хэви-метал</li><li>новинка</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/grimtrials_1.jpg" aria-label="Скриншот 1"><img src="img/grimtrials_1.jpg" alt="Grim Trials — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/grimtrials_2.jpg" aria-label="Скриншот 2"><img src="img/grimtrials_2.jpg" alt="Grim Trials — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/grimtrials_3.jpg" aria-label="Скриншот 3"><img src="img/grimtrials_3.jpg" alt="Grim Trials — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/grimtrials_4.jpg" aria-label="Скриншот 4"><img src="img/grimtrials_4.jpg" alt="Grim Trials — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/grimtrials_5.jpg" aria-label="Скриншот 5"><img src="img/grimtrials_5.jpg" alt="Grim Trials — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/grimtrials_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/grimtrials_1.webp" alt="Grim Trials — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/grimtrials_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/grimtrials_2.webp" alt="Grim Trials — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/grimtrials_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/grimtrials_3.webp" alt="Grim Trials — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/grimtrials_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/grimtrials_4.webp" alt="Grim Trials — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/grimtrials_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/grimtrials_5.webp" alt="Grim Trials — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -306,13 +301,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-cinderia">
       <div class="banner">
-        <img src="img/cinderia_h.jpg" alt="Cinderia" loading="lazy">
+        <img decoding="async" src="img/thumbs/cinderia_h.webp" alt="Cinderia" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2026</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/cinderia_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/cinderia_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Cinderia</h3>
             <div class="sub"><span class="num">02</span>MyACG Studio · 30 марта 2026 · экшены, приключенческие игры</div>
@@ -321,7 +316,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Если искать замену Hades по ритму боя, то в этом году ближе не нашлось: быстрые комбо, уклонения и комнаты с выбором усилений. Поверх — «угли маны»: сила растёт вместе с порчей, и каждую комнату приходится решать, сколько взять. Рисованная картинка обманчиво милая, а игра злая и требует точности. Подойдёт тем, кто в Hades любил именно драку и готов терпеть наказание за ошибку.</p>
         <ul class="tags"><li>быстрый бой</li><li>порча</li><li>2026</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/cinderia_1.jpg" aria-label="Скриншот 1"><img src="img/cinderia_1.jpg" alt="Cinderia — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/cinderia_2.jpg" aria-label="Скриншот 2"><img src="img/cinderia_2.jpg" alt="Cinderia — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/cinderia_3.jpg" aria-label="Скриншот 3"><img src="img/cinderia_3.jpg" alt="Cinderia — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/cinderia_4.jpg" aria-label="Скриншот 4"><img src="img/cinderia_4.jpg" alt="Cinderia — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/cinderia_5.jpg" aria-label="Скриншот 5"><img src="img/cinderia_5.jpg" alt="Cinderia — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/cinderia_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/cinderia_1.webp" alt="Cinderia — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/cinderia_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/cinderia_2.webp" alt="Cinderia — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/cinderia_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/cinderia_3.webp" alt="Cinderia — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/cinderia_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/cinderia_4.webp" alt="Cinderia — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/cinderia_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/cinderia_5.webp" alt="Cinderia — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -336,13 +331,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-annihilated">
       <div class="banner">
-        <img src="img/annihilated_h.jpg" alt="Annihilated" loading="lazy">
+        <img decoding="async" src="img/thumbs/annihilated_h.webp" alt="Annihilated" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2026</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/annihilated_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/annihilated_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Annihilated</h3>
             <div class="sub"><span class="num">03</span>Death Kumiai · 9 ноября 2026 · инди, ролевые игры</div>
@@ -351,7 +346,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Партия героя уничтожена: ты выносишь одного из них из проклятого подземелья и по дороге узнаёшь, что именно его сломал. Между забегами — разговоры, отношения и четыре маршрута, у каждого своя расплата. Сюжет здесь важнее прокачки, а история идёт после каждой смерти, как в Hades. Для тех, кто ждал от Hades новых диалогов больше, чем боссов.</p>
         <ul class="tags"><li>сюжет</li><li>RPG</li><li>мрачное</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/annihilated_1.jpg" aria-label="Скриншот 1"><img src="img/annihilated_1.jpg" alt="Annihilated — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/annihilated_2.jpg" aria-label="Скриншот 2"><img src="img/annihilated_2.jpg" alt="Annihilated — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/annihilated_3.jpg" aria-label="Скриншот 3"><img src="img/annihilated_3.jpg" alt="Annihilated — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/annihilated_4.jpg" aria-label="Скриншот 4"><img src="img/annihilated_4.jpg" alt="Annihilated — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/annihilated_5.jpg" aria-label="Скриншот 5"><img src="img/annihilated_5.jpg" alt="Annihilated — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/annihilated_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/annihilated_1.webp" alt="Annihilated — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/annihilated_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/annihilated_2.webp" alt="Annihilated — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/annihilated_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/annihilated_3.webp" alt="Annihilated — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/annihilated_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/annihilated_4.webp" alt="Annihilated — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/annihilated_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/annihilated_5.webp" alt="Annihilated — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -366,13 +361,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-asteris">
       <div class="banner">
-        <img src="img/asteris_h.jpg" alt="ASTERIS" loading="lazy">
+        <img decoding="async" src="img/thumbs/asteris_h.webp" alt="ASTERIS" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2026</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/asteris_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/asteris_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>ASTERIS</h3>
             <div class="sub"><span class="num">04</span>ARCENCIEL · 5 ноября 2026 · экшены, инди</div>
@@ -381,7 +376,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Слэшер для команды до четырёх, с боссами в духе MMO-рейдов: 33 активных навыка, у каждого 24 модификации, облик бога и ультимейт. Внутри забега всё держится на синергиях отряда, а снаряжение и развитие переходят из попытки в попытку. Отзывов пока немного, но из свежих кооперативов этот ближе всего к темпу Hades. Берите, если есть с кем играть.</p>
         <ul class="tags"><li>кооп до 4</li><li>слэшер</li><li>боссы</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/asteris_1.jpg" aria-label="Скриншот 1"><img src="img/asteris_1.jpg" alt="ASTERIS — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/asteris_2.jpg" aria-label="Скриншот 2"><img src="img/asteris_2.jpg" alt="ASTERIS — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/asteris_3.jpg" aria-label="Скриншот 3"><img src="img/asteris_3.jpg" alt="ASTERIS — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/asteris_4.jpg" aria-label="Скриншот 4"><img src="img/asteris_4.jpg" alt="ASTERIS — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/asteris_5.jpg" aria-label="Скриншот 5"><img src="img/asteris_5.jpg" alt="ASTERIS — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/asteris_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/asteris_1.webp" alt="ASTERIS — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/asteris_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/asteris_2.webp" alt="ASTERIS — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/asteris_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/asteris_3.webp" alt="ASTERIS — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/asteris_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/asteris_4.webp" alt="ASTERIS — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/asteris_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/asteris_5.webp" alt="ASTERIS — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -396,13 +391,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-neonabyss2">
       <div class="banner">
-        <img src="img/neonabyss2_h.jpg" alt="Neon Abyss 2" loading="lazy">
+        <img decoding="async" src="img/thumbs/neonabyss2_h.webp" alt="Neon Abyss 2" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2026</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/neonabyss2_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/neonabyss2_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Neon Abyss 2</h3>
             <div class="sub"><span class="num">05</span>Veewo Games · 7 октября 2026 · экшены, приключенческие игры</div>
@@ -411,7 +406,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Вид сбоку, питомцы, бесконечные синергии предметов и онлайн-кооп на четверых — экшен-роглайт, выросший из хитовой первой части. Уровни здесь ветвятся, а не делятся на комнаты, так что это скорее Dead Cells, чем Hades, зато темп, метапрогресс и «ещё один забег» работают так же. Хороший вариант, если нравится собирать билд из случайных предметов и играть с друзьями.</p>
         <ul class="tags"><li>вид сбоку</li><li>питомцы</li><li>кооп</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/neonabyss2_1.jpg" aria-label="Скриншот 1"><img src="img/neonabyss2_1.jpg" alt="Neon Abyss 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/neonabyss2_2.jpg" aria-label="Скриншот 2"><img src="img/neonabyss2_2.jpg" alt="Neon Abyss 2 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/neonabyss2_3.jpg" aria-label="Скриншот 3"><img src="img/neonabyss2_3.jpg" alt="Neon Abyss 2 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/neonabyss2_4.jpg" aria-label="Скриншот 4"><img src="img/neonabyss2_4.jpg" alt="Neon Abyss 2 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/neonabyss2_5.jpg" aria-label="Скриншот 5"><img src="img/neonabyss2_5.jpg" alt="Neon Abyss 2 — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/neonabyss2_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/neonabyss2_1.webp" alt="Neon Abyss 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/neonabyss2_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/neonabyss2_2.webp" alt="Neon Abyss 2 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/neonabyss2_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/neonabyss2_3.webp" alt="Neon Abyss 2 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/neonabyss2_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/neonabyss2_4.webp" alt="Neon Abyss 2 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/neonabyss2_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/neonabyss2_5.webp" alt="Neon Abyss 2 — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -426,13 +421,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-sakura">
       <div class="banner">
-        <img src="img/sakura_h.jpg" alt="Eternal Palace Sakura" loading="lazy">
+        <img decoding="async" src="img/thumbs/sakura_h.webp" alt="Eternal Palace Sakura" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2026</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/sakura_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/sakura_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Eternal Palace Sakura</h3>
             <div class="sub"><span class="num">06</span>Denneko Yuugi · 4 ноября 2026 · экшены</div>
@@ -441,7 +436,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Дворец-лабиринт с беспокойными ёкаями и аниме-стилистика: бой строится на клинках и уклонениях. Долгой прокачки здесь нет, так что сюда идут за дракой и атмосферой, а не за метапрогрессом. Этажи дворца постоянно меняются, так что заучивать расклад не получится. Тем, кому в Hades нравилась картинка и настроение, а не сложность, будет в самый раз.</p>
         <ul class="tags"><li>аниме</li><li>3D</li><li>ёкаи</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/sakura_1.jpg" aria-label="Скриншот 1"><img src="img/sakura_1.jpg" alt="Eternal Palace Sakura — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/sakura_2.jpg" aria-label="Скриншот 2"><img src="img/sakura_2.jpg" alt="Eternal Palace Sakura — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/sakura_3.jpg" aria-label="Скриншот 3"><img src="img/sakura_3.jpg" alt="Eternal Palace Sakura — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/sakura_4.jpg" aria-label="Скриншот 4"><img src="img/sakura_4.jpg" alt="Eternal Palace Sakura — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/sakura_5.jpg" aria-label="Скриншот 5"><img src="img/sakura_5.jpg" alt="Eternal Palace Sakura — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/sakura_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/sakura_1.webp" alt="Eternal Palace Sakura — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/sakura_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/sakura_2.webp" alt="Eternal Palace Sakura — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/sakura_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/sakura_3.webp" alt="Eternal Palace Sakura — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/sakura_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/sakura_4.webp" alt="Eternal Palace Sakura — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/sakura_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/sakura_5.webp" alt="Eternal Palace Sakura — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -456,13 +451,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-trakonius">
       <div class="banner">
-        <img src="img/trakonius_h.jpg" alt="Trakonius" loading="lazy">
+        <img decoding="async" src="img/thumbs/trakonius_h.webp" alt="Trakonius" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2026</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/trakonius_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/trakonius_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Trakonius</h3>
             <div class="sub"><span class="num">07</span>Edvar Studio · 13 ноября 2026 · экшены, инди</div>
@@ -471,7 +466,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Песчаная арена, гладиатор против Марса и четыре площадки с мифическими тварями и боссами; между схватками выбираешь усиления. Рогалик короткий и злой, на Hades не замахивается, зато ритм «дай ещё один бой» выдерживает. За 288 рублей это способ провести вечер в драке для тех, кто хочет просто подраться и не ждёт от рогалика большего.</p>
         <ul class="tags"><li>арена</li><li>гладиатор</li><li>дёшево</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/trakonius_1.jpg" aria-label="Скриншот 1"><img src="img/trakonius_1.jpg" alt="Trakonius — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/trakonius_2.jpg" aria-label="Скриншот 2"><img src="img/trakonius_2.jpg" alt="Trakonius — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/trakonius_3.jpg" aria-label="Скриншот 3"><img src="img/trakonius_3.jpg" alt="Trakonius — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/trakonius_4.jpg" aria-label="Скриншот 4"><img src="img/trakonius_4.jpg" alt="Trakonius — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/trakonius_5.jpg" aria-label="Скриншот 5"><img src="img/trakonius_5.jpg" alt="Trakonius — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/trakonius_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/trakonius_1.webp" alt="Trakonius — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/trakonius_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/trakonius_2.webp" alt="Trakonius — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/trakonius_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/trakonius_3.webp" alt="Trakonius — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/trakonius_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/trakonius_4.webp" alt="Trakonius — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/trakonius_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/trakonius_5.webp" alt="Trakonius — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -486,13 +481,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-astralhunter">
       <div class="banner">
-        <img src="img/astralhunter_h.jpg" alt="Astral Hunter: Homebound" loading="lazy">
+        <img decoding="async" src="img/thumbs/astralhunter_h.webp" alt="Astral Hunter: Homebound" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2026</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/astralhunter_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/astralhunter_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Astral Hunter: Homebound</h3>
             <div class="sub"><span class="num">08</span>Mosscat · 13 ноября 2026 · экшены</div>
@@ -501,7 +496,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Ловишь инопланетных тварей, приручаешь их ради ресурсов или помощи в бою и собираешь оружие с модулями — экшен сверху, где билд важнее всего. Забеги короткие, кооп есть, а почти вся глубина в комбинациях питомцев и модулей. Даже при скромном объёме здесь ясная идея и приятный темп: подойдёт тем, кому важнее сборка, чем сюжет.</p>
         <ul class="tags"><li>питомцы</li><li>вид сверху</li><li>кооп</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/astralhunter_1.jpg" aria-label="Скриншот 1"><img src="img/astralhunter_1.jpg" alt="Astral Hunter: Homebound — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/astralhunter_2.jpg" aria-label="Скриншот 2"><img src="img/astralhunter_2.jpg" alt="Astral Hunter: Homebound — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/astralhunter_3.jpg" aria-label="Скриншот 3"><img src="img/astralhunter_3.jpg" alt="Astral Hunter: Homebound — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/astralhunter_4.jpg" aria-label="Скриншот 4"><img src="img/astralhunter_4.jpg" alt="Astral Hunter: Homebound — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/astralhunter_5.jpg" aria-label="Скриншот 5"><img src="img/astralhunter_5.jpg" alt="Astral Hunter: Homebound — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/astralhunter_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/astralhunter_1.webp" alt="Astral Hunter: Homebound — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/astralhunter_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/astralhunter_2.webp" alt="Astral Hunter: Homebound — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/astralhunter_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/astralhunter_3.webp" alt="Astral Hunter: Homebound — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/astralhunter_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/astralhunter_4.webp" alt="Astral Hunter: Homebound — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/astralhunter_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/astralhunter_5.webp" alt="Astral Hunter: Homebound — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -516,13 +511,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-immortals33">
       <div class="banner">
-        <img src="img/immortals33_h.jpg" alt="33 Immortals" loading="lazy">
+        <img decoding="async" src="img/thumbs/immortals33_h.webp" alt="33 Immortals" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2026</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/immortals33_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/immortals33_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>33 Immortals</h3>
             <div class="sub"><span class="num">09</span>Thunder Lotus · 10 июня 2026 · экшены, инди</div>
@@ -531,7 +526,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Тридцать три бессмертных штурмуют ад по мотивам «Божественной комедии» — кооп-роглайт от авторов Spiritfarer, где один забег делят десятки игроков. Бой почти как в Hades — резкие удары, уклонения, комбо, — но масштаб рейдовый: общие цели, подъём павших и хаос на экране. Такого размера в жанре больше нет, правда, отзывы неровные. Идти сюда стоит за ощущением, что в Hades играет целая армия.</p>
         <ul class="tags"><li>33 игрока</li><li>рейд</li><li>кооп</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/immortals33_1.jpg" aria-label="Скриншот 1"><img src="img/immortals33_1.jpg" alt="33 Immortals — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/immortals33_2.jpg" aria-label="Скриншот 2"><img src="img/immortals33_2.jpg" alt="33 Immortals — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/immortals33_3.jpg" aria-label="Скриншот 3"><img src="img/immortals33_3.jpg" alt="33 Immortals — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/immortals33_4.jpg" aria-label="Скриншот 4"><img src="img/immortals33_4.jpg" alt="33 Immortals — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/immortals33_5.jpg" aria-label="Скриншот 5"><img src="img/immortals33_5.jpg" alt="33 Immortals — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/immortals33_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/immortals33_1.webp" alt="33 Immortals — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/immortals33_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/immortals33_2.webp" alt="33 Immortals — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/immortals33_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/immortals33_3.webp" alt="33 Immortals — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/immortals33_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/immortals33_4.webp" alt="33 Immortals — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/immortals33_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/immortals33_5.webp" alt="33 Immortals — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -559,13 +554,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     <div class="cards">
     <article class="card" id="g-hades2">
       <div class="banner">
-        <img src="img/hades2_h.jpg" alt="Hades II" loading="lazy">
+        <img decoding="async" src="img/thumbs/hades2_h.webp" alt="Hades II" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2025</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/hades2_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/hades2_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Hades II</h3>
             <div class="sub"><span class="num">01</span>Supergiant Games · 25 сентября 2025 · экшены, инди</div>
@@ -574,7 +569,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Мелиноя, дочь Аида, пробивается через подземный мир и Олимп, собирает благословения богов и воюет с Титанами — продолжение эталона, с которого удобно начинать жанр. Оружия, богов и разговоров между забегами стало больше, а из раннего доступа игра вышла 25 сентября 2025-го. Если жанр для вас новый, знакомство лучше начинать здесь: объяснить, что такое Hades, проще всего этой игрой.</p>
         <ul class="tags"><li>эталон</li><li>сюжет</li><li>боги</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/hades2_1.jpg" aria-label="Скриншот 1"><img src="img/hades2_1.jpg" alt="Hades II — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/hades2_2.jpg" aria-label="Скриншот 2"><img src="img/hades2_2.jpg" alt="Hades II — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/hades2_3.jpg" aria-label="Скриншот 3"><img src="img/hades2_3.jpg" alt="Hades II — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/hades2_4.jpg" aria-label="Скриншот 4"><img src="img/hades2_4.jpg" alt="Hades II — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/hades2_5.jpg" aria-label="Скриншот 5"><img src="img/hades2_5.jpg" alt="Hades II — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/hades2_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/hades2_1.webp" alt="Hades II — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/hades2_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/hades2_2.webp" alt="Hades II — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/hades2_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/hades2_3.webp" alt="Hades II — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/hades2_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/hades2_4.webp" alt="Hades II — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/hades2_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/hades2_5.webp" alt="Hades II — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -589,13 +584,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-sworn">
       <div class="banner">
-        <img src="img/sworn_h.jpg" alt="SWORN" loading="lazy">
+        <img decoding="async" src="img/thumbs/sworn_h.webp" alt="SWORN" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2025</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/sworn_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/sworn_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>SWORN</h3>
             <div class="sub"><span class="num">02</span>Windwalk Games · 23 сентября 2025 · action, indie</div>
@@ -604,7 +599,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Камелот пал, Артур и рыцари Круглого стола сломлены, а королевство нужно вернуть — и лучше вчетвером. Быстрые бои, благословения и договоры с феями делают забеги самыми похожими на Hades среди кооперативов. В российском Steam её не купить, цена видна только в долларах. Брать стоит, если есть компания и хочется той же петли, но на четверых.</p>
         <ul class="tags"><li>кооп до 4</li><li>Камелот</li><li>не в РФ</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/sworn_1.jpg" aria-label="Скриншот 1"><img src="img/sworn_1.jpg" alt="SWORN — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/sworn_2.jpg" aria-label="Скриншот 2"><img src="img/sworn_2.jpg" alt="SWORN — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/sworn_3.jpg" aria-label="Скриншот 3"><img src="img/sworn_3.jpg" alt="SWORN — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/sworn_4.jpg" aria-label="Скриншот 4"><img src="img/sworn_4.jpg" alt="SWORN — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/sworn_5.jpg" aria-label="Скриншот 5"><img src="img/sworn_5.jpg" alt="SWORN — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/sworn_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/sworn_1.webp" alt="SWORN — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/sworn_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/sworn_2.webp" alt="SWORN — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/sworn_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/sworn_3.webp" alt="SWORN — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/sworn_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/sworn_4.webp" alt="SWORN — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/sworn_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/sworn_5.webp" alt="SWORN — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -619,13 +614,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-lostinrandom">
       <div class="banner">
-        <img src="img/lostinrandom_h.jpg" alt="Lost in Random: The Eternal Die" loading="lazy">
+        <img decoding="async" src="img/thumbs/lostinrandom_h.webp" alt="Lost in Random: The Eternal Die" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2025</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/lostinrandom_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/lostinrandom_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Lost in Random: The Eternal Die</h3>
             <div class="sub"><span class="num">03</span>Stormteller Games · 17 июня 2025 · экшены, приключенческие игры</div>
@@ -634,7 +629,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Кубик решает, что случится дальше, а мрачная сказка ведёт через забеги — экшен-роглайт во вселенной Lost in Random. Между забегами здесь история и персонажи, внутри — быстрые бои и выбор усилений, так что петля та же, что в Hades. Ошибки прощают чаще, поэтому игра подойдёт тем, кому нравилась подача, а не сложность. Хороший вход в жанр для тех, кто любит сказки.</p>
         <ul class="tags"><li>сказка</li><li>сюжет</li><li>кубик</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/lostinrandom_1.jpg" aria-label="Скриншот 1"><img src="img/lostinrandom_1.jpg" alt="Lost in Random: The Eternal Die — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/lostinrandom_2.jpg" aria-label="Скриншот 2"><img src="img/lostinrandom_2.jpg" alt="Lost in Random: The Eternal Die — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/lostinrandom_3.jpg" aria-label="Скриншот 3"><img src="img/lostinrandom_3.jpg" alt="Lost in Random: The Eternal Die — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/lostinrandom_4.jpg" aria-label="Скриншот 4"><img src="img/lostinrandom_4.jpg" alt="Lost in Random: The Eternal Die — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/lostinrandom_5.jpg" aria-label="Скриншот 5"><img src="img/lostinrandom_5.jpg" alt="Lost in Random: The Eternal Die — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/lostinrandom_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/lostinrandom_1.webp" alt="Lost in Random: The Eternal Die — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/lostinrandom_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/lostinrandom_2.webp" alt="Lost in Random: The Eternal Die — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/lostinrandom_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/lostinrandom_3.webp" alt="Lost in Random: The Eternal Die — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/lostinrandom_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/lostinrandom_4.webp" alt="Lost in Random: The Eternal Die — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/lostinrandom_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/lostinrandom_5.webp" alt="Lost in Random: The Eternal Die — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -649,13 +644,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-warriorsabyss">
       <div class="banner">
-        <img src="img/warriorsabyss_h.jpg" alt="WARRIORS: Abyss" loading="lazy">
+        <img decoding="async" src="img/thumbs/warriorsabyss_h.webp" alt="WARRIORS: Abyss" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2025</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/warriorsabyss_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/warriorsabyss_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>WARRIORS: Abyss</h3>
             <div class="sub"><span class="num">04</span>KOEI TECMO GAMES CO., LTD. · 12 февраля 2025 · action, rpg</div>
@@ -664,7 +659,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Koei Tecmo отправляет десятки героев в ад: орды врагов, боссы, а между волнами — выбор благословений. Структура простая и мясная: сложность берёт не хитростью врагов, а их количеством. В российском регионе карточка недоступна; если вы там не живёте, это Hades для тех, кто хочет рубить без остановки и без сложных правил.</p>
         <ul class="tags"><li>орды</li><li>Koei</li><li>не в РФ</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/warriorsabyss_1.jpg" aria-label="Скриншот 1"><img src="img/warriorsabyss_1.jpg" alt="WARRIORS: Abyss — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/warriorsabyss_2.jpg" aria-label="Скриншот 2"><img src="img/warriorsabyss_2.jpg" alt="WARRIORS: Abyss — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/warriorsabyss_3.jpg" aria-label="Скриншот 3"><img src="img/warriorsabyss_3.jpg" alt="WARRIORS: Abyss — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/warriorsabyss_4.jpg" aria-label="Скриншот 4"><img src="img/warriorsabyss_4.jpg" alt="WARRIORS: Abyss — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/warriorsabyss_5.jpg" aria-label="Скриншот 5"><img src="img/warriorsabyss_5.jpg" alt="WARRIORS: Abyss — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/warriorsabyss_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/warriorsabyss_1.webp" alt="WARRIORS: Abyss — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/warriorsabyss_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/warriorsabyss_2.webp" alt="WARRIORS: Abyss — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/warriorsabyss_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/warriorsabyss_3.webp" alt="WARRIORS: Abyss — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/warriorsabyss_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/warriorsabyss_4.webp" alt="WARRIORS: Abyss — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/warriorsabyss_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/warriorsabyss_5.webp" alt="WARRIORS: Abyss — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -679,13 +674,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-windblown">
       <div class="banner">
-        <img src="img/windblown_h.jpg" alt="Windblown" loading="lazy">
+        <img decoding="async" src="img/thumbs/windblown_h.webp" alt="Windblown" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2024</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/windblown_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/windblown_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Windblown</h3>
             <div class="sub"><span class="num">05</span>Motion Twin · 24 октября 2024 · экшены, инди</div>
@@ -694,7 +689,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Авторы Dead Cells сделали забеги по парящим островам, где оружие меняется на лету и можно играть втроём. Драка быстрее и хаотичнее, чем в Hades, а прогресс между попытками мягче — хорошо заходит короткими набегами. Кооп здесь сетевой и рассчитан на троих. За последние два года это один из самых бодрых примеров жанра; учиться долго не придётся.</p>
         <ul class="tags"><li>от Dead Cells</li><li>кооп до 3</li><li>быстро</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/windblown_1.jpg" aria-label="Скриншот 1"><img src="img/windblown_1.jpg" alt="Windblown — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/windblown_2.jpg" aria-label="Скриншот 2"><img src="img/windblown_2.jpg" alt="Windblown — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/windblown_3.jpg" aria-label="Скриншот 3"><img src="img/windblown_3.jpg" alt="Windblown — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/windblown_4.jpg" aria-label="Скриншот 4"><img src="img/windblown_4.jpg" alt="Windblown — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/windblown_5.jpg" aria-label="Скриншот 5"><img src="img/windblown_5.jpg" alt="Windblown — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/windblown_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/windblown_1.webp" alt="Windblown — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/windblown_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/windblown_2.webp" alt="Windblown — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/windblown_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/windblown_3.webp" alt="Windblown — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/windblown_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/windblown_4.webp" alt="Windblown — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/windblown_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/windblown_5.webp" alt="Windblown — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -709,13 +704,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-ravenswatch">
       <div class="banner">
-        <img src="img/ravenswatch_h.jpg" alt="Ravenswatch" loading="lazy">
+        <img decoding="async" src="img/thumbs/ravenswatch_h.webp" alt="Ravenswatch" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2024</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/ravenswatch_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/ravenswatch_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Ravenswatch</h3>
             <div class="sub"><span class="num">06</span>Passtech Games · 26 сентября 2024 · экшены, приключенческие игры</div>
@@ -724,7 +719,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Сказки взяты за основу: Красная Шапочка, Алладин и другие герои сражаются с Кошмаром — кооп-роглайт от авторов Curse of the Dead Gods. Время ночи ограничено таймером, билды растут из навыков и предметов, а рассчитывать лучше на четверых: к слаженности игра строже, чем Hades. Берите, если нужен кооп с давлением, а не спокойное прохождение.</p>
         <ul class="tags"><li>кооп до 4</li><li>сказки</li><li>таймер</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/ravenswatch_1.jpg" aria-label="Скриншот 1"><img src="img/ravenswatch_1.jpg" alt="Ravenswatch — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/ravenswatch_2.jpg" aria-label="Скриншот 2"><img src="img/ravenswatch_2.jpg" alt="Ravenswatch — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/ravenswatch_3.jpg" aria-label="Скриншот 3"><img src="img/ravenswatch_3.jpg" alt="Ravenswatch — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/ravenswatch_4.jpg" aria-label="Скриншот 4"><img src="img/ravenswatch_4.jpg" alt="Ravenswatch — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/ravenswatch_5.jpg" aria-label="Скриншот 5"><img src="img/ravenswatch_5.jpg" alt="Ravenswatch — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/ravenswatch_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/ravenswatch_1.webp" alt="Ravenswatch — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/ravenswatch_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/ravenswatch_2.webp" alt="Ravenswatch — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/ravenswatch_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/ravenswatch_3.webp" alt="Ravenswatch — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/ravenswatch_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/ravenswatch_4.webp" alt="Ravenswatch — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/ravenswatch_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/ravenswatch_5.webp" alt="Ravenswatch — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -739,13 +734,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-tmnt">
       <div class="banner">
-        <img src="img/tmnt_h.jpg" alt="Teenage Mutant Ninja Turtles: Splintered Fate" loading="lazy">
+        <img decoding="async" src="img/thumbs/tmnt_h.webp" alt="Teenage Mutant Ninja Turtles: Splintered Fate" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2024</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/tmnt_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/tmnt_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Teenage Mutant Ninja Turtles: Splintered Fate</h3>
             <div class="sub"><span class="num">07</span>Super Evil Megacorp · 6 ноября 2024 · action, adventure</div>
@@ -754,7 +749,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Сплинтера похитили, и четверо братьев пробиваются через Нью-Йорк, собирая усиления и открывая способности; по сути это Hades с черепашками. Кооп до четырёх, короткие забеги и самый понятный вход в жанр: та же петля «комнаты — усиления — смерть», только проще и добрее. Хороший вариант, если хочется поиграть с ребёнком или человеком, который рогалики не пробовал.</p>
         <ul class="tags"><li>черепашки</li><li>кооп до 4</li><li>для новичков</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/tmnt_1.jpg" aria-label="Скриншот 1"><img src="img/tmnt_1.jpg" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/tmnt_2.jpg" aria-label="Скриншот 2"><img src="img/tmnt_2.jpg" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/tmnt_3.jpg" aria-label="Скриншот 3"><img src="img/tmnt_3.jpg" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/tmnt_4.jpg" aria-label="Скриншот 4"><img src="img/tmnt_4.jpg" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/tmnt_5.jpg" aria-label="Скриншот 5"><img src="img/tmnt_5.jpg" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/tmnt_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/tmnt_1.webp" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/tmnt_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/tmnt_2.webp" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/tmnt_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/tmnt_3.webp" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/tmnt_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/tmnt_4.webp" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/tmnt_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/tmnt_5.webp" alt="Teenage Mutant Ninja Turtles: Splintered Fate — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -782,13 +777,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     <div class="cards">
     <article class="card" id="g-deadcells">
       <div class="banner">
-        <img src="img/deadcells_h.jpg" alt="Dead Cells" loading="lazy">
+        <img decoding="async" src="img/thumbs/deadcells_h.webp" alt="Dead Cells" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2018</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/deadcells_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/deadcells_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Dead Cells</h3>
             <div class="sub"><span class="num">01</span>Motion Twin · 6 августа 2018 · экшены, приключенческие игры</div>
@@ -797,7 +792,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Быстрый бой, проклятия и оружие, которое перестраивает весь забег: эталон роглайт-метроидвании. Уровни здесь не комнатные, а ветвящиеся, так что это не совсем Hades, — зато темп, смерть и «ещё разок» работают безотказно. Контента с дополнениями огромное количество, и за 499 рублей его хватит надолго. Берите, если хочется больше платформинга и меньше разговоров.</p>
         <ul class="tags"><li>эталон</li><li>метроидвания</li><li>пиксели</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/deadcells_1.jpg" aria-label="Скриншот 1"><img src="img/deadcells_1.jpg" alt="Dead Cells — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/deadcells_2.jpg" aria-label="Скриншот 2"><img src="img/deadcells_2.jpg" alt="Dead Cells — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/deadcells_3.jpg" aria-label="Скриншот 3"><img src="img/deadcells_3.jpg" alt="Dead Cells — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/deadcells_4.jpg" aria-label="Скриншот 4"><img src="img/deadcells_4.jpg" alt="Dead Cells — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/deadcells_5.jpg" aria-label="Скриншот 5"><img src="img/deadcells_5.jpg" alt="Dead Cells — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/deadcells_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/deadcells_1.webp" alt="Dead Cells — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/deadcells_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/deadcells_2.webp" alt="Dead Cells — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/deadcells_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/deadcells_3.webp" alt="Dead Cells — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/deadcells_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/deadcells_4.webp" alt="Dead Cells — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/deadcells_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/deadcells_5.webp" alt="Dead Cells — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -812,13 +807,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-cotdg">
       <div class="banner">
-        <img src="img/cotdg_h.jpg" alt="Curse of the Dead Gods" loading="lazy">
+        <img decoding="async" src="img/thumbs/cotdg_h.webp" alt="Curse of the Dead Gods" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2021</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/cotdg_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/cotdg_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Curse of the Dead Gods</h3>
             <div class="sub"><span class="num">02</span>Passtech Games · 23 февраля 2021 · экшены, приключенческие игры</div>
@@ -827,7 +822,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Драка здесь тяжелее и мрачнее, чем в Hades: парирования, проклятия и храмы, где каждая комната требует решения. Боевая система при этом глубже, и жадность она наказывает — придётся учиться, а не полагаться на удачу. Комнатная структура та же, только каждый удар весит больше. Если Hades показался слишком простым, начинать стоит отсюда.</p>
         <ul class="tags"><li>парирование</li><li>мрачное</li><li>храмы</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/cotdg_1.jpg" aria-label="Скриншот 1"><img src="img/cotdg_1.jpg" alt="Curse of the Dead Gods — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/cotdg_2.jpg" aria-label="Скриншот 2"><img src="img/cotdg_2.jpg" alt="Curse of the Dead Gods — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/cotdg_3.jpg" aria-label="Скриншот 3"><img src="img/cotdg_3.jpg" alt="Curse of the Dead Gods — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/cotdg_4.jpg" aria-label="Скриншот 4"><img src="img/cotdg_4.jpg" alt="Curse of the Dead Gods — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/cotdg_5.jpg" aria-label="Скриншот 5"><img src="img/cotdg_5.jpg" alt="Curse of the Dead Gods — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/cotdg_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/cotdg_1.webp" alt="Curse of the Dead Gods — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/cotdg_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/cotdg_2.webp" alt="Curse of the Dead Gods — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/cotdg_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/cotdg_3.webp" alt="Curse of the Dead Gods — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/cotdg_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/cotdg_4.webp" alt="Curse of the Dead Gods — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/cotdg_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/cotdg_5.webp" alt="Curse of the Dead Gods — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -842,13 +837,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-skul">
       <div class="banner">
-        <img src="img/skul_h.jpg" alt="Skul: The Hero Slayer" loading="lazy">
+        <img decoding="async" src="img/thumbs/skul_h.webp" alt="Skul: The Hero Slayer" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2021</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/skul_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/skul_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Skul: The Hero Slayer</h3>
             <div class="sub"><span class="num">03</span>SOUTHPAW GAMES · 20 января 2021 · экшены, инди</div>
@@ -857,7 +852,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Оружие здесь — головы: меняешь черепа, получаешь новые наборы атак и держишь два сразу. Пиксельный экшен с боссами и прокачкой между забегами, и по темпу он в первых рядах жанра. По сложности игра ближе к Hades, чем кажется по картинке, а по структуре — те же забеги с выбором усилений. Подойдёт тем, кто любит искать необычные комбинации.</p>
         <ul class="tags"><li>головы</li><li>пиксели</li><li>боссы</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/skul_1.jpg" aria-label="Скриншот 1"><img src="img/skul_1.jpg" alt="Skul: The Hero Slayer — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/skul_2.jpg" aria-label="Скриншот 2"><img src="img/skul_2.jpg" alt="Skul: The Hero Slayer — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/skul_3.jpg" aria-label="Скриншот 3"><img src="img/skul_3.jpg" alt="Skul: The Hero Slayer — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/skul_4.jpg" aria-label="Скриншот 4"><img src="img/skul_4.jpg" alt="Skul: The Hero Slayer — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/skul_5.jpg" aria-label="Скриншот 5"><img src="img/skul_5.jpg" alt="Skul: The Hero Slayer — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/skul_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/skul_1.webp" alt="Skul: The Hero Slayer — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/skul_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/skul_2.webp" alt="Skul: The Hero Slayer — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/skul_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/skul_3.webp" alt="Skul: The Hero Slayer — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/skul_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/skul_4.webp" alt="Skul: The Hero Slayer — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/skul_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/skul_5.webp" alt="Skul: The Hero Slayer — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -872,13 +867,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-roguelegacy2">
       <div class="banner">
-        <img src="img/roguelegacy2_h.jpg" alt="Rogue Legacy 2" loading="lazy">
+        <img decoding="async" src="img/thumbs/roguelegacy2_h.webp" alt="Rogue Legacy 2" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2022</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/roguelegacy2_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/roguelegacy2_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Rogue Legacy 2</h3>
             <div class="sub"><span class="num">04</span>Cellar Door Games · 28 апреля 2022 · экшены, приключенческие игры</div>
@@ -887,7 +882,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Умираешь — и играть продолжает наследник со своими перками и классом, а золото уходит на усадьбу. Метроидвания, где роглайт мягкий, персонажей очень много, а затягивает почти сразу: у наследников разные классы и перки. Каждый забег — новый герой рода, и в этом главное отличие от Hades. Хороший вход в жанр для тех, кому Hades кажется слишком быстрым.</p>
         <ul class="tags"><li>наследники</li><li>метроидвания</li><li>лёгкий вход</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/roguelegacy2_1.jpg" aria-label="Скриншот 1"><img src="img/roguelegacy2_1.jpg" alt="Rogue Legacy 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/roguelegacy2_2.jpg" aria-label="Скриншот 2"><img src="img/roguelegacy2_2.jpg" alt="Rogue Legacy 2 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/roguelegacy2_3.jpg" aria-label="Скриншот 3"><img src="img/roguelegacy2_3.jpg" alt="Rogue Legacy 2 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/roguelegacy2_4.jpg" aria-label="Скриншот 4"><img src="img/roguelegacy2_4.jpg" alt="Rogue Legacy 2 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/roguelegacy2_5.jpg" aria-label="Скриншот 5"><img src="img/roguelegacy2_5.jpg" alt="Rogue Legacy 2 — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/roguelegacy2_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/roguelegacy2_1.webp" alt="Rogue Legacy 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/roguelegacy2_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/roguelegacy2_2.webp" alt="Rogue Legacy 2 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/roguelegacy2_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/roguelegacy2_3.webp" alt="Rogue Legacy 2 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/roguelegacy2_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/roguelegacy2_4.webp" alt="Rogue Legacy 2 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/roguelegacy2_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/roguelegacy2_5.webp" alt="Rogue Legacy 2 — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -902,13 +897,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-childrenofmorta">
       <div class="banner">
-        <img src="img/childrenofmorta_h.jpg" alt="Children of Morta" loading="lazy">
+        <img decoding="async" src="img/thumbs/childrenofmorta_h.webp" alt="Children of Morta" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2019</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/childrenofmorta_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/childrenofmorta_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Children of Morta</h3>
             <div class="sub"><span class="num">05</span>Dead Mage · 3 сентября 2019 · экшены, приключенческие игры</div>
@@ -917,7 +912,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Семья Бергсонов защищает гору Морт: у героев разные классы, есть кооп на двоих и настоящая сюжетная кампания. Забеги медленнее, чем в Hades, зато дух тот же — семья, потери и разговоры между попытками. Пиксельная графика и очень тёплая подача. Берите, если хочется сюжета и уюта, а не только боя, и готовы не спешить.</p>
         <ul class="tags"><li>сюжет</li><li>кооп на двоих</li><li>семья</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/childrenofmorta_1.jpg" aria-label="Скриншот 1"><img src="img/childrenofmorta_1.jpg" alt="Children of Morta — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/childrenofmorta_2.jpg" aria-label="Скриншот 2"><img src="img/childrenofmorta_2.jpg" alt="Children of Morta — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/childrenofmorta_3.jpg" aria-label="Скриншот 3"><img src="img/childrenofmorta_3.jpg" alt="Children of Morta — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/childrenofmorta_4.jpg" aria-label="Скриншот 4"><img src="img/childrenofmorta_4.jpg" alt="Children of Morta — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/childrenofmorta_5.jpg" aria-label="Скриншот 5"><img src="img/childrenofmorta_5.jpg" alt="Children of Morta — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/childrenofmorta_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/childrenofmorta_1.webp" alt="Children of Morta — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/childrenofmorta_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/childrenofmorta_2.webp" alt="Children of Morta — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/childrenofmorta_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/childrenofmorta_3.webp" alt="Children of Morta — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/childrenofmorta_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/childrenofmorta_4.webp" alt="Children of Morta — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/childrenofmorta_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/childrenofmorta_5.webp" alt="Children of Morta — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -932,13 +927,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-astralascent">
       <div class="banner">
-        <img src="img/astralascent_h.jpg" alt="Astral Ascent" loading="lazy">
+        <img decoding="async" src="img/thumbs/astralascent_h.webp" alt="Astral Ascent" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2023</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/astralascent_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/astralascent_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Astral Ascent</h3>
             <div class="sub"><span class="num">06</span>Hibernian Workshop · 14 ноября 2023 · экшены, приключенческие игры</div>
@@ -947,7 +942,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Четыре героя, боссы-созвездия и предельно быстрый бой: забеги короткие, а билд растёт из заклинаний и пассивок. С коопом и стильной анимацией, отзывы почти единодушно положительные — и при этом игру знают хуже, чем она заслуживает. По структуре это Hades с акцентом на скорость: подойдёт тем, кто хочет больше драки и меньше разговоров.</p>
         <ul class="tags"><li>кооп</li><li>созвездия</li><li>быстро</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/astralascent_1.jpg" aria-label="Скриншот 1"><img src="img/astralascent_1.jpg" alt="Astral Ascent — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/astralascent_2.jpg" aria-label="Скриншот 2"><img src="img/astralascent_2.jpg" alt="Astral Ascent — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/astralascent_3.jpg" aria-label="Скриншот 3"><img src="img/astralascent_3.jpg" alt="Astral Ascent — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/astralascent_4.jpg" aria-label="Скриншот 4"><img src="img/astralascent_4.jpg" alt="Astral Ascent — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/astralascent_5.jpg" aria-label="Скриншот 5"><img src="img/astralascent_5.jpg" alt="Astral Ascent — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/astralascent_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/astralascent_1.webp" alt="Astral Ascent — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/astralascent_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/astralascent_2.webp" alt="Astral Ascent — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/astralascent_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/astralascent_3.webp" alt="Astral Ascent — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/astralascent_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/astralascent_4.webp" alt="Astral Ascent — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/astralascent_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/astralascent_5.webp" alt="Astral Ascent — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -962,13 +957,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-emberknights">
       <div class="banner">
-        <img src="img/emberknights_h.jpg" alt="Ember Knights" loading="lazy">
+        <img decoding="async" src="img/thumbs/emberknights_h.webp" alt="Ember Knights" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2023</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/emberknights_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/emberknights_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Ember Knights</h3>
             <div class="sub"><span class="num">07</span>Doom Turtle · 18 июля 2023 · экшены, приключенческие игры</div>
@@ -977,7 +972,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Рыцари против злого чародея Праксиса: оружие с эволюциями, быстрые комнаты и кооп до четырёх. Боевая система простая и очень приятная: это Hades для компании, где не хотят напрягаться, — вход в жанр почти без боли. Билды собираются из реликвий, забег длится недолго, так что пробовать снова легко и не жалко. За 248 рублей — почти без риска.</p>
         <ul class="tags"><li>кооп до 4</li><li>эволюции</li><li>лёгкий вход</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/emberknights_1.jpg" aria-label="Скриншот 1"><img src="img/emberknights_1.jpg" alt="Ember Knights — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/emberknights_2.jpg" aria-label="Скриншот 2"><img src="img/emberknights_2.jpg" alt="Ember Knights — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/emberknights_3.jpg" aria-label="Скриншот 3"><img src="img/emberknights_3.jpg" alt="Ember Knights — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/emberknights_4.jpg" aria-label="Скриншот 4"><img src="img/emberknights_4.jpg" alt="Ember Knights — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/emberknights_5.jpg" aria-label="Скриншот 5"><img src="img/emberknights_5.jpg" alt="Ember Knights — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/emberknights_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/emberknights_1.webp" alt="Ember Knights — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/emberknights_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/emberknights_2.webp" alt="Ember Knights — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/emberknights_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/emberknights_3.webp" alt="Ember Knights — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/emberknights_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/emberknights_4.webp" alt="Ember Knights — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/emberknights_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/emberknights_5.webp" alt="Ember Knights — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -992,13 +987,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-warmsnow">
       <div class="banner">
-        <img src="img/warmsnow_h.jpg" alt="Warm Snow" loading="lazy">
+        <img decoding="async" src="img/thumbs/warmsnow_h.webp" alt="Warm Snow" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2022</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/warmsnow_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/warmsnow_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Warm Snow</h3>
             <div class="sub"><span class="num">08</span>BadMudStudio · 18 января 2022 · экшены, приключенческие игры</div>
@@ -1007,7 +1002,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Холодное оружие, школы боя и стремительные схватки с боссами — боевой роглайт из Китая. История идёт между попытками, прокачка глубокая, а оружие и «морозы» складываются в очень разные стили. Игра менее известная, но крепкая: по структуре ближе к Hades, чем кажется, и подойдёт тем, кто устал от западного фэнтези.</p>
         <ul class="tags"><li>холодное оружие</li><li>Китай</li><li>сюжет</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/warmsnow_1.jpg" aria-label="Скриншот 1"><img src="img/warmsnow_1.jpg" alt="Warm Snow — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/warmsnow_2.jpg" aria-label="Скриншот 2"><img src="img/warmsnow_2.jpg" alt="Warm Snow — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/warmsnow_3.jpg" aria-label="Скриншот 3"><img src="img/warmsnow_3.jpg" alt="Warm Snow — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/warmsnow_4.jpg" aria-label="Скриншот 4"><img src="img/warmsnow_4.jpg" alt="Warm Snow — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/warmsnow_5.jpg" aria-label="Скриншот 5"><img src="img/warmsnow_5.jpg" alt="Warm Snow — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/warmsnow_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/warmsnow_1.webp" alt="Warm Snow — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/warmsnow_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/warmsnow_2.webp" alt="Warm Snow — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/warmsnow_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/warmsnow_3.webp" alt="Warm Snow — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/warmsnow_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/warmsnow_4.webp" alt="Warm Snow — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/warmsnow_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/warmsnow_5.webp" alt="Warm Snow — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -1022,13 +1017,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-haveanicedeath">
       <div class="banner">
-        <img src="img/haveanicedeath_h.jpg" alt="Have a Nice Death" loading="lazy">
+        <img decoding="async" src="img/thumbs/haveanicedeath_h.webp" alt="Have a Nice Death" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2023</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/haveanicedeath_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/haveanicedeath_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Have a Nice Death</h3>
             <div class="sub"><span class="num">09</span>Magic Design Studios · 22 марта 2023 · экшены, инди</div>
@@ -1037,7 +1032,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Смерть утонула в бумагах и пробивается по этажам собственной корпорации, восстанавливая порядок косой. Офисная метафора, быстрая драка и мрачные шутки: короче и легче Hades, зато подача ни на что не похожа. Хорошо заходит короткими сессиями — для тех, кто хочет посмеяться и не сидеть над боссом час. Петля забегов при этом та же: умер, вернулся, добрался дальше.</p>
         <ul class="tags"><li>офис</li><li>юмор</li><li>мрачное</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/haveanicedeath_1.jpg" aria-label="Скриншот 1"><img src="img/haveanicedeath_1.jpg" alt="Have a Nice Death — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/haveanicedeath_2.jpg" aria-label="Скриншот 2"><img src="img/haveanicedeath_2.jpg" alt="Have a Nice Death — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/haveanicedeath_3.jpg" aria-label="Скриншот 3"><img src="img/haveanicedeath_3.jpg" alt="Have a Nice Death — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/haveanicedeath_4.jpg" aria-label="Скриншот 4"><img src="img/haveanicedeath_4.jpg" alt="Have a Nice Death — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/haveanicedeath_5.jpg" aria-label="Скриншот 5"><img src="img/haveanicedeath_5.jpg" alt="Have a Nice Death — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/haveanicedeath_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/haveanicedeath_1.webp" alt="Have a Nice Death — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/haveanicedeath_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/haveanicedeath_2.webp" alt="Have a Nice Death — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/haveanicedeath_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/haveanicedeath_3.webp" alt="Have a Nice Death — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/haveanicedeath_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/haveanicedeath_4.webp" alt="Have a Nice Death — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/haveanicedeath_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/haveanicedeath_5.webp" alt="Have a Nice Death — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -1052,13 +1047,13 @@ footer a{color:#a8e4ff;text-decoration:none}
     </article>
     <article class="card" id="g-dreamscaper">
       <div class="banner">
-        <img src="img/dreamscaper_h.jpg" alt="Dreamscaper" loading="lazy">
+        <img decoding="async" src="img/thumbs/dreamscaper_h.webp" alt="Dreamscaper" loading="lazy">
         <div class="banner-shade"></div>
         <span class="pill split">2021</span>
       </div>
       <div class="body">
         <div class="head">
-          <img class="micro" src="img/dreamscaper_h.jpg" alt="" loading="lazy">
+          <img decoding="async" class="micro" src="img/thumbs/dreamscaper_h_m.webp" alt="" loading="lazy">
           <div class="head-txt">
             <h3>Dreamscaper</h3>
             <div class="sub"><span class="num">10</span>Afterburner Studios · 5 августа 2021 · экшены, приключенческие игры</div>
@@ -1067,7 +1062,7 @@ footer a{color:#a8e4ff;text-decoration:none}
         <p class="desc">Днём — город, друзья и разговоры, ночью — сны с кошмарами и забегами: жизнь делится на две половины. Рогалик мягкий и эмоциональный: драка проще, чем в Hades, а сюжет — про принятие и потерю. Днём отношения в городе усиливают ночные сны, так что прогресс между попытками здесь сюжетный. Если хочется не хардкора, а атмосферы, это оно.</p>
         <ul class="tags"><li>сны</li><li>эмоции</li><li>проще</li></ul>
         <div class="shots" data-carousel>
-          <div class="shots-track"><button class="shot" type="button" data-full="img/dreamscaper_1.jpg" aria-label="Скриншот 1"><img src="img/dreamscaper_1.jpg" alt="Dreamscaper — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/dreamscaper_2.jpg" aria-label="Скриншот 2"><img src="img/dreamscaper_2.jpg" alt="Dreamscaper — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/dreamscaper_3.jpg" aria-label="Скриншот 3"><img src="img/dreamscaper_3.jpg" alt="Dreamscaper — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/dreamscaper_4.jpg" aria-label="Скриншот 4"><img src="img/dreamscaper_4.jpg" alt="Dreamscaper — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/dreamscaper_5.jpg" aria-label="Скриншот 5"><img src="img/dreamscaper_5.jpg" alt="Dreamscaper — скриншот 5" loading="lazy"></button></div>
+          <div class="shots-track"><button class="shot" type="button" data-full="img/dreamscaper_1.jpg" aria-label="Скриншот 1"><img decoding="async" src="img/thumbs/dreamscaper_1.webp" alt="Dreamscaper — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="img/dreamscaper_2.jpg" aria-label="Скриншот 2"><img decoding="async" src="img/thumbs/dreamscaper_2.webp" alt="Dreamscaper — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="img/dreamscaper_3.jpg" aria-label="Скриншот 3"><img decoding="async" src="img/thumbs/dreamscaper_3.webp" alt="Dreamscaper — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="img/dreamscaper_4.jpg" aria-label="Скриншот 4"><img decoding="async" src="img/thumbs/dreamscaper_4.webp" alt="Dreamscaper — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="img/dreamscaper_5.jpg" aria-label="Скриншот 5"><img decoding="async" src="img/thumbs/dreamscaper_5.webp" alt="Dreamscaper — скриншот 5" loading="lazy"></button></div>
           <button class="shots-btn prev" type="button" aria-label="Предыдущий скриншот">&#8249;</button>
           <button class="shots-btn next" type="button" aria-label="Следующий скриншот">&#8250;</button>
           <span class="shots-count">1 / 5</span>
@@ -1111,19 +1106,6 @@ footer a{color:#a8e4ff;text-decoration:none}
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="assets/app.js"></script>
-<script>
-(function(){
-  var V = "2026-11-27.5";
-  try {
-    fetch("../version.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-      if (!d || !d.v || d.v === V) return;
-      var k = "vupd:" + d.v;
-      try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) {}
-      location.replace(location.pathname + "?v=" + encodeURIComponent(d.v) + location.hash);
-    }).catch(function(){});
-  } catch (e) {}
-})();
-</script>
+<script src="../assets/app.js"></script>
 </body>
 </html>

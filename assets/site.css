@@ -1,0 +1,35 @@
+/* Общие стили сайта «Подборки игр Steam».
+   Подключается после локального <style> каждой страницы и дополняет её тему:
+   копирование ссылки, доступность лайтбокса, якоря карточек, узкие экраны. */
+
+/* якорь карточки не уходит под липкую шапку (56 px + запас) */
+.card[id]{scroll-margin-top:74px}
+
+/* кнопка «Ссылка на игру» — на всех пяти каталогах */
+.copylink{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;color:#dcdce8;background:none;
+  border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap;transition:all .2s}
+.copylink svg{width:14px;height:14px;flex:0 0 auto;opacity:.85}
+.copylink:hover{border-color:rgba(56,189,248,.5);color:#fff;background:rgba(56,189,248,.1)}
+.copylink.done{border-color:rgba(52,211,153,.55);color:#4ade80;background:rgba(52,211,153,.08)}
+.copylink.done svg{opacity:1}
+
+/* скрытое объявление статуса для скринридеров (aria-live) */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+  overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+
+/* лайтбокс: кнопка закрытия, фокус и состояние загрузки */
+.lb:focus{outline:none}
+.lb .lb-close{position:absolute;top:max(12px,2.2vw);right:max(12px,2.2vw);width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(12,12,20,.78);color:#fff;font-size:24px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:3;
+  transition:border-color .2s ease,background .2s ease}
+.lb .lb-close:hover{border-color:rgba(56,189,248,.6);background:rgba(56,189,248,.2)}
+.lb img{transition:opacity .15s ease}
+.lb.loading img{opacity:.35}
+@media(max-width:640px){.lb .lb-close{width:38px;height:38px;font-size:21px}}
+
+/* шапка на узких экранах: переключатель сжимается и прокручивается, а не выталкивает страницу */
+.switch{flex:0 1 auto;min-width:0;max-width:100%}
+
+/* подвал карточки с кнопкой «Ссылка на игру» переносится на узких экранах */
+@media(max-width:600px){.foot{flex-wrap:wrap}}
